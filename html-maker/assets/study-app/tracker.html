@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mein Deutschplan · Study tracker</title>
+<meta name="description" content="Daily study tracker for the Goethe-Zertifikat A2: timers, streak calendar, handwriting pad, voice recorder, plan and mock scores.">
+<meta name="theme-color" content="#0e0b1a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+body{
+  --bg:#0e0b1a; --bg2:#141029; --panel:#1a1533; --panel2:#231c42; --ink:#eeebff; --dim:#b3abd6; --faint:#7d76a6;
+  --line:rgba(185,170,255,.12); --line2:rgba(185,170,255,.22);
+  --pu:#a78bfa; --pu2:#c4b5fd; --bl:#6ea8ff; --bl2:#9cc3ff; --ok:#4ade80; --warn:#fbbf24; --bad:#f87171;
+  --der:#38bdf8; --die:#fb7185; --das:#4ade80;
+  --grad:linear-gradient(135deg,#8b5cf6,#3b82f6); --shadow:0 10px 30px rgba(0,0,0,.35);
+  --disp:'Sora','Segoe UI',system-ui,sans-serif; --sans:'Inter','Segoe UI',system-ui,-apple-system,Roboto,sans-serif; --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+  --r:16px;
+}
+body.light{
+  --bg:#f5f3ff; --bg2:#ede9fe; --panel:#ffffff; --panel2:#f3f0ff; --ink:#1c1535; --dim:#4b4370; --faint:#7a729c;
+  --line:rgba(60,40,140,.12); --line2:rgba(60,40,140,.22);
+  --pu:#6d28d9; --pu2:#7c3aed; --bl:#2563eb; --bl2:#1d4ed8; --ok:#15803d; --warn:#b45309; --bad:#dc2626;
+  --der:#0284c7; --die:#e11d48; --das:#16a34a; --shadow:0 8px 24px rgba(60,40,140,.10);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;
+  background-image:radial-gradient(900px 500px at 100% -10%,rgba(139,92,246,.16),transparent 60%),radial-gradient(700px 400px at -10% 20%,rgba(59,130,246,.12),transparent 60%);background-attachment:fixed}
+h1,h2,h3{font-family:var(--disp);line-height:1.1;margin:0}
+h2{font-size:clamp(24px,3.4vw,32px)}
+h3{font-size:18px}
+p{margin:.4em 0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--bl);outline-offset:2px;border-radius:8px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--pu);color:#fff;padding:8px 14px;border-radius:8px;z-index:99}
+.skip:focus{left:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line2);background:var(--panel2);font-weight:600;font-size:15px;transition:transform .12s,background .2s}
+.btn:hover{background:var(--bg2)}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--grad);color:#fff;border:0}
+.btn.sm{min-height:38px;padding:0 12px;font-size:14px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.muted{color:var(--dim)}
+.tiny{font-size:13px;color:var(--faint)}
+.mono{font-family:var(--mono)}
+section{padding:34px 0 8px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.sec-head p{margin:6px 0 0;color:var(--dim);max-width:62ch}
+.kick{font:600 13px var(--mono);color:var(--pu2);letter-spacing:.02em}
+.grid2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(30px);background:var(--panel2);border:1px solid var(--line2);padding:12px 18px;border-radius:12px;box-shadow:var(--shadow);opacity:0;transition:.25s;z-index:80;font-weight:600}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#today">Skip to today</a>
+
+<!-- ============ TOP BAR ============ -->
+<style>
+.top{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font:700 17px var(--disp);white-space:nowrap}
+.flag{width:26px;height:26px;border-radius:8px;background:var(--grad);display:grid;place-items:center;color:#fff;font-size:13px;font-weight:800}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;color:var(--dim);font-weight:600;font-size:14px;padding:8px 12px;border-radius:999px}
+.nav a:hover,.nav a.on{color:var(--ink);background:var(--panel2)}
+.theme{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--panel2);display:grid;place-items:center}
+.theme svg{width:20px;height:20px}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="flag" aria-hidden="true">DE</span><span>Mein Deutschplan</span></div>
+    <nav class="nav" aria-label="Sections">
+      <a href="#today">Heute</a><a href="#streak">Streak</a><a href="#pad">Pad</a><a href="#voice">Voice</a><a href="#plan">Plan</a><a href="#mocks">Mocks</a><a href="#backup">Backup</a>
+    </nav>
+    <button class="theme" id="themeBtn" type="button" aria-label="Switch light or dark theme">
+      <svg id="themeIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<!-- ============ HERO ============ -->
+<style>
+.hero{padding:34px 0 6px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:stretch}
+@media(max-width:860px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(34px,6vw,58px);letter-spacing:-.02em}
+.hero h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:clamp(17px,2vw,19px);color:var(--dim);max-width:52ch;margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px}
+@media(max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font:800 26px var(--disp)}
+.stat span{font-size:13px;color:var(--faint)}
+.count{position:relative;overflow:hidden;background:var(--grad);color:#fff;border:0;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.count::after{content:"";position:absolute;right:-60px;bottom:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.10)}
+.count .big{font:800 clamp(56px,9vw,84px)/1 var(--disp);letter-spacing:-.03em}
+.count .lab{font-weight:600;opacity:.92}
+.count label{font-size:13px;opacity:.9;display:block;margin-bottom:4px}
+.count input{min-height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;padding:0 12px;font-size:16px;color-scheme:dark;position:relative;z-index:1}
+.count .row{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;position:relative;z-index:1}
+</style>
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="kick">Goethe-Zertifikat A2 · Juni–Juli 2027</div>
+      <h1 id="h1">Jeden Tag <span class="g">45 Minuten</span>.</h1>
+      <p class="lead">Your daily tracker for A1 → A2: tick off four blocks a day, keep the streak alive, write and speak a little every day, and watch the plan fill up.</p>
+      <div class="stats">
+        <div class="stat"><b id="stStreak">0</b><span>day streak 🔥</span></div>
+        <div class="stat"><b id="stDays">0</b><span>days studied</span></div>
+        <div class="stat"><b id="stStamps">0</b><span>week stamps</span></div>
+        <div class="stat"><b id="stBadges">0/6</b><span>badges</span></div>
+      </div>
+    </div>
+    <div class="card count" aria-live="polite">
+      <div>
+        <div class="lab" id="cdLab">Exam day</div>
+        <div class="big" id="cdBig">—</div>
+        <div class="lab" id="cdSub">Set your exam date once you've booked it.</div>
+      </div>
+      <div class="row">
+        <div><label for="examDate">Exam date</label><input type="date" id="examDate"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TODAY ============ -->
+<style>
+.phrase{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(135deg,color-mix(in srgb,var(--pu) 16%,var(--panel)),color-mix(in srgb,var(--bl) 14%,var(--panel)));border:1px solid var(--line2);border-radius:var(--r);padding:16px 18px;margin-bottom:16px}
+.phrase .de{font:700 clamp(19px,2.6vw,24px) var(--disp)}
+.phrase .en{color:var(--dim);font-size:15px}
+.phrase .acts{display:flex;gap:8px}
+.blocks{display:grid;gap:10px}
+.blk{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;transition:border-color .2s,background .2s}
+.blk.done{border-color:color-mix(in srgb,var(--ok) 50%,transparent);background:color-mix(in srgb,var(--ok) 7%,var(--panel))}
+.blk.star{border-left:4px solid var(--pu)}
+.chk{appearance:none;width:30px;height:30px;border-radius:9px;border:2px solid var(--line2);display:grid;place-items:center;margin:0;cursor:pointer;background:var(--bg2)}
+.chk:checked{background:var(--ok);border-color:var(--ok)}
+.chk:checked::after{content:"✓";color:#06210f;font-weight:900;font-size:17px}
+.blk h3{font-size:16px}
+.blk .meta{font-size:13px;color:var(--faint)}
+.timer{display:flex;align-items:center;gap:8px}
+.ring{--p:0;width:52px;height:52px;border-radius:50%;background:conic-gradient(var(--pu) calc(var(--p)*1%),var(--line2) 0);display:grid;place-items:center;flex:none}
+.ring span{width:42px;height:42px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font:600 12px var(--mono)}
+.tbtn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--panel2);display:grid;place-items:center;font-size:16px}
+.bar{height:10px;border-radius:999px;background:var(--line2);overflow:hidden;margin:14px 0 6px}
+.bar i{display:block;height:100%;width:0;background:var(--grad);transition:width .4s}
+.note textarea{width:100%;min-height:92px;border-radius:12px;border:1px solid var(--line2);background:var(--bg2);padding:12px;font-size:16px;resize:vertical}
+.daynav{display:flex;align-items:center;gap:8px}
+.daynav b{font:700 15px var(--disp);min-width:140px;text-align:center}
+</style>
+<section id="today" aria-labelledby="todayH">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="kick">Heute · today</div>
+        <h2 id="todayH">Four blocks, 45 minutes</h2>
+        <p>Tap ▶ to start a block's timer; when it rings, the block ticks itself. Busy day? Drop block 1, never block 4.</p>
+      </div>
+      <div class="daynav" aria-label="Choose day">
+        <button class="tbtn" id="dayPrev" type="button" aria-label="Previous day">‹</button>
+        <b id="dayLabel">Heute</b>
+        <button class="tbtn" id="dayNext" type="button" aria-label="Next day">›</button>
+      </div>
+    </div>
+
+    <div class="phrase">
+      <div>
+        <div class="tiny">Satz des Tages · phrase of the day</div>
+        <div class="de" lang="de" id="phDe"></div>
+        <div class="en" id="phEn"></div>
+      </div>
+      <div class="acts">
+        <button class="btn sm" type="button" id="phSay" aria-label="Hear the phrase">🔊 Hören</button>
+        <button class="btn sm" type="button" id="phSlow" aria-label="Hear the phrase slowly">🐢 Langsam</button>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <div class="blocks" id="blocks"></div>
+        <div class="bar" aria-hidden="true"><i id="dayBar"></i></div>
+        <div class="tiny" id="dayStatus">0 of 4 blocks</div>
+      </div>
+      <div class="card note">
+        <h3>What I did today</h3>
+        <p class="tiny">Book unit, Todaii article, new words, anything that was hard.</p>
+        <label class="sr" for="dayNote">Notes for this day</label>
+        <textarea id="dayNote" placeholder="z.B. Book: Perfekt with haben. Todaii: article about trains. Hard: dative!"></textarea>
+        <p class="tiny" id="noteSaved">Saved on this device.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STREAK ============ -->
+<style>
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.cal-head b{font:700 18px var(--disp)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal .dow{font:600 12px var(--mono);color:var(--faint);text-align:center;padding-bottom:2px}
+.cal button{aspect-ratio:1;border-radius:10px;border:1px solid var(--line);background:var(--bg2);font:600 13px var(--mono);color:var(--dim);display:grid;place-items:center;padding:0}
+.cal button.part{background:color-mix(in srgb,var(--bl) 35%,var(--bg2));color:var(--ink)}
+.cal button.full{background:var(--grad);color:#fff;border:0}
+.cal button.today{outline:2px solid var(--pu);outline-offset:1px}
+.cal button.sel{box-shadow:inset 0 0 0 2px var(--ink)}
+.cal .pad{visibility:hidden}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--faint)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+.stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:8px;max-height:360px;overflow:auto;padding:2px}
+.stamp{border:1px dashed var(--line2);border-radius:12px;padding:8px 4px;text-align:center;font-size:12px;color:var(--faint)}
+.stamp .s{font-size:26px;line-height:1.2;filter:grayscale(1);opacity:.25}
+.stamp.got{border-style:solid;border-color:color-mix(in srgb,var(--pu) 55%,transparent);background:color-mix(in srgb,var(--pu) 10%,var(--panel));color:var(--ink)}
+.stamp.got .s{filter:none;opacity:1;transform:rotate(-8deg)}
+.stamp.now{outline:2px solid var(--bl)}
+</style>
+<section id="streak" aria-labelledby="streakH">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="kick">Streak · Stempel</div>
+        <h2 id="streakH">Don't break the chain</h2>
+        <p>A day counts for the streak when <b>block 4 (speaking/writing)</b> is done plus any two others. A week with 5 counted days earns a stamp.</p>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <div class="cal-head">
+          <button class="tbtn" id="calPrev" type="button" aria-label="Previous month">‹</button>
+          <b id="calTitle"></b>
+          <button class="tbtn" id="calNext" type="button" aria-label="Next month">›</button>
+        </div>
+        <div class="cal" id="cal" role="grid" aria-label="Study calendar"></div>
+        <div class="legend"><span><i style="background:var(--bg2);border:1px solid var(--line2)"></i>nothing</span><span><i style="background:color-mix(in srgb,var(--bl) 35%,var(--bg2))"></i>some blocks</span><span><i style="background:var(--grad)"></i>counted day</span></div>
+        <p class="tiny" style="margin-top:8px">Tap a day to open it in “Heute”. Best streak: <b id="bestStreak">0</b> days.</p>
+      </div>
+      <div class="card">
+        <h3>Wochenstempel · week stamps</h3>
+        <p class="tiny">One square per week until exam day.</p>
+        <div class="stamps" id="stamps"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAD ============ -->
+<style>
+.pad-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.pen{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line2);background:var(--panel2);font-weight:600;font-size:14px}
+.pen i{width:16px;height:16px;border-radius:50%;background:var(--c)}
+.pen[aria-pressed="true"]{border-color:var(--c,var(--pu));box-shadow:inset 0 0 0 2px var(--c,var(--pu))}
+.sep{width:1px;height:28px;background:var(--line2)}
+.size{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--faint)}
+.size input{width:96px;accent-color:var(--pu)}
+.paper{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line2);background:#fdfcff;touch-action:none}
+body:not(.light) .paper{background:#1d1838}
+.paper.lined{background-image:repeating-linear-gradient(to bottom,transparent 0 35px,rgba(110,168,255,.35) 35px 36px)}
+.paper.grid{background-image:linear-gradient(rgba(167,139,250,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(167,139,250,.22) 1px,transparent 1px);background-size:28px 28px}
+.paper canvas{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}
+.prompt{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+.prompt .de{font:600 17px var(--disp)}
+.gallery{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 8px;scroll-snap-type:x mandatory}
+.gallery button{flex:none;width:120px;border:1px solid var(--line2);border-radius:12px;background:var(--bg2);padding:6px;scroll-snap-align:start;text-align:center;font:600 12px var(--mono);color:var(--dim)}
+.gallery img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border-radius:8px;display:block;margin-bottom:4px}
+.gallery button.sel{border-color:var(--pu);box-shadow:inset 0 0 0 2px var(--pu)}
+</style>
+<section id="pad" aria-labelledby="padH">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="kick">Schreibblock · block 4</div>
+        <h2 id="padH">Handwriting &amp; doodle pad</h2>
+        <p>The A2 writing paper is on paper, so practise by hand with the stylus. Use the gender pens to colour nouns: <b style="color:var(--der)">der</b>, <b style="color:var(--die)">die</b>, <b style="color:var(--das)">das</b>. Each day gets its own page, saved automatically.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="prompt">
+        <div><div class="tiny">Aufgabe für <span id="padDay">heute</span></div><div class="de" lang="de" id="prDe"></div><div class="tiny" id="prEn"></div></div>
+        <button class="btn sm" type="button" id="prNext">↻ Other task</button>
+      </div>
+      <div class="pad-tools" role="toolbar" aria-label="Pad tools">
+        <button class="pen" type="button" data-pen="ink" style="--c:var(--pu)" aria-pressed="true"><i></i>Ink</button>
+        <button class="pen" type="button" data-pen="der" style="--c:var(--der)" aria-pressed="false"><i></i>der</button>
+        <button class="pen" type="button" data-pen="die" style="--c:var(--die)" aria-pressed="false"><i></i>die</button>
+        <button class="pen" type="button" data-pen="das" style="--c:var(--das)" aria-pressed="false"><i></i>das</button>
+        <button class="pen" type="button" data-pen="hl" style="--c:#facc15" aria-pressed="false"><i></i>Marker</button>
+        <button class="pen" type="button" data-pen="eraser" style="--c:var(--faint)" aria-pressed="false">⌫ Eraser</button>
+        <span class="sep" aria-hidden="true"></span>
+        <label class="size">Size <input type="range" id="penSize" min="1" max="18" value="4"></label>
+        <span class="sep" aria-hidden="true"></span>
+        <button class="btn sm" type="button" id="undo" aria-label="Undo">↶</button>
+        <button class="btn sm" type="button" id="redo" aria-label="Redo">↷</button>
+        <button class="btn sm" type="button" id="paperBtn">Lines</button>
+        <button class="btn sm" type="button" id="clearBtn">Clear</button>
+        <button class="btn sm" type="button" id="saveImg">⬇ Save image</button>
+      </div>
+      <div class="paper lined" id="paper"><canvas id="cv" aria-label="Drawing pad. Draw with a stylus, finger or mouse."></canvas></div>
+      <p class="tiny" id="padStatus" style="margin-top:8px">Pages are saved on this device.</p>
+      <h3 style="margin:16px 0 8px">Past pages</h3>
+      <div class="gallery" id="gallery"><span class="tiny">Your pages will appear here.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VOICE ============ -->
+<style>
+.rec{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.recdot{width:12px;height:12px;border-radius:50%;background:var(--bad);display:none;animation:blink 1s infinite}
+.recording .recdot{display:inline-block}
+@keyframes blink{50%{opacity:.25}}
+.clips{display:grid;gap:10px;margin-top:14px}
+.clip{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px}
+.clip audio{flex:1;min-width:200px;height:40px}
+.say{font:700 20px var(--disp);margin:6px 0 12px}
+.steps{margin:0;padding-left:20px;color:var(--dim)}
+.steps li{margin:4px 0}
+</style>
+<section id="voice" aria-labelledby="voiceH">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="kick">Sprechen · block 4</div>
+        <h2 id="voiceH">Record &amp; compare</h2>
+        <p>Hear the German voice, record yourself saying the same thing, then play both one after the other. Tiny daily recordings are the closest thing to a speaking partner.</p>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <div class="tiny">Say this</div>
+        <div class="say" lang="de" id="sayDe"></div>
+        <div class="rec" id="recBox">
+          <button class="btn" type="button" id="hearBtn">🔊 German voice</button>
+          <button class="btn pri" type="button" id="recBtn"><span class="recdot"></span><span id="recLab">● Record</span></button>
+          <button class="btn" type="button" id="cmpBtn" disabled>⇄ Compare</button>
+          <span class="mono tiny" id="recTime"></span>
+        </div>
+        <p class="tiny" id="recMsg" style="margin-top:10px"></p>
+        <div class="clips" id="clips"></div>
+      </div>
+      <div class="card">
+        <h3>How to use it</h3>
+        <ol class="steps">
+          <li>Tap 🔊 and listen twice. Use 🐢 in “Heute” for the slow version.</li>
+          <li>Record the phrase. Then record 3–4 sentences of your own about your day.</li>
+          <li>Tap ⇄ Compare: German voice first, then you.</li>
+          <li>Listen for <b>ü, ö, ä, ch</b> and the final <b>-en</b>.</li>
+        </ol>
+        <p class="tiny" style="margin-top:10px">Recordings stay on this tablet for 14 days and are not included in the backup file. Use ⬇ to keep one.</p>
+        <p class="tiny" id="voiceInfo"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PLAN ============ -->
+<style>
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.badge{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;border:1px dashed var(--line2);color:var(--faint);font-weight:600;font-size:14px}
+.badge .e{font-size:20px;filter:grayscale(1);opacity:.35}
+.badge.got{border-style:solid;border-color:var(--pu);color:var(--ink);background:color-mix(in srgb,var(--pu) 12%,var(--panel))}
+.badge.got .e{filter:none;opacity:1}
+.phases{display:grid;gap:14px}
+.ph{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.ph.now{border-color:var(--pu);box-shadow:0 0 0 1px var(--pu),var(--shadow)}
+.ph-head{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 18px;background:none;border:0;text-align:left}
+.ph-num{width:42px;height:42px;border-radius:12px;background:var(--panel2);display:grid;place-items:center;font:800 18px var(--disp)}
+.ph.now .ph-num{background:var(--grad);color:#fff}
+.ph-head h3{font-size:18px}
+.ph-head .d{font-size:13px;color:var(--faint)}
+.ph-pct{font:700 14px var(--mono);color:var(--dim)}
+.ph-body{padding:0 18px 18px;display:none}
+.ph.open .ph-body{display:block}
+.ph-mini{height:6px;background:var(--line2);border-radius:999px;overflow:hidden;margin:4px 18px 0}
+.ph-mini i{display:block;height:100%;background:var(--grad);width:0}
+.goal{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.goal label{cursor:pointer}
+.goal .chk{flex:none;margin-top:1px}
+.goal.ms{color:var(--pu2);font-weight:600}
+body.light .goal.ms{color:var(--pu)}
+.nowtag{font:600 11px var(--mono);background:var(--grad);color:#fff;padding:3px 8px;border-radius:999px;margin-left:8px;vertical-align:2px}
+</style>
+<section id="plan" aria-labelledby="planH">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="kick">Der Plan · Dec 2026 → Jul 2027</div>
+        <h2 id="planH">Six phases, six badges</h2>
+        <p>Tick goals as you finish them. A phase's badge unlocks when every goal in it is ticked. The current phase is open and outlined.</p>
+      </div>
+    </div>
+    <div class="badges" id="badges"></div>
+    <div class="phases" id="phases"></div>
+  </div>
+</section>
+
+<!-- ============ MOCKS ============ -->
+<style>
+.mform{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:end}
+@media(max-width:640px){.mform{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mform label{font-size:13px;color:var(--faint);display:block;margin-bottom:4px}
+.mform input,.mform select{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line2);background:var(--bg2);padding:0 10px;font-size:16px}
+.mbars{display:grid;gap:12px;margin-top:6px}
+.mrow{display:grid;grid-template-columns:90px minmax(0,1fr) 52px;gap:10px;align-items:center;font-size:14px}
+.mtrack{position:relative;height:16px;background:var(--line2);border-radius:999px;overflow:visible}
+.mtrack i{display:block;height:100%;border-radius:999px;background:var(--grad)}
+.mtrack i.low{background:linear-gradient(90deg,var(--bad),#f59e0b)}
+.mtrack::after{content:"";position:absolute;left:60%;top:-4px;bottom:-4px;width:2px;background:var(--ink);opacity:.55}
+.mlist{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+.mlist th,.mlist td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+.mlist th{color:var(--faint);font-weight:600;font-size:13px}
+.del{border:0;background:none;color:var(--faint);font-size:18px;min-width:36px;min-height:36px}
+.rule{border-radius:14px;padding:14px 16px;margin-top:14px;border:1px solid var(--line2);background:var(--bg2)}
+.rule.warn{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,var(--panel))}
+.rule.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--panel))}
+</style>
+<section id="mocks" aria-labelledby="mocksH">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="kick">Probeprüfungen · from April</div>
+        <h2 id="mocksH">Mock scores</h2>
+        <p>Log every timed practice module from the free Goethe A2 exam training. The line on each bar marks 60%, the target to aim above (check the current pass rules on the Goethe website).</p>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <form class="mform" id="mForm">
+          <div><label for="mDate">Date</label><input type="date" id="mDate" required></div>
+          <div><label for="mMod">Module</label><select id="mMod"><option>Lesen</option><option>Hören</option><option>Schreiben</option><option>Sprechen</option></select></div>
+          <div><label for="mScore">Score %</label><input type="number" id="mScore" min="0" max="100" inputmode="numeric" required placeholder="0–100"></div>
+          <div><button class="btn pri" type="submit" style="width:100%">Add</button></div>
+        </form>
+        <div style="overflow-x:auto"><table class="mlist" id="mTable"><thead><tr><th>Date</th><th>Module</th><th>Score</th><th><span class="sr">Delete</span></th></tr></thead><tbody></tbody></table></div>
+        <p class="tiny" id="mEmpty">No mocks yet. They start in April.</p>
+      </div>
+      <div class="card">
+        <h3>Latest score per module</h3>
+        <div class="mbars" id="mBars" style="margin-top:12px"></div>
+        <div class="rule" id="mRule"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BACKUP ============ -->
+<style>
+.bk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:760px){.bk{grid-template-columns:minmax(0,1fr)}}
+.bk .card h3{margin-bottom:6px}
+.bk .card .btn{margin-top:10px}
+.danger{border-color:color-mix(in srgb,var(--bad) 45%,transparent)}
+.btn.red{background:var(--bad);color:#fff;border:0}
+.howto{margin-top:14px}
+.howto ol{margin:6px 0 0;padding-left:20px;color:var(--dim)}
+footer{padding:40px 0 60px;color:var(--faint);font-size:13px;text-align:center}
+</style>
+<section id="backup" aria-labelledby="backupH">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="kick">Sicherung · backup</div>
+        <h2 id="backupH">Keep your progress safe</h2>
+        <p>Everything is saved in this browser on this tablet. Clearing browser data deletes it, so download a backup every Sunday.</p>
+      </div>
+    </div>
+    <div class="bk">
+      <div class="card">
+        <h3>⬇ Download backup</h3>
+        <p class="tiny">Ticks, notes, plan, mocks, exam date and pad pages in one small file.</p>
+        <button class="btn pri" type="button" id="exportBtn">Download backup</button>
+        <p class="tiny" id="lastBk"></p>
+      </div>
+      <div class="card">
+        <h3>⬆ Restore backup</h3>
+        <p class="tiny">Pick a backup file. This replaces what's on this tablet.</p>
+        <label class="btn" for="importFile" style="margin-top:10px">Choose file…</label>
+        <input type="file" id="importFile" accept=".json,application/json" class="sr">
+        <p class="tiny" id="importMsg"></p>
+      </div>
+      <div class="card danger">
+        <h3>Start over</h3>
+        <p class="tiny">Deletes all progress on this tablet. Tap twice to confirm.</p>
+        <button class="btn" type="button" id="resetBtn">Reset everything</button>
+      </div>
+    </div>
+    <div class="card howto">
+      <h3>Make it an app on the tablet</h3>
+      <ol>
+        <li>Open this file in <b>Chrome</b>.</li>
+        <li>Tap the ⋮ menu → <b>Add to Home screen</b>.</li>
+        <li>Open it from the icon every day. It works offline.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+</main>
+<footer>Mein Deutschplan · page 1 of 5 · Study tracker · made with love for a future A2 certificate 🥨</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id);
+const pad2=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());
+const parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MON=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const WD=['So','Mo','Di','Mi','Do','Fr','Sa'];
+const todayStr=()=>ymd(new Date());
+const fmtDay=s=>{const d=parse(s);return WD[d.getDay()]+', '+d.getDate()+'. '+MON[d.getMonth()]};
+let toastT;
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2200)};
+
+/* ---------- state ---------- */
+const KEY='dp1:state';
+let S={theme:null,exam:'',days:{},plan:{},mocks:[],best:0,lastBackup:''};
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Could not save — storage is full or blocked')}};
+const day=k=>S.days[k]||(S.days[k]={b:[0,0,0,0],n:''});
+
+/* ---------- theme ---------- */
+const SUN='<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+const MOON='<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
+const applyTheme=()=>{const light=S.theme?S.theme==='light':matchMedia('(prefers-color-scheme: light)').matches;document.body.classList.toggle('light',light);$('themeIco').innerHTML=light?MOON:SUN;document.querySelector('meta[name=theme-color]').content=light?'#f5f3ff':'#0e0b1a'};
+$('themeBtn').addEventListener('click',()=>{S.theme=document.body.classList.contains('light')?'dark':'light';save();applyTheme();padRedrawBg()});
+applyTheme();
+
+/* ---------- content ---------- */
+const PHRASES=[
+['Wie geht es dir?','How are you?'],
+['Ich habe heute keine Zeit.',"I don't have time today."],
+['Kannst du das bitte wiederholen?','Can you repeat that, please?'],
+['Ich verstehe das nicht.',"I don't understand that."],
+['Was hast du am Wochenende gemacht?','What did you do at the weekend?'],
+['Ich bin gestern ins Kino gegangen.','I went to the cinema yesterday.'],
+['Ich habe einen Kuchen gebacken.','I baked a cake.'],
+['Wie spät ist es?','What time is it?'],
+['Ich hätte gern einen Kaffee, bitte.',"I'd like a coffee, please."],
+['Wo ist der Bahnhof?','Where is the station?'],
+['Ich komme aus Indien.','I come from India.'],
+['Ich lerne seit drei Monaten Deutsch.',"I've been learning German for three months."],
+['Am Montag muss ich arbeiten.','On Monday I have to work.'],
+['Hast du Lust, ins Kino zu gehen?','Do you feel like going to the cinema?'],
+['Leider kann ich nicht kommen, weil ich krank bin.',"Unfortunately I can't come because I'm ill."],
+['Ich finde, dass Deutsch Spaß macht.','I think German is fun.'],
+['Wie viel kostet das?','How much does that cost?'],
+['Ich möchte einen Termin machen.',"I'd like to make an appointment."],
+['Mir ist kalt.',"I'm cold."],
+['Das Wetter ist heute schön.','The weather is nice today.'],
+['Ich stehe jeden Tag um sieben Uhr auf.','I get up at seven every day.'],
+['Kannst du mir helfen?','Can you help me?'],
+['Ich habe Kopfschmerzen.','I have a headache.'],
+['Wir treffen uns um acht vor dem Café.',"We'll meet at eight in front of the café."],
+['Ich wohne in einer kleinen Wohnung.','I live in a small flat.'],
+['Mein Bruder ist älter als ich.','My brother is older than me.'],
+['Was machst du gern in deiner Freizeit?','What do you like doing in your free time?'],
+['Vielen Dank für die Einladung!','Thanks a lot for the invitation!'],
+['Ich freue mich auf das Wochenende.',"I'm looking forward to the weekend."],
+['Entschuldigung, ich bin zu spät.',"Sorry, I'm late."],
+['Gestern war ich sehr müde.','Yesterday I was very tired.'],
+['Ich fahre mit dem Bus zur Arbeit.','I go to work by bus.'],
+['Können wir den Termin verschieben?','Can we move the appointment?'],
+['Ich habe meinen Schlüssel vergessen.','I forgot my key.'],
+['Schönes Wochenende!','Have a nice weekend!']
+];
+const PROMPTS=[
+['Was hast du heute gemacht? Schreib 4–5 Sätze im Perfekt.','What did you do today? 4–5 sentences in the past tense.'],
+['Zeichne dein Zimmer und beschrifte alles mit der, die, das.','Draw your room and label everything with der/die/das.'],
+['Schreib eine SMS: Du kommst zu spät zum Treffen.',"Write a text: you're running late for a meeting."],
+['Schreib eine E-Mail an eine Freundin: Einladung zum Geburtstag.','Write an email to a friend inviting her to your birthday.'],
+['Zeichne deine Familie und schreib die Namen mit Artikel (der Vater …).','Draw your family and label them with articles.'],
+['Zeichne dein Frühstück und beschrifte es mit der, die, das.','Draw your breakfast and label it with der/die/das.'],
+['Was machst du am Samstag und am Sonntag?','What are you doing on Saturday and Sunday?'],
+['Schreib eine Absage: Du kannst nicht zur Party kommen. Warum?',"Decline an invitation: you can't come to the party. Why?"],
+['Zeichne deine Stadt: Bahnhof, Supermarkt, Park – mit Artikeln.','Draw your town: station, supermarket, park, with articles.'],
+['Wie ist das Wetter heute? Schreib 4 Sätze.',"What's the weather like today? 4 sentences."]
+];
+const BLOCKS=[
+{t:'Vocab warm-up',m:10,tool:'Duolingo or the A2 word list',e:'📚'},
+{t:'Grammar & exercises',m:15,tool:'Complete German (book), written down',e:'✏️'},
+{t:'Reading / listening',m:10,tool:'Todaii article or the book audio',e:'🎧'},
+{t:'Produce German',m:10,tool:'Write 4–5 sentences or record yourself',e:'🗣️',star:true}
+];
+const dayIndex=s=>Math.floor(parse(s).getTime()/864e5);
+const phraseFor=s=>PHRASES[((dayIndex(s)%PHRASES.length)+PHRASES.length)%PHRASES.length];
+
+/* ---------- speech ---------- */
+let deVoice=null;
+const pickVoice=()=>{if(!('speechSynthesis' in window))return;const v=speechSynthesis.getVoices();deVoice=v.find(x=>/^de(-|_)DE/i.test(x.lang))||v.find(x=>/^de/i.test(x.lang))||null;
+  $('voiceInfo').textContent=deVoice?'German voice: '+deVoice.name:(v.length?'No German voice found. Install one in Android Settings → Text-to-speech → Google → Install voice data → Deutsch.':'')};
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+const speak=(txt,rate=.9)=>new Promise(res=>{if(!('speechSynthesis' in window)){toast('Speech is not supported in this browser');return res()}
+  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='de-DE';if(deVoice)u.voice=deVoice;u.rate=rate;u.onend=res;u.onerror=res;speechSynthesis.speak(u)});
+
+/* ---------- countdown ---------- */
+const renderCount=()=>{$('examDate').value=S.exam||'';
+  if(!S.exam){$('cdBig').textContent='—';$('cdLab').textContent='Exam day';$('cdSub').textContent="Set the date once you've booked it.";return}
+  const diff=Math.round((parse(S.exam)-parse(todayStr()))/864e5);
+  $('cdLab').textContent='Goethe A2 · '+fmtDay(S.exam);
+  if(diff>0){$('cdBig').textContent=diff;$('cdSub').textContent=diff===1?'day to go. Morgen! Sleep early.':'days to go · about '+Math.max(1,Math.round(diff/7))+' weeks'}
+  else if(diff===0){$('cdBig').textContent='Heute';$('cdSub').textContent='Viel Erfolg! You are ready.'}
+  else{$('cdBig').textContent='✓';$('cdSub').textContent='Exam done. On to B1!'}};
+$('examDate').addEventListener('change',e=>{S.exam=e.target.value;save();renderCount();renderStamps()});
+
+/* ---------- today ---------- */
+let cur=todayStr();
+const counted=k=>{const d=S.days[k];if(!d)return false;const n=d.b.reduce((a,b)=>a+b,0);return d.b[3]&&n>=3};
+const nDone=k=>S.days[k]?S.days[k].b.reduce((a,b)=>a+b,0):0;
+const fmtT=s=>Math.floor(s/60)+':'+pad2(s%60);
+let timer={i:-1,left:0,total:0,id:null};
+const renderBlocks=()=>{const d=S.days[cur]||{b:[0,0,0,0]};
+  $('blocks').innerHTML=BLOCKS.map((b,i)=>{const tot=b.m*60,run=timer.i===i,left=run?timer.left:tot,p=run?Math.round((1-left/tot)*100):0;
+    return `<div class="blk ${d.b[i]?'done':''} ${b.star?'star':''}">
+      <input type="checkbox" class="chk" id="b${i}" data-i="${i}" ${d.b[i]?'checked':''} aria-label="${esc(b.t)} done">
+      <label for="b${i}"><h3>${b.e} ${i+1}. ${esc(b.t)}${b.star?' <span class="tiny">· never skip</span>':''}</h3><div class="meta">${b.m} min · ${esc(b.tool)}</div></label>
+      <div class="timer"><div class="ring" style="--p:${p}"><span id="tl${i}">${fmtT(left)}</span></div>
+      <button class="tbtn" type="button" data-t="${i}" aria-label="${run&&timer.id?'Pause':'Start'} ${b.m}-minute timer">${run&&timer.id?'⏸':'▶'}</button></div></div>`}).join('');
+  const n=d.b.reduce((a,b)=>a+b,0);$('dayBar').style.width=n*25+'%';
+  $('dayStatus').textContent=n+' of 4 blocks'+(counted(cur)?' · counts for your streak ✓':(d.b[3]?'':' · block 4 is needed for the streak'));};
+const setBlock=(i,v)=>{day(cur).b[i]=v?1:0;save();renderBlocks();renderAll()};
+$('blocks').addEventListener('change',e=>{if(e.target.matches('.chk')){setBlock(+e.target.dataset.i,e.target.checked);if(e.target.checked&&counted(cur)&&nDone(cur)===4)toast('Alle vier! Super gemacht 🎉')}});
+let actx;
+const chime=()=>{try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();[0,.18,.36].forEach((t,k)=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=[660,880,1100][k];o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.0001,actx.currentTime+t);g.gain.exponentialRampToValueAtTime(.25,actx.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+t+.3);o.start(actx.currentTime+t);o.stop(actx.currentTime+t+.32)})}catch(e){}
+  if(navigator.vibrate)navigator.vibrate([200,100,200])};
+const tick=()=>{timer.left--;const el=$('tl'+timer.i);if(el){el.textContent=fmtT(timer.left);el.parentElement.style.setProperty('--p',Math.round((1-timer.left/timer.total)*100))}
+  if(timer.left<=0){clearInterval(timer.id);const i=timer.i;timer={i:-1,left:0,total:0,id:null};chime();toast('Fertig! Block '+(i+1)+' done ✓');setBlock(i,1)}};
+$('blocks').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;const i=+b.dataset.t;
+  try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}
+  if(timer.i===i){if(timer.id){clearInterval(timer.id);timer.id=null}else timer.id=setInterval(tick,1000)}
+  else{clearInterval(timer.id);timer={i,left:BLOCKS[i].m*60,total:BLOCKS[i].m*60,id:setInterval(tick,1000)}}
+  renderBlocks()});
+const renderToday=()=>{const t=todayStr();$('dayLabel').textContent=cur===t?'Heute · '+fmtDay(cur).split(', ')[1]:fmtDay(cur);$('dayNext').disabled=cur>=t;
+  const [de,en]=phraseFor(cur);$('phDe').textContent=de;$('phEn').textContent=en;$('sayDe').textContent=de;
+  $('dayNote').value=(S.days[cur]&&S.days[cur].n)||'';renderBlocks();};
+$('dayPrev').addEventListener('click',()=>{cur=ymd(addDays(parse(cur),-1));renderToday();padLoad()});
+$('dayNext').addEventListener('click',()=>{if(cur<todayStr()){cur=ymd(addDays(parse(cur),1));renderToday();padLoad()}});
+$('phSay').addEventListener('click',()=>speak(phraseFor(cur)[0]));
+$('phSlow').addEventListener('click',()=>speak(phraseFor(cur)[0],.6));
+let noteT;$('dayNote').addEventListener('input',e=>{clearTimeout(noteT);noteT=setTimeout(()=>{day(cur).n=e.target.value;save();$('noteSaved').textContent='Saved ✓'},400)});
+
+/* ---------- streak & calendar ---------- */
+const streak=()=>{let d=new Date();if(!counted(ymd(d)))d=addDays(d,-1);let n=0;while(counted(ymd(d))){n++;d=addDays(d,-1)}return n};
+let calM=new Date();calM.setDate(1);
+const renderCal=()=>{const y=calM.getFullYear(),m=calM.getMonth();$('calTitle').textContent=MON[m]+' '+y;
+  const first=(new Date(y,m,1).getDay()+6)%7,len=new Date(y,m+1,0).getDate(),t=todayStr();
+  let h=['Mo','Di','Mi','Do','Fr','Sa','So'].map(x=>`<div class="dow">${x}</div>`).join('');
+  for(let i=0;i<first;i++)h+='<span class="pad"></span>';
+  for(let d=1;d<=len;d++){const k=y+'-'+pad2(m+1)+'-'+pad2(d),c=counted(k)?'full':(nDone(k)?'part':'');
+    h+=`<button type="button" data-k="${k}" class="${c} ${k===t?'today':''} ${k===cur?'sel':''}" ${k>t?'disabled':''} aria-label="${fmtDay(k)}: ${nDone(k)} of 4 blocks">${d}</button>`}
+  $('cal').innerHTML=h};
+$('cal').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;cur=b.dataset.k;renderToday();renderCal();padLoad();$('today').scrollIntoView()});
+$('calPrev').addEventListener('click',()=>{calM.setMonth(calM.getMonth()-1);renderCal()});
+$('calNext').addEventListener('click',()=>{calM.setMonth(calM.getMonth()+1);renderCal()});
+
+/* ---------- week stamps ---------- */
+const STICK=['🥨','⭐','🏰','🚲','🎵','🌻','🍰','🚂','🎈','🦉','🍎','🌙','🐻','🧁','🌈','🎻'];
+const START=parse('2026-12-14'); /* a Monday */
+const renderStamps=()=>{const end=S.exam?parse(S.exam):parse('2027-07-31');const weeks=Math.max(1,Math.ceil((end-START)/(7*864e5))+1);const t=parse(todayStr());let got=0,h='';
+  for(let w=0;w<weeks;w++){const ws=addDays(START,w*7);let n=0;for(let d=0;d<7;d++)if(counted(ymd(addDays(ws,d))))n++;
+    const ok=n>=5;if(ok)got++;const now=t>=ws&&t<addDays(ws,7);
+    h+=`<div class="stamp ${ok?'got':''} ${now?'now':''}" title="Week of ${ws.getDate()}. ${MON[ws.getMonth()]}: ${n}/5 days"><div class="s">${STICK[w%STICK.length]}</div>W${w+1}<br>${n}/5</div>`}
+  $('stamps').innerHTML=h;return got};
+
+/* ---------- plan ---------- */
+const PLAN=[
+{id:'p1',t:'Lock down A1',d:'Now – 31 Jan',s:'2026-12-14',e:'2027-01-31',b:['🧱','A1 Fundament'],g:[
+ 'Book: the early units — greetings, present tense, numbers, word order',
+ 'Book: accusative case and modal verbs (können, müssen, wollen…)',
+ 'Learn the der/die/das colours: blue, red, green',
+ 'Do one Goethe A2 practice test, untimed. The score doesn\'t matter',
+ '★ Milestone: introduce yourself and describe your day in 8–10 sentences without help']},
+{id:'p2',t:'The A2 core',d:'1 Feb – 31 Mar',s:'2027-02-01',e:'2027-03-31',b:['🧩','A2 Kern'],g:[
+ 'Book: Perfekt (past tense) with haben and sein',
+ 'Book: dative case and prepositions',
+ 'Book: separable verbs and weil/dass sentences — all done by 31 March',
+ '~20 new words a day from the A2 word list, one topic per week',
+ 'One short email or message a week (invite, cancel, ask for information)',
+ 'Early March: check the Max Mueller Bhavan June–July exam dates and note the registration day',
+ '★ Milestone: tell someone what you did last weekend, in the past tense']},
+{id:'p3',t:'Switch to exam mode',d:'April',s:'2027-04-01',e:'2027-04-30',b:['🎯','Prüfungsmodus'],g:[
+ 'Book: revision only — later units wait until after the exam',
+ 'Two timed exam modules a week (alternate Lesen, Hören, Schreiben, Sprechen)',
+ 'Speaking: two 15-minute sessions a week with a partner',
+ '★ Book the exam on the day registration opens']},
+{id:'p4',t:'Fix the weak spots',d:'May',s:'2027-05-01',e:'2027-05-31',b:['🛠️','Schwachstellen'],g:[
+ 'Two full timed mock exams this month (log them below)',
+ 'Weakest module gets half of every grammar block',
+ 'Compare your writing with the model answers in the Goethe practice material',
+ '★ Mid-May: check the backup rule in the Mocks section']},
+{id:'p5',t:'Final stretch',d:'June',s:'2027-06-01',e:'2027-06-30',b:['🏁','Endspurt'],g:[
+ 'A full mock every weekend, then review only the mistakes',
+ 'Last week: light revision, early nights, nothing new',
+ 'Exam-day bag: ID, exam receipt, pens, water — and arrive early',
+ '★ Sit the Goethe-Zertifikat A2']},
+{id:'p6',t:'Weiter zu B1',d:'After the exam',s:'2027-07-01',e:'2099-12-31',b:['🚀','B1 Start'],g:[
+ 'Take a short, proper break',
+ 'Continue the book\'s B1-level units',
+ '★ Make a new plan for B1']}
+];
+const phaseDone=p=>p.g.every((_,i)=>S.plan[p.id+'-'+i]);
+const renderPlan=()=>{const t=todayStr();let badges=0;
+  $('phases').innerHTML=PLAN.map((p,pi)=>{const n=p.g.filter((_,i)=>S.plan[p.id+'-'+i]).length,now=t>=p.s&&t<=p.e,pct=Math.round(n/p.g.length*100);
+    return `<div class="ph ${now?'now open':''}" id="ph-${p.id}">
+      <button type="button" class="ph-head" aria-expanded="${now}" aria-controls="pb-${p.id}"><span class="ph-num">${pi+1}</span><span><h3>${esc(p.t)}${now?'<span class="nowtag">NOW</span>':''}</h3><span class="d">${esc(p.d)} · ${p.b[0]} ${esc(p.b[1])}</span></span><span class="ph-pct">${n}/${p.g.length}</span></button>
+      <div class="ph-mini"><i style="width:${pct}%"></i></div>
+      <div class="ph-body" id="pb-${p.id}">${p.g.map((g,i)=>{const k=p.id+'-'+i,ms=g.startsWith('★');return `<div class="goal ${ms?'ms':''}"><input type="checkbox" class="chk" id="g-${k}" data-g="${k}" ${S.plan[k]?'checked':''}><label for="g-${k}">${esc(g)}</label></div>`}).join('')}</div></div>`}).join('');
+  $('badges').innerHTML=PLAN.map(p=>{const ok=phaseDone(p);if(ok)badges++;return `<div class="badge ${ok?'got':''}" title="${ok?'Unlocked':'Finish phase: '+esc(p.t)}"><span class="e">${p.b[0]}</span>${esc(p.b[1])}</div>`}).join('');
+  return badges};
+$('phases').addEventListener('click',e=>{const h=e.target.closest('.ph-head');if(!h)return;const ph=h.parentElement;ph.classList.toggle('open');h.setAttribute('aria-expanded',ph.classList.contains('open'))});
+$('phases').addEventListener('change',e=>{const k=e.target.dataset.g;if(!k)return;const pid=k.split('-')[0],p=PLAN.find(x=>x.id===pid),was=phaseDone(p);S.plan[k]=e.target.checked;save();
+  const open=[...document.querySelectorAll('.ph.open')].map(x=>x.id);renderAll();open.forEach(id=>{const el=$(id);if(el){el.classList.add('open');el.querySelector('.ph-head').setAttribute('aria-expanded','true')}});
+  if(!was&&phaseDone(p)){toast('Badge unlocked: '+p.b[0]+' '+p.b[1]);chime()}});
+
+/* ---------- mocks ---------- */
+const MODS=['Lesen','Hören','Schreiben','Sprechen'];
+$('mDate').value=todayStr();
+$('mForm').addEventListener('submit',e=>{e.preventDefault();const s=Math.max(0,Math.min(100,+$('mScore').value));if(isNaN(s))return;
+  S.mocks.push({id:Date.now(),d:$('mDate').value||todayStr(),m:$('mMod').value,s});save();$('mScore').value='';renderMocks();toast('Mock saved')});
+$('mTable').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;S.mocks=S.mocks.filter(x=>x.id!=b.dataset.del);save();renderMocks()});
+const renderMocks=()=>{const list=[...S.mocks].sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id);
+  $('mTable').querySelector('tbody').innerHTML=list.map(x=>`<tr><td class="mono">${esc(x.d)}</td><td>${esc(x.m)}</td><td><b>${+x.s}%</b></td><td><button class="del" type="button" data-del="${x.id}" aria-label="Delete this score">×</button></td></tr>`).join('');
+  $('mEmpty').style.display=list.length?'none':'block';
+  const latest={};list.forEach(x=>{if(!(x.m in latest))latest[x.m]=x.s});
+  $('mBars').innerHTML=MODS.map(m=>{const v=latest[m];return `<div class="mrow"><span>${m}</span><div class="mtrack" aria-label="${m}: ${v==null?'no score yet':v+'%'}"><i class="${v!=null&&v<60?'low':''}" style="width:${v||0}%"></i></div><b class="mono">${v==null?'—':v+'%'}</b></div>`}).join('');
+  const low=MODS.filter(m=>latest[m]!=null&&latest[m]<60),have=MODS.filter(m=>latest[m]!=null).length,t=todayStr(),r=$('mRule');
+  if(t<'2027-05-15'){r.className='rule';r.innerHTML='<b>Backup rule (from 15 May):</b> if two or more modules are still well under 60%, take <b>A1 in June</b> for a sure certificate and move A2 to the autumn.'+(low.length>=2?' <br><span style="color:var(--warn)">Right now '+low.length+' modules are under 60%: keep going, there is time.</span>':'')}
+  else if(low.length>=2){r.className='rule warn';r.innerHTML='<b>⚠ Backup rule:</b> '+low.join(', ')+' are under 60%. Consider booking <b>A1 in June</b> and moving A2 to the autumn. Talk it through before deciding.'}
+  else if(have===4){r.className='rule good';r.innerHTML='<b>✓ On track.</b> All modules are at or above 60%'+(low.length?', except '+low[0]+'. Give it extra time.':'. Keep the mocks going.')}
+  else{r.className='rule';r.innerHTML='<b>Backup rule:</b> log a recent score for all four modules to check it.'}};
+
+/* ---------- IndexedDB (pad pages + recordings) ---------- */
+let dbp=null;
+const db=()=>dbp||(dbp=new Promise((res,rej)=>{if(!window.indexedDB)return rej('no idb');const r=indexedDB.open('dp1',1);r.onupgradeneeded=()=>{r.result.createObjectStore('pads');r.result.createObjectStore('recs')};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
+const tx=async(store,mode,fn)=>{const d=await db();return new Promise((res,rej)=>{const t=d.transaction(store,mode),s=t.objectStore(store);let out;const q=fn(s);if(q)q.onsuccess=()=>{out=q.result};t.oncomplete=()=>res(out);t.onerror=()=>rej(t.error)})};
+const idbGet=(st,k)=>tx(st,'readonly',s=>s.get(k)).catch(()=>null);
+const idbPut=(st,k,v)=>tx(st,'readwrite',s=>s.put(v,k)).catch(()=>toast('Could not save to the tablet'));
+const idbDel=(st,k)=>tx(st,'readwrite',s=>s.delete(k)).catch(()=>{});
+const idbAll=async st=>{try{const d=await db();return await new Promise((res,rej)=>{const out=[];const c=d.transaction(st).objectStore(st).openCursor();c.onsuccess=()=>{const x=c.result;if(x){out.push([x.key,x.value]);x.continue()}else res(out)};c.onerror=()=>rej(c.error)})}catch(e){return[]}};
+
+/* ---------- drawing pad ---------- */
+const cv=$('cv'),ctx=cv.getContext('2d');
+const W=1600,H=1200;cv.width=W;cv.height=H;
+let pen='ink',drawing=false,last=null,undoS=[],redoS=[],paperMode=0,prIdx=0,saveT;
+const penColor=()=>{const cs=getComputedStyle(document.body);return{ink:cs.getPropertyValue('--pu'),der:cs.getPropertyValue('--der'),die:cs.getPropertyValue('--die'),das:cs.getPropertyValue('--das'),hl:'rgba(250,204,21,.38)'}[pen]||'#888'};
+const snap=()=>{undoS.push(ctx.getImageData(0,0,W,H));if(undoS.length>25)undoS.shift();redoS=[]};
+const pos=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height,p:e.pressure&&e.pointerType==='pen'?e.pressure:.5}};
+cv.addEventListener('pointerdown',e=>{if(e.button>0)return;e.preventDefault();cv.setPointerCapture(e.pointerId);snap();drawing=true;last=pos(e);dot(last)});
+cv.addEventListener('pointermove',e=>{if(!drawing)return;e.preventDefault();const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];evs.forEach(ev=>{const p=pos(ev);seg(last,p);last=p})});
+const end=()=>{if(!drawing)return;drawing=false;last=null;clearTimeout(saveT);saveT=setTimeout(padSave,500)};
+cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);cv.addEventListener('pointerleave',end);
+const width=p=>{const base=+$('penSize').value*(W/800);return pen==='hl'?base*4:pen==='eraser'?base*5:base*(.55+p.p*.9)};
+const style=()=>{ctx.globalCompositeOperation=pen==='eraser'?'destination-out':(pen==='hl'?'multiply':'source-over');ctx.strokeStyle=ctx.fillStyle=pen==='eraser'?'#000':penColor();ctx.lineCap=ctx.lineJoin='round'};
+const dot=p=>{style();ctx.beginPath();ctx.arc(p.x,p.y,width(p)/2,0,Math.PI*2);ctx.fill()};
+const seg=(a,b)=>{style();ctx.lineWidth=width(b);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()};
+document.querySelectorAll('[data-pen]').forEach(b=>b.addEventListener('click',()=>{pen=b.dataset.pen;document.querySelectorAll('[data-pen]').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+$('undo').addEventListener('click',()=>{if(!undoS.length)return;redoS.push(ctx.getImageData(0,0,W,H));ctx.putImageData(undoS.pop(),0,0);padSave()});
+$('redo').addEventListener('click',()=>{if(!redoS.length)return;undoS.push(ctx.getImageData(0,0,W,H));ctx.putImageData(redoS.pop(),0,0);padSave()});
+let clearArm=0;$('clearBtn').addEventListener('click',()=>{if(!clearArm){clearArm=1;$('clearBtn').textContent='Tap again to clear';setTimeout(()=>{clearArm=0;$('clearBtn').textContent='Clear'},2500);return}clearArm=0;$('clearBtn').textContent='Clear';snap();ctx.clearRect(0,0,W,H);padSave()});
+const PAPERS=[['lined','Lines'],['grid','Grid'],['','Blank']];
+const padRedrawBg=()=>{};
+$('paperBtn').addEventListener('click',()=>{paperMode=(paperMode+1)%3;$('paper').className='paper '+PAPERS[paperMode][0];$('paperBtn').textContent=PAPERS[(paperMode+1)%3][1]});
+$('saveImg').addEventListener('click',()=>{const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='#ffffff';x.fillRect(0,0,W,H);
+  if(paperMode===0){x.fillStyle='rgba(110,168,255,.45)';for(let y=72;y<H;y+=72)x.fillRect(0,y,W,2)}
+  x.drawImage(cv,0,0);const a=document.createElement('a');a.download='deutsch-pad-'+cur+'.png';a.href=c.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove()});
+const blank=()=>{const d=ctx.getImageData(0,0,W,H).data;for(let i=3;i<d.length;i+=64)if(d[i])return false;return true};
+const padSave=async()=>{const k=cur;if(blank()){await idbDel('pads',k)}else await idbPut('pads',k,cv.toDataURL('image/png'));$('padStatus').textContent='Saved ✓ '+fmtDay(k);renderGallery()};
+const padLoad=async()=>{undoS=[];redoS=[];ctx.clearRect(0,0,W,H);$('padDay').textContent=cur===todayStr()?'heute':fmtDay(cur);prIdx=dayIndex(cur);renderPrompt();
+  renderClips();const url=await idbGet('pads',cur);if(url){const im=new Image();im.onload=()=>{ctx.globalCompositeOperation='source-over';ctx.drawImage(im,0,0,W,H)};im.src=url}renderGallery()};
+const renderPrompt=()=>{const p=PROMPTS[((prIdx%PROMPTS.length)+PROMPTS.length)%PROMPTS.length];$('prDe').textContent=p[0];$('prEn').textContent=p[1]};
+$('prNext').addEventListener('click',()=>{prIdx++;renderPrompt()});
+const renderGallery=async()=>{const all=(await idbAll('pads')).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,30);
+  $('gallery').innerHTML=all.length?all.map(([k,u])=>`<button type="button" data-pk="${esc(k)}" class="${k===cur?'sel':''}" aria-label="Open page of ${fmtDay(k)}"><img src="${u}" alt="">${fmtDay(k).replace(/^\w+, /,'')}</button>`).join(''):'<span class="tiny">Your pages will appear here.</span>'};
+$('gallery').addEventListener('click',e=>{const b=e.target.closest('[data-pk]');if(!b)return;cur=b.dataset.pk;renderToday();renderCal();padLoad()});
+
+/* ---------- voice recorder ---------- */
+let rec=null,chunks=[],recStart=0,recTick=null,lastUrl=null;
+const canRec=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
+if(!canRec){$('recBtn').disabled=true;$('recMsg').textContent='Recording isn\'t available in this browser. Open the file in Chrome.'}
+$('hearBtn').addEventListener('click',()=>speak(phraseFor(cur)[0]));
+$('recBtn').addEventListener('click',async()=>{
+  if(rec&&rec.state==='recording'){rec.stop();return}
+  try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});const mt=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'].find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t));
+    rec=new MediaRecorder(stream,mt?{mimeType:mt}:undefined);chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+    rec.onstop=async()=>{stream.getTracks().forEach(t=>t.stop());clearInterval(recTick);$('recBox').classList.remove('recording');$('recLab').textContent='● Record';$('recTime').textContent='';
+      const blob=new Blob(chunks,{type:rec.mimeType||'audio/webm'});const id=cur+'|'+Date.now();await idbPut('recs',id,blob);renderClips();toast('Recording saved')};
+    rec.start();recStart=Date.now();$('recBox').classList.add('recording');$('recLab').textContent='■ Stop';$('recMsg').textContent='';
+    recTick=setInterval(()=>{const s=Math.floor((Date.now()-recStart)/1000);$('recTime').textContent=fmtT(s);if(s>=180)rec.stop()},500)}
+  catch(err){$('recMsg').textContent='Microphone blocked. Allow it in Chrome: tap the icon left of the address bar → Permissions → Microphone.'}});
+const renderClips=async()=>{const now=Date.now(),all=await idbAll('recs');
+  for(const[k]of all){const ts=+String(k).split('|')[1];if(now-ts>14*864e5)await idbDel('recs',k)}
+  const mine=all.filter(([k])=>String(k).startsWith(cur+'|')).sort((a,b)=>String(b[0]).localeCompare(String(a[0])));
+  document.querySelectorAll('#clips audio').forEach(a=>{try{URL.revokeObjectURL(a.src)}catch(e){}});
+  $('clips').innerHTML=mine.length?mine.map(([k],i)=>{const t=new Date(+String(k).split('|')[1]);return `<div class="clip"><span class="mono tiny">${pad2(t.getHours())}:${pad2(t.getMinutes())}</span><audio controls preload="metadata" data-rk="${esc(k)}"></audio><button class="btn sm" type="button" data-dl="${esc(k)}" aria-label="Download recording">⬇</button><button class="btn sm" type="button" data-rd="${esc(k)}" aria-label="Delete recording">🗑</button></div>`}).join(''):'<p class="tiny">No recordings for this day yet.</p>';
+  const map=new Map(mine);document.querySelectorAll('#clips audio').forEach(a=>{a.src=URL.createObjectURL(map.get(a.dataset.rk))});
+  lastUrl=mine.length?$('clips').querySelector('audio').src:null;$('cmpBtn').disabled=!lastUrl};
+$('clips').addEventListener('click',async e=>{const d=e.target.closest('[data-rd]'),dl=e.target.closest('[data-dl]');
+  if(d){await idbDel('recs',d.dataset.rd);renderClips()}
+  if(dl){const b=await idbGet('recs',dl.dataset.dl);if(!b)return;const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='deutsch-'+dl.dataset.dl.split('|')[0]+(b.type.includes('mp4')?'.m4a':'.webm');document.body.appendChild(a);a.click();a.remove()}});
+$('cmpBtn').addEventListener('click',async()=>{if(!lastUrl)return;await speak(phraseFor(cur)[0]);await new Promise(r=>setTimeout(r,500));const a=new Audio(lastUrl);a.play().catch(()=>{})});
+
+/* ---------- backup ---------- */
+$('exportBtn').addEventListener('click',async()=>{const pads=await idbAll('pads');S.lastBackup=todayStr();save();
+  const data={app:'deutschplan-tracker',v:1,saved:new Date().toISOString(),state:S,pads:Object.fromEntries(pads)};
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='deutschplan-backup-'+todayStr()+'.json';document.body.appendChild(a);a.click();a.remove();renderBk();toast('Backup downloaded')});
+const renderBk=()=>{$('lastBk').textContent=S.lastBackup?'Last backup: '+fmtDay(S.lastBackup):'No backup yet.'};
+$('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;
+  try{const d=JSON.parse(await f.text());if(d.app!=='deutschplan-tracker'||!d.state)throw 0;
+    S=Object.assign({theme:null,exam:'',days:{},plan:{},mocks:[],best:0,lastBackup:''},d.state);save();
+    for(const[k,v]of Object.entries(d.pads||{}))if(typeof v==='string'&&v.startsWith('data:image/'))await idbPut('pads',k,v);
+    $('importMsg').textContent='Restored ✓ ('+Object.keys(S.days).length+' days)';applyTheme();renderAll();renderToday();padLoad()}
+  catch(err){$('importMsg').textContent='That file is not a Deutschplan tracker backup.'}
+  e.target.value=''});
+let resetArm=0;$('resetBtn').addEventListener('click',async()=>{if(!resetArm){resetArm=1;$('resetBtn').textContent='Tap again to delete everything';$('resetBtn').classList.add('red');setTimeout(()=>{resetArm=0;$('resetBtn').textContent='Reset everything';$('resetBtn').classList.remove('red')},3000);return}
+  resetArm=0;S={theme:S.theme,exam:'',days:{},plan:{},mocks:[],best:0,lastBackup:''};save();for(const[k]of await idbAll('pads'))await idbDel('pads',k);for(const[k]of await idbAll('recs'))await idbDel('recs',k);
+  $('resetBtn').textContent='Reset everything';$('resetBtn').classList.remove('red');cur=todayStr();renderAll();renderToday();padLoad();toast('Everything reset')});
+
+/* ---------- render all ---------- */
+const renderAll=()=>{const s=streak();if(s>S.best){S.best=s;save()}
+  $('stStreak').textContent=s;$('bestStreak').textContent=S.best;
+  $('stDays').textContent=Object.keys(S.days).filter(counted).length;
+  $('stStamps').textContent=renderStamps();$('stBadges').textContent=renderPlan()+'/6';
+  renderCal();renderCount();renderMocks();renderBk()};
+
+/* nav highlight */
+const secs=['today','streak','pad','voice','plan','mocks','backup'].map($);
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+secs.forEach(s=>io.observe(s));
+
+/* midnight rollover */
+let lastToday=todayStr();setInterval(()=>{const t=todayStr();if(t!==lastToday){if(cur===lastToday)cur=t;lastToday=t;renderToday();renderAll();padLoad()}},60000);
+
+renderToday();renderAll();padLoad();renderClips();
+}
+</script>
+</body>
+</html>

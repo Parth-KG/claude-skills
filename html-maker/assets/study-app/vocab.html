@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mein Deutschplan · Vocab trainer</title>
+<meta name="description" content="A2 German vocabulary trainer: der/die/das colours, spaced repetition, flashcards, article test, typing and listening drills, draw-the-word doodles and your own words.">
+<meta name="theme-color" content="#0e0b1a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+body{
+  --bg:#0e0b1a; --bg2:#141029; --panel:#1a1533; --panel2:#231c42; --ink:#eeebff; --dim:#b3abd6; --faint:#7d76a6;
+  --line:rgba(185,170,255,.12); --line2:rgba(185,170,255,.22);
+  --pu:#a78bfa; --pu2:#c4b5fd; --bl:#6ea8ff; --bl2:#9cc3ff; --ok:#4ade80; --warn:#fbbf24; --bad:#f87171;
+  --der:#38bdf8; --die:#fb7185; --das:#4ade80;
+  --grad:linear-gradient(135deg,#8b5cf6,#3b82f6); --shadow:0 10px 30px rgba(0,0,0,.35);
+  --disp:'Sora','Segoe UI',system-ui,sans-serif; --sans:'Inter','Segoe UI',system-ui,-apple-system,Roboto,sans-serif; --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+  --r:16px;
+}
+body.light{
+  --bg:#f5f3ff; --bg2:#ede9fe; --panel:#ffffff; --panel2:#f3f0ff; --ink:#1c1535; --dim:#4b4370; --faint:#7a729c;
+  --line:rgba(60,40,140,.12); --line2:rgba(60,40,140,.22);
+  --pu:#6d28d9; --pu2:#7c3aed; --bl:#2563eb; --bl2:#1d4ed8; --ok:#15803d; --warn:#b45309; --bad:#dc2626;
+  --der:#0284c7; --die:#e11d48; --das:#16a34a; --shadow:0 8px 24px rgba(60,40,140,.10);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;
+  background-image:radial-gradient(900px 500px at 100% -10%,rgba(139,92,246,.16),transparent 60%),radial-gradient(700px 400px at -10% 20%,rgba(59,130,246,.12),transparent 60%);background-attachment:fixed}
+h1,h2,h3{font-family:var(--disp);line-height:1.1;margin:0}
+h2{font-size:clamp(24px,3.4vw,32px)}
+h3{font-size:18px}
+p{margin:.4em 0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--bl);outline-offset:2px;border-radius:8px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--pu);color:#fff;padding:8px 14px;border-radius:8px;z-index:99}
+.skip:focus{left:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line2);background:var(--panel2);font-weight:600;font-size:15px;transition:transform .12s,background .2s}
+.btn:hover{background:var(--bg2)}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--grad);color:#fff;border:0}
+.btn.sm{min-height:38px;padding:0 12px;font-size:14px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.muted{color:var(--dim)}
+.tiny{font-size:13px;color:var(--faint)}
+.mono{font-family:var(--mono)}
+section{padding:34px 0 8px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.sec-head p{margin:6px 0 0;color:var(--dim);max-width:62ch}
+.kick{font:600 13px var(--mono);color:var(--pu2);letter-spacing:.02em}
+.grid2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(30px);background:var(--panel2);border:1px solid var(--line2);padding:12px 18px;border-radius:12px;box-shadow:var(--shadow);opacity:0;transition:.25s;z-index:80;font-weight:600}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<style>
+body{--pl:#fbbf24}
+body.light{--pl:#b45309}
+.g-m{--gc:var(--der)}.g-f{--gc:var(--die)}.g-n{--gc:var(--das)}.g-pl{--gc:var(--pl)}.g-v{--gc:var(--pu)}.g-a{--gc:var(--bl)}.g-s{--gc:var(--faint)}
+.art{color:var(--gc);font-weight:700}
+</style>
+</head>
+<body>
+<a class="skip" href="#learn">Skip to the trainer</a>
+
+<!-- ============ TOP BAR ============ -->
+<style>
+.top{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font:700 17px var(--disp);white-space:nowrap}
+.flag{width:26px;height:26px;border-radius:8px;background:var(--grad);display:grid;place-items:center;color:#fff;font-size:13px;font-weight:800}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;color:var(--dim);font-weight:600;font-size:14px;padding:8px 12px;border-radius:999px}
+.nav a:hover,.nav a.on{color:var(--ink);background:var(--panel2)}
+.theme{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--panel2);display:grid;place-items:center}
+.theme svg{width:20px;height:20px}
+@media(max-width:560px){.brand span:last-child{display:none}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="flag" aria-hidden="true">W</span><span>Wortschatz</span></div>
+    <nav class="nav" aria-label="Sections"><a href="#learn">Üben</a><a href="#words">Wörter</a><a href="#add">Neues Wort</a><a href="#mistakes">Fehler</a><a href="#backup">Backup</a></nav>
+    <button class="theme" id="themeBtn" type="button" aria-label="Switch light or dark theme"><svg id="themeIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></svg></button>
+  </div>
+</header>
+
+<main>
+<!-- ============ HERO ============ -->
+<style>
+.hero{padding:30px 0 0}
+.hero h1{font-size:clamp(32px,5.6vw,54px);letter-spacing:-.02em}
+.hero h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:clamp(16px,2vw,18px);color:var(--dim);max-width:62ch;margin-top:10px}
+.gkey{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.gkey span{padding:6px 12px;border-radius:999px;font-weight:700;border:2px solid var(--gc);color:var(--gc);background:color-mix(in srgb,var(--gc) 10%,transparent)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:18px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font:800 24px var(--disp)}
+.stat span{font-size:13px;color:var(--faint)}
+.goal{margin-top:12px;display:flex;align-items:center;gap:12px}
+.goal .bar{flex:1;height:10px;border-radius:999px;background:var(--line2);overflow:hidden}
+.goal .bar i{display:block;height:100%;background:var(--grad);width:0;transition:width .4s}
+.boxes{display:flex;height:12px;border-radius:999px;overflow:hidden;margin-top:12px;background:var(--line2)}
+.boxes i{display:block;height:100%}
+</style>
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div class="kick">Goethe A2 · Wortschatz</div>
+    <h1 id="h1">Words that <span class="g">stick</span>.</h1>
+    <p class="lead">A2 words in everyday topics, coloured by gender. The trainer brings back the words you get wrong more often and the ones you know less often, so 15 minutes a day goes a long way. Draw a word to remember it even better.</p>
+    <div class="gkey" aria-label="Colour key"><span class="g-m">der</span><span class="g-f">die</span><span class="g-n">das</span><span class="g-pl">die (Pl.)</span><span class="g-v">Verb</span><span class="g-a">Adjektiv</span></div>
+    <div class="stats">
+      <div class="stat"><b id="sDue">0</b><span>due today</span></div>
+      <div class="stat"><b id="sNew">0</b><span>not started</span></div>
+      <div class="stat"><b id="sLearn">0</b><span>learning</span></div>
+      <div class="stat"><b id="sKnown">0</b><span>known ⭐</span></div>
+      <div class="stat"><b id="sStreak">0</b><span>day streak 🔥</span></div>
+    </div>
+    <div class="boxes" id="boxBar" aria-hidden="true"></div>
+    <div class="goal"><span class="tiny">Today's new words</span><div class="bar"><i id="goalBar"></i></div><b class="mono" id="goalTxt">0 / 20</b></div>
+  </div>
+</section>
+
+<!-- ============ TRAINER ============ -->
+<style>
+.setup{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-bottom:16px}
+@media(max-width:760px){.setup{grid-template-columns:minmax(0,1fr)}}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line2);background:var(--panel2);font-weight:600;font-size:14px}
+.seg button[aria-pressed="true"]{background:var(--grad);color:#fff;border-color:transparent}
+.setup h3{font-size:14px;color:var(--faint);font-family:var(--sans);font-weight:600;margin-bottom:8px}
+.tsel{display:flex;flex-wrap:wrap;gap:6px}
+.tsel button{min-height:38px;padding:0 10px;border-radius:999px;border:1px solid var(--line2);background:var(--bg2);font-size:13px;font-weight:600}
+.tsel button[aria-pressed="true"]{border-color:var(--pu);background:color-mix(in srgb,var(--pu) 20%,var(--panel));color:var(--ink)}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow);min-height:420px;display:flex;flex-direction:column}
+.shead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.sprog{height:8px;border-radius:999px;background:var(--line2);overflow:hidden;margin:12px 0 18px}
+.sprog i{display:block;height:100%;background:var(--grad);width:0;transition:width .3s}
+.fc{flex:1;display:grid;place-items:center;text-align:center;border-radius:18px;padding:24px 16px;border:2px solid var(--gc,var(--line2));background:linear-gradient(160deg,color-mix(in srgb,var(--gc,var(--pu)) 12%,var(--panel)),var(--panel));cursor:pointer;min-height:240px;position:relative}
+.fc .w{font:800 clamp(30px,6vw,48px)/1.1 var(--disp)}
+.fc .sub{color:var(--dim);margin-top:8px;font-size:16px}
+.fc .hint{position:absolute;bottom:10px;left:0;right:0;font-size:12px;color:var(--faint)}
+.fc img{max-width:220px;max-height:150px;border-radius:12px;background:#fff;margin:0 auto 10px;display:block}
+.fc .back{display:none}
+.fc.on .back{display:block}
+.fc.on .front-only{display:none}
+.acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.acts .btn{min-width:120px;justify-content:center}
+.btn.bad{background:color-mix(in srgb,var(--bad) 18%,var(--panel2));border-color:var(--bad)}
+.btn.good{background:color-mix(in srgb,var(--ok) 18%,var(--panel2));border-color:var(--ok)}
+.artbtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.artbtns button{min-height:64px;border-radius:16px;font:800 24px var(--disp);border:2px solid var(--gc);color:var(--gc);background:color-mix(in srgb,var(--gc) 10%,var(--panel))}
+.artbtns button.right{background:var(--gc);color:#fff}
+.artbtns button.wrong{opacity:.4;text-decoration:line-through}
+.type{display:flex;gap:8px;margin-top:16px}
+.type input{flex:1;min-height:52px;border-radius:14px;border:1px solid var(--line2);background:var(--bg2);padding:0 14px;font-size:20px}
+.uml{display:flex;gap:6px;justify-content:center;margin-top:8px}
+.uml button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line2);background:var(--panel2);font-size:18px;font-weight:700}
+.fb{margin-top:12px;text-align:center;font-weight:600;min-height:24px}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.lopts{display:grid;gap:8px;margin-top:16px}
+.lopts button{min-height:52px;border-radius:14px;border:1px solid var(--line2);background:var(--panel2);font-size:16px;font-weight:600;text-align:left;padding:0 16px}
+.lopts button.right{background:color-mix(in srgb,var(--ok) 22%,var(--panel));border-color:var(--ok)}
+.lopts button.wrong{background:color-mix(in srgb,var(--bad) 18%,var(--panel));border-color:var(--bad)}
+.done{text-align:center;margin:auto}
+.done b{font:800 48px var(--disp);display:block}
+.kbd{font:600 12px var(--mono);color:var(--faint);text-align:center;margin-top:10px}
+@media(hover:none){.kbd{display:none}}
+</style>
+<section id="learn" aria-labelledby="learnH">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="kick">Üben · practise</div><h2 id="learnH">Today's practice</h2><p>Pick what to practise and how. “Due today” is the smart default: words come back right before you'd forget them.</p></div></div>
+    <div class="setup">
+      <div class="card"><h3>What</h3><div class="seg" id="selWhat" role="group" aria-label="What to practise">
+        <button type="button" data-what="due" aria-pressed="true">⏰ Due today</button>
+        <button type="button" data-what="new" aria-pressed="false">✨ 10 new words</button>
+        <button type="button" data-what="topic" aria-pressed="false">📚 Topics</button>
+        <button type="button" data-what="mist" aria-pressed="false">🔁 My mistakes</button></div>
+        <div class="tsel" id="tsel" style="margin-top:10px;display:none"></div></div>
+      <div class="card"><h3>How</h3><div class="seg" id="selHow" role="group" aria-label="Practice mode">
+        <button type="button" data-how="cards" aria-pressed="true">🃏 Flashcards</button>
+        <button type="button" data-how="art" aria-pressed="false">🎯 der/die/das</button>
+        <button type="button" data-how="type" aria-pressed="false">⌨️ Type it</button>
+        <button type="button" data-how="listen" aria-pressed="false">🎧 Listen</button></div>
+        <label class="tiny" style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="rev" style="width:20px;height:20px;accent-color:var(--pu)"> Flashcards: show English first</label></div>
+    </div>
+    <div class="stage" id="stage" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ============ WORD LIST ============ -->
+<style>
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.tools input[type=search]{flex:1;min-width:200px;min-height:46px;border-radius:12px;border:1px solid var(--line2);background:var(--bg2);padding:0 14px;font-size:16px}
+.tools select{min-height:46px;border-radius:12px;border:1px solid var(--line2);background:var(--bg2);padding:0 10px;font-size:15px}
+.chiprow{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
+.chiprow button{flex:none;min-height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:var(--panel2);font-weight:600;font-size:13px}
+.chiprow button[aria-pressed="true"]{background:var(--grad);color:#fff;border-color:transparent}
+.tgroup{margin-bottom:18px}
+.tgroup h3{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.tgroup h3 .tiny{font-family:var(--sans);font-weight:500}
+.wl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(max-width:760px){.wl{grid-template-columns:minmax(0,1fr)}}
+.wr{display:grid;grid-template-columns:4px auto minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 10px 8px 0;overflow:hidden}
+.wr .cb{align-self:stretch;background:var(--gc)}
+.wr .th{width:44px;height:36px;border-radius:8px;background:#fff;object-fit:contain;display:block}
+.wr .th.none{background:var(--bg2);display:grid;place-items:center;color:var(--faint);font-size:16px}
+.wr .de{font-weight:700;font-size:16px}
+.wr .meta{font-size:13px;color:var(--faint)}
+.wr .bt{display:flex;gap:4px;align-items:center}
+.ib{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);display:grid;place-items:center;font-size:15px}
+.dots{display:flex;gap:3px;margin-top:3px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--line2)}
+.dots i.on{background:var(--pu)}
+.more{margin-top:8px}
+</style>
+<section id="words" aria-labelledby="wordsH">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="kick">Alle Wörter · word list</div><h2 id="wordsH">Browse, listen, draw</h2><p>Tap 🔊 to hear a word (nouns with their plural), ✏️ to draw it. The dots show how well you know it.</p></div></div>
+    <div class="tools">
+      <label class="sr" for="q">Search words</label><input type="search" id="q" placeholder="Search German or English…">
+      <label class="sr" for="stf">Filter by status</label><select id="stf"><option value="all">All words</option><option value="new">Not started</option><option value="learn">Learning</option><option value="known">Known ⭐</option><option value="draw">Has a drawing</option></select>
+    </div>
+    <div class="chiprow" id="tchips" role="group" aria-label="Topics"></div>
+    <div id="wlist"></div>
+    <p class="tiny" id="wcount"></p>
+  </div>
+</section>
+
+<!-- ============ ADD YOUR OWN ============ -->
+<style>
+.addg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:860px){.addg{grid-template-columns:minmax(0,1fr)}}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.form .full{grid-column:1/-1}
+.form label{font-size:13px;color:var(--faint);display:block;margin-bottom:4px}
+.form input,.form select{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line2);background:var(--bg2);padding:0 12px;font-size:16px}
+.own{display:grid;gap:8px;max-height:460px;overflow:auto}
+</style>
+<section id="add" aria-labelledby="addH">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="kick">Meine Wörter · your own words</div><h2 id="addH">Add a word from the book or Todaii</h2><p>New words go into the topic ⭐ Meine Wörter and into the trainer straight away. Always write a noun's article, and check it in a dictionary if you're not sure.</p></div></div>
+    <div class="addg">
+      <form class="card form" id="addForm">
+        <div><label for="fType">Type</label><select id="fType"><option value="noun">Nomen (noun)</option><option value="verb">Verb</option><option value="adj">Adjektiv</option><option value="small">Other</option></select></div>
+        <div id="artBox"><label for="fArt">Article</label><select id="fArt"><option value="m">der</option><option value="f">die</option><option value="n">das</option><option value="pl">die (plural only)</option></select></div>
+        <div><label for="fWord">German word</label><input id="fWord" required autocomplete="off" lang="de" placeholder="Hund"></div>
+        <div><label for="fForm" id="fFormLab">Plural</label><input id="fForm" autocomplete="off" lang="de" placeholder="Hunde"></div>
+        <div class="full"><label for="fEn">Meaning (English)</label><input id="fEn" required autocomplete="off" placeholder="dog"></div>
+        <div class="full"><label for="fEx">Example sentence (optional)</label><input id="fEx" autocomplete="off" lang="de" placeholder="Mein Hund heißt Bruno."></div>
+        <div class="full" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" type="submit" id="addBtn">＋ Add word</button><button class="btn" type="button" id="cancelEdit" style="display:none">Cancel edit</button><button class="btn" type="button" id="fHear">🔊 Check pronunciation</button></div>
+      </form>
+      <div class="card"><h3>⭐ Meine Wörter <span class="tiny" id="ownCount"></span></h3><div class="own" id="ownList" style="margin-top:10px"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MISTAKES ============ -->
+<style>
+.mlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.mi{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--gc);border-radius:12px;padding:10px 12px}
+.mi .n{font:700 13px var(--mono);color:var(--bad)}
+</style>
+<section id="mistakes" aria-labelledby="misH">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="kick">Fehlerheft · mistake notebook</div><h2 id="misH">Words that tripped you up</h2><p>Every wrong answer lands here with a counter. Practise them with “🔁 My mistakes”. Three right answers in a row removes a word.</p></div>
+      <button class="btn sm" type="button" id="misPractice">🔁 Practise these</button></div>
+    <div class="mlist" id="mlist"></div>
+  </div>
+</section>
+
+<!-- ============ BACKUP ============ -->
+<style>
+.bkrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+footer{padding:40px 0 60px;color:var(--faint);font-size:13px;text-align:center}
+</style>
+<section id="backup" aria-labelledby="bkH">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="kick">Sicherung</div><h2 id="bkH">Backup</h2><p>Progress, your own words and drawings are saved in this browser. Download a backup every week.</p></div></div>
+    <div class="card bkrow">
+      <button class="btn pri" type="button" id="exportBtn">⬇ Download backup</button>
+      <label class="btn" for="importFile">⬆ Restore</label><input type="file" id="importFile" accept=".json,application/json" class="sr">
+      <button class="btn" type="button" id="resetBtn">Reset progress</button>
+      <span class="tiny" id="bkMsg"></span>
+    </div>
+  </div>
+</section>
+</main>
+<footer>Mein Deutschplan · page 3 of 5 · Vocab trainer · <span id="totalW"></span></footer>
+
+<!-- ============ DRAW DIALOG ============ -->
+<style>
+dialog{border:0;padding:0;background:transparent;max-width:min(680px,96vw);width:100%}
+dialog::backdrop{background:rgba(8,6,20,.7);backdrop-filter:blur(3px)}
+.dbox{background:var(--panel);color:var(--ink);border:1px solid var(--line2);border-radius:20px;padding:16px}
+.dhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.dhead b{font:800 24px var(--disp)}
+.dtools{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.pen{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 10px;border-radius:12px;border:1px solid var(--line2);background:var(--panel2);font-weight:600;font-size:14px}
+.pen i{width:16px;height:16px;border-radius:50%;background:var(--c)}
+.pen[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--c)}
+.dcv{width:100%;aspect-ratio:4/3;background:#fff;border-radius:14px;touch-action:none;display:block;cursor:crosshair;border:1px solid var(--line2)}
+</style>
+<dialog id="drawDlg" aria-labelledby="dTitle">
+  <div class="dbox">
+    <div class="dhead"><div><div class="tiny">Draw the meaning, not the word</div><b id="dTitle" lang="de"></b></div><button class="ib" type="button" id="dClose" aria-label="Close">✕</button></div>
+    <div class="dtools">
+      <button class="pen" type="button" data-dpen="#3b2a6b" style="--c:#3b2a6b" aria-pressed="true"><i></i>Ink</button>
+      <button class="pen" type="button" data-dpen="#0284c7" style="--c:#0284c7" aria-pressed="false"><i></i>der</button>
+      <button class="pen" type="button" data-dpen="#e11d48" style="--c:#e11d48" aria-pressed="false"><i></i>die</button>
+      <button class="pen" type="button" data-dpen="#16a34a" style="--c:#16a34a" aria-pressed="false"><i></i>das</button>
+      <button class="pen" type="button" data-dpen="#f59e0b" style="--c:#f59e0b" aria-pressed="false"><i></i>Orange</button>
+      <button class="pen" type="button" data-dpen="erase" style="--c:#999" aria-pressed="false">⌫</button>
+      <button class="pen" type="button" id="dUndo" aria-label="Undo">↶</button>
+      <button class="pen" type="button" id="dClear">Clear</button>
+    </div>
+    <canvas class="dcv" id="dcv" width="800" height="600" aria-label="Drawing area"></canvas>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button class="btn" type="button" id="dDel">Delete drawing</button><button class="btn pri" type="button" id="dSave">Save drawing</button></div>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* Word data. Nouns: g|word|plural|english (g = m f n pl). Verbs: inf|er-form|Perfekt|english. Adjectives: word|comparative|english. Small words: word||english.
+   ids are topic:word and must never be renamed once the learner has progress. */
+const TOPICS=[
+{id:'fam',n:'Familie & Leute',en:'Family & people',ic:'👨‍👩‍👧',t:'noun',w:`
+m|Vater|Väter|father
+f|Mutter|Mütter|mother
+pl|Eltern|–|parents
+m|Bruder|Brüder|brother
+f|Schwester|Schwestern|sister
+pl|Geschwister|–|siblings
+m|Sohn|Söhne|son
+f|Tochter|Töchter|daughter
+n|Kind|Kinder|child
+n|Baby|Babys|baby
+m|Großvater|Großväter|grandfather
+f|Großmutter|Großmütter|grandmother
+m|Onkel|Onkel|uncle
+f|Tante|Tanten|aunt
+m|Mann|Männer|man, husband
+f|Frau|Frauen|woman, wife
+m|Freund|Freunde|friend (m), boyfriend
+f|Freundin|Freundinnen|friend (f), girlfriend
+m|Name|Namen|name
+m|Geburtstag|Geburtstage|birthday
+f|Hochzeit|Hochzeiten|wedding
+m|Nachbar|Nachbarn|neighbour
+f|Familie|Familien|family`},
+{id:'wohn',n:'Wohnen',en:'Home',ic:'🏠',t:'noun',w:`
+n|Haus|Häuser|house
+f|Wohnung|Wohnungen|flat, apartment
+n|Zimmer|Zimmer|room
+f|Küche|Küchen|kitchen
+n|Bad|Bäder|bathroom
+n|Schlafzimmer|Schlafzimmer|bedroom
+n|Wohnzimmer|Wohnzimmer|living room
+m|Balkon|Balkone|balcony
+m|Garten|Gärten|garden
+f|Tür|Türen|door
+n|Fenster|Fenster|window
+m|Tisch|Tische|table
+m|Stuhl|Stühle|chair
+n|Bett|Betten|bed
+m|Schrank|Schränke|cupboard, wardrobe
+n|Sofa|Sofas|sofa
+f|Lampe|Lampen|lamp
+m|Schlüssel|Schlüssel|key
+f|Miete|Mieten|rent
+m|Kühlschrank|Kühlschränke|fridge`},
+{id:'essen',n:'Essen & Trinken',en:'Food & drink',ic:'🥨',t:'noun',w:`
+n|Brot|Brote|bread
+n|Brötchen|Brötchen|bread roll
+m|Käse|–|cheese
+f|Butter|–|butter
+n|Ei|Eier|egg
+f|Milch|–|milk
+m|Kaffee|–|coffee
+m|Tee|Tees|tea
+n|Wasser|–|water
+m|Saft|Säfte|juice
+m|Apfel|Äpfel|apple
+f|Banane|Bananen|banana
+f|Kartoffel|Kartoffeln|potato
+f|Tomate|Tomaten|tomato
+n|Gemüse|–|vegetables
+n|Obst|–|fruit
+n|Fleisch|–|meat
+m|Fisch|Fische|fish
+m|Reis|–|rice
+m|Zucker|–|sugar
+n|Salz|–|salt
+m|Kuchen|Kuchen|cake
+f|Suppe|Suppen|soup
+n|Frühstück|Frühstücke|breakfast
+n|Mittagessen|Mittagessen|lunch
+n|Abendessen|Abendessen|dinner
+f|Speisekarte|Speisekarten|menu
+f|Rechnung|Rechnungen|bill
+n|Glas|Gläser|glass
+f|Tasse|Tassen|cup`},
+{id:'kauf',n:'Einkaufen & Kleidung',en:'Shopping & clothes',ic:'🛍️',t:'noun',w:`
+m|Supermarkt|Supermärkte|supermarket
+n|Geschäft|Geschäfte|shop
+m|Markt|Märkte|market
+n|Kaufhaus|Kaufhäuser|department store
+m|Preis|Preise|price
+n|Geld|–|money
+f|Kasse|Kassen|checkout, till
+f|Tasche|Taschen|bag
+f|Kleidung|–|clothes
+f|Hose|Hosen|trousers
+n|Hemd|Hemden|shirt
+n|Kleid|Kleider|dress
+f|Jacke|Jacken|jacket
+m|Schuh|Schuhe|shoe
+f|Größe|Größen|size
+n|Angebot|Angebote|offer
+f|Farbe|Farben|colour`},
+{id:'arbeit',n:'Arbeit & Lernen',en:'Work & study',ic:'💼',t:'noun',w:`
+f|Arbeit|Arbeiten|work, job
+m|Beruf|Berufe|profession
+f|Firma|Firmen|company
+n|Büro|Büros|office
+m|Chef|Chefs|boss (m)
+f|Chefin|Chefinnen|boss (f)
+m|Kollege|Kollegen|colleague (m)
+f|Kollegin|Kolleginnen|colleague (f)
+m|Termin|Termine|appointment
+f|Schule|Schulen|school
+f|Universität|Universitäten|university
+m|Kurs|Kurse|course
+f|Prüfung|Prüfungen|exam
+m|Lehrer|Lehrer|teacher (m)
+f|Lehrerin|Lehrerinnen|teacher (f)
+m|Student|Studenten|student (m)
+f|Studentin|Studentinnen|student (f)
+n|Buch|Bücher|book
+m|Kuli|Kulis|pen
+m|Computer|Computer|computer
+n|Handy|Handys|mobile phone
+f|E-Mail|E-Mails|e-mail
+m|Brief|Briefe|letter
+f|Ausbildung|Ausbildungen|vocational training`},
+{id:'frei',n:'Freizeit',en:'Free time',ic:'🎵',t:'noun',w:`
+f|Freizeit|–|free time
+n|Hobby|Hobbys|hobby
+m|Sport|–|sport
+n|Kino|Kinos|cinema
+m|Film|Filme|film
+n|Konzert|Konzerte|concert
+f|Musik|–|music
+n|Spiel|Spiele|game, match
+n|Schwimmbad|Schwimmbäder|swimming pool
+m|Park|Parks|park
+n|Museum|Museen|museum
+f|Party|Partys|party
+n|Fest|Feste|celebration, festival
+n|Geschenk|Geschenke|present, gift
+f|Einladung|Einladungen|invitation
+n|Wochenende|Wochenenden|weekend
+m|Urlaub|Urlaube|holiday, vacation
+n|Foto|Fotos|photo`},
+{id:'reise',n:'Reisen & Verkehr',en:'Travel & transport',ic:'🚆',t:'noun',w:`
+m|Bahnhof|Bahnhöfe|train station
+m|Zug|Züge|train
+m|Bus|Busse|bus
+f|Haltestelle|Haltestellen|stop (bus, tram)
+n|Auto|Autos|car
+n|Fahrrad|Fahrräder|bicycle
+n|Flugzeug|Flugzeuge|aeroplane
+m|Flughafen|Flughäfen|airport
+f|Fahrkarte|Fahrkarten|ticket (train, bus)
+n|Gleis|Gleise|platform, track
+f|Abfahrt|Abfahrten|departure
+f|Ankunft|Ankünfte|arrival
+f|Verspätung|Verspätungen|delay
+n|Hotel|Hotels|hotel
+m|Koffer|Koffer|suitcase
+m|Pass|Pässe|passport
+f|Reise|Reisen|journey, trip
+n|Meer|Meere|sea
+m|Berg|Berge|mountain
+f|Straße|Straßen|street
+f|Ampel|Ampeln|traffic light`},
+{id:'stadt',n:'Stadt & Orte',en:'Town & places',ic:'🏙️',t:'noun',w:`
+f|Stadt|Städte|town, city
+n|Dorf|Dörfer|village
+m|Platz|Plätze|square, place, seat
+f|Bank|Banken|bank (money)
+f|Post|–|post office
+f|Apotheke|Apotheken|pharmacy
+n|Krankenhaus|Krankenhäuser|hospital
+n|Restaurant|Restaurants|restaurant
+n|Café|Cafés|café
+f|Kirche|Kirchen|church
+f|Polizei|–|police
+n|Rathaus|Rathäuser|town hall
+f|Bibliothek|Bibliotheken|library
+f|Ecke|Ecken|corner
+m|Weg|Wege|way, path`},
+{id:'koerper',n:'Gesundheit & Körper',en:'Health & body',ic:'🩺',t:'noun',w:`
+m|Arzt|Ärzte|doctor (m)
+f|Ärztin|Ärztinnen|doctor (f)
+m|Kopf|Köpfe|head
+n|Auge|Augen|eye
+n|Ohr|Ohren|ear
+f|Nase|Nasen|nose
+m|Mund|Münder|mouth
+m|Zahn|Zähne|tooth
+m|Hals|Hälse|neck, throat
+m|Arm|Arme|arm
+f|Hand|Hände|hand
+m|Bauch|Bäuche|stomach, belly
+m|Rücken|Rücken|back
+n|Bein|Beine|leg
+m|Fuß|Füße|foot
+n|Fieber|–|fever
+f|Erkältung|Erkältungen|cold (illness)
+n|Medikament|Medikamente|medicine
+f|Tablette|Tabletten|tablet, pill
+f|Praxis|Praxen|doctor's practice`},
+{id:'zeit',n:'Zeit & Wetter',en:'Time & weather',ic:'⛅',t:'noun',w:`
+m|Tag|Tage|day
+f|Woche|Wochen|week
+m|Monat|Monate|month
+n|Jahr|Jahre|year
+f|Stunde|Stunden|hour
+f|Minute|Minuten|minute
+f|Uhr|Uhren|clock, watch; o'clock
+m|Morgen|Morgen|morning
+m|Abend|Abende|evening
+f|Nacht|Nächte|night
+m|Sommer|Sommer|summer
+m|Winter|Winter|winter
+n|Wetter|–|weather
+f|Sonne|Sonnen|sun
+m|Regen|–|rain
+m|Schnee|–|snow
+m|Wind|Winde|wind
+f|Temperatur|Temperaturen|temperature`},
+{id:'verb',n:'Verben',en:'Verbs',ic:'⚡',t:'verb',w:`
+sein|ist|ist gewesen|to be
+haben|hat|hat gehabt|to have
+werden|wird|ist geworden|to become
+machen|macht|hat gemacht|to do, to make
+gehen|geht|ist gegangen|to go, to walk
+kommen|kommt|ist gekommen|to come
+fahren|fährt|ist gefahren|to drive, to travel
+fliegen|fliegt|ist geflogen|to fly
+laufen|läuft|ist gelaufen|to run, to walk
+bleiben|bleibt|ist geblieben|to stay
+essen|isst|hat gegessen|to eat
+trinken|trinkt|hat getrunken|to drink
+schlafen|schläft|hat geschlafen|to sleep
+sehen|sieht|hat gesehen|to see
+lesen|liest|hat gelesen|to read
+sprechen|spricht|hat gesprochen|to speak
+schreiben|schreibt|hat geschrieben|to write
+hören|hört|hat gehört|to hear, to listen
+lernen|lernt|hat gelernt|to learn
+arbeiten|arbeitet|hat gearbeitet|to work
+wohnen|wohnt|hat gewohnt|to live (somewhere)
+kaufen|kauft|hat gekauft|to buy
+bezahlen|bezahlt|hat bezahlt|to pay
+kosten|kostet|hat gekostet|to cost
+kochen|kocht|hat gekocht|to cook
+spielen|spielt|hat gespielt|to play
+treffen|trifft|hat getroffen|to meet
+helfen|hilft|hat geholfen|to help
+geben|gibt|hat gegeben|to give
+nehmen|nimmt|hat genommen|to take
+finden|findet|hat gefunden|to find
+suchen|sucht|hat gesucht|to look for
+fragen|fragt|hat gefragt|to ask
+antworten|antwortet|hat geantwortet|to answer
+verstehen|versteht|hat verstanden|to understand
+vergessen|vergisst|hat vergessen|to forget
+wissen|weiß|hat gewusst|to know (a fact)
+kennen|kennt|hat gekannt|to know (a person, place)
+denken|denkt|hat gedacht|to think
+bringen|bringt|hat gebracht|to bring
+beginnen|beginnt|hat begonnen|to begin
+besuchen|besucht|hat besucht|to visit
+bekommen|bekommt|hat bekommen|to get, to receive
+erzählen|erzählt|hat erzählt|to tell
+gefallen|gefällt|hat gefallen|to please (Es gefällt mir = I like it)
+schwimmen|schwimmt|ist geschwommen|to swim
+tanzen|tanzt|hat getanzt|to dance
+reisen|reist|ist gereist|to travel
+warten|wartet|hat gewartet|to wait
+öffnen|öffnet|hat geöffnet|to open
+schließen|schließt|hat geschlossen|to close
+waschen|wäscht|hat gewaschen|to wash
+aufstehen|steht auf|ist aufgestanden|to get up
+einkaufen|kauft ein|hat eingekauft|to go shopping
+anrufen|ruft an|hat angerufen|to call (phone)
+ankommen|kommt an|ist angekommen|to arrive
+abfahren|fährt ab|ist abgefahren|to depart
+einladen|lädt ein|hat eingeladen|to invite
+fernsehen|sieht fern|hat ferngesehen|to watch TV
+mitbringen|bringt mit|hat mitgebracht|to bring along
+aufräumen|räumt auf|hat aufgeräumt|to tidy up
+umziehen|zieht um|ist umgezogen|to move (house)
+können|kann|hat gekonnt|can, to be able to
+müssen|muss|hat gemusst|must, to have to
+wollen|will|hat gewollt|to want
+dürfen|darf|hat gedurft|may, to be allowed to
+sollen|soll|hat gesollt|should, to be supposed to`},
+{id:'adj',n:'Adjektive',en:'Adjectives',ic:'🎨',t:'adj',w:`
+groß|größer|big, tall
+klein|kleiner|small
+alt|älter|old
+neu|neuer|new
+jung|jünger|young
+gut|besser|good
+schlecht|schlechter|bad
+schön|schöner|beautiful, nice
+teuer|teurer|expensive
+billig|billiger|cheap
+lang|länger|long
+kurz|kürzer|short
+schnell|schneller|fast
+langsam|langsamer|slow
+warm|wärmer|warm
+kalt|kälter|cold
+heiß|heißer|hot
+hoch|höher|high
+laut|lauter|loud
+leise|leiser|quiet (sound)
+hell|heller|bright, light
+dunkel|dunkler|dark
+leicht|leichter|easy, light
+schwer|schwerer|difficult, heavy
+müde|müder|tired
+krank|kränker|ill
+gesund|gesünder|healthy
+glücklich|glücklicher|happy
+traurig|trauriger|sad
+lecker|leckerer|tasty
+nett|netter|nice, kind
+freundlich|freundlicher|friendly
+früh|früher|early
+spät|später|late
+voll|voller|full
+leer|leerer|empty
+wichtig|wichtiger|important
+ruhig|ruhiger|calm, quiet
+viel|mehr|much, a lot
+gern|lieber|gladly (ich esse gern = I like eating)`},
+{id:'klein',n:'Kleine Wörter',en:'Little words',ic:'🔗',t:'small',w:`
+heute||today
+morgen||tomorrow
+gestern||yesterday
+jetzt||now
+bald||soon
+später||later
+immer||always
+oft||often
+manchmal||sometimes
+nie||never
+schon||already
+noch||still, yet
+zuerst||first (of all)
+dann||then
+danach||after that
+aber||but
+oder||or
+denn||because (normal word order)
+weil||because (verb at the end)
+dass||that (verb at the end)
+wenn||if, when (verb at the end)`}
+];
+
+{
+const $=id=>document.getElementById(id);
+const pad2=n=>String(n).padStart(2,'0');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ymd=d=>d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());
+const today=()=>ymd(new Date());
+const addDays=(s,n)=>{const[a,b,c]=s.split('-').map(Number);const d=new Date(a,b-1,c+n);return ymd(d)};
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let toastT;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2000)};
+const ART={m:'der',f:'die',n:'das',pl:'die'};
+
+/* ---------- state ---------- */
+const KEY='dp3:state';
+let S={theme:null,p:{},own:[],mis:{},newDay:'',newCount:0,days:[]};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+try{if(!S.theme){const p1=JSON.parse(localStorage.getItem('dp1:state')||'{}');if(p1.theme)S.theme=p1.theme}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Could not save')}};
+
+/* ---------- theme ---------- */
+const SUN='<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+const MOON='<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
+const applyTheme=()=>{const light=S.theme?S.theme==='light':matchMedia('(prefers-color-scheme: light)').matches;document.body.classList.toggle('light',light);$('themeIco').innerHTML=light?MOON:SUN;document.querySelector('meta[name=theme-color]').content=light?'#f5f3ff':'#0e0b1a'};
+$('themeBtn').addEventListener('click',()=>{S.theme=document.body.classList.contains('light')?'dark':'light';save();applyTheme()});
+applyTheme();
+
+/* ---------- words ---------- */
+let W=[],byId={};
+const buildWords=()=>{W=[];
+  TOPICS.forEach(T=>T.w.trim().split('\n').forEach(line=>{const p=line.split('|');let w;
+    if(T.t==='noun')w={g:p[0],de:p[1],pl:p[2],en:p[3]};
+    else if(T.t==='verb')w={g:'v',de:p[0],er:p[1],pf:p[2],en:p[3]};
+    else if(T.t==='adj')w={g:'a',de:p[0],cmp:p[1],en:p[2]};
+    else w={g:'s',de:p[0],en:p[2]};
+    w.id=T.id+':'+w.de;w.topic=T.id;W.push(w)}));
+  S.own.forEach(o=>W.push(Object.assign({},o,{topic:'own'})));
+  byId=Object.fromEntries(W.map(w=>[w.id,w]))};
+const ALLT=[...TOPICS.map(t=>({id:t.id,n:t.n,en:t.en,ic:t.ic})),{id:'own',n:'Meine Wörter',en:'Your words',ic:'⭐'}];
+const gcls=w=>'g-'+w.g;
+const isNoun=w=>['m','f','n','pl'].includes(w.g);
+const head=w=>isNoun(w)?`<span class="art">${ART[w.g]}</span> ${esc(w.de)}`:esc(w.de);
+const plainHead=w=>isNoun(w)?ART[w.g]+' '+w.de:w.de;
+const forms=w=>isNoun(w)?(w.g==='pl'?'plural only':(w.pl&&w.pl!=='–'?'die '+w.pl:'no plural')):w.g==='v'?(w.er?'er '+w.er+(w.pf?' · '+w.pf:''):''):w.g==='a'&&w.cmp?w.cmp:'';
+const speakText=w=>isNoun(w)?plainHead(w)+(w.pl&&w.pl!=='–'&&w.g!=='pl'?'. die '+w.pl:''):w.g==='v'&&w.er?w.de+'. er '+w.er+'. er '+w.pf:w.g==='a'&&w.cmp?w.de+', '+w.cmp:w.de;
+
+/* ---------- progress (Leitner boxes) ---------- */
+const IVL=[0,1,2,4,7,14,30];
+const prog=id=>S.p[id];
+const status=id=>{const p=prog(id);if(!p)return'new';return p.b>=4?'known':'learn'};
+const isDue=id=>{const p=prog(id);return p&&p.d<=today()};
+const markDay=()=>{const t=today();if(!S.days.includes(t)){S.days.push(t);if(S.days.length>400)S.days=S.days.slice(-400)}};
+const grade=(id,ok)=>{const t=today();let p=prog(id);
+  if(!p){p={b:0,d:t,n:0,w:0};S.p[id]=p;if(S.newDay!==t){S.newDay=t;S.newCount=0}S.newCount++}
+  if(ok){p.b=Math.min(6,p.b+1);p.n++;const m=S.mis[id];if(m){m.ok=(m.ok||0)+1;if(m.ok>=3)delete S.mis[id]}}
+  else{p.b=1;p.w++;const m=S.mis[id]||(S.mis[id]={c:0,ok:0});m.c++;m.ok=0}
+  p.d=addDays(t,ok?IVL[p.b]:0);markDay();save()};
+const streak=()=>{let d=today(),n=0;if(!S.days.includes(d))d=addDays(d,-1);while(S.days.includes(d)){n++;d=addDays(d,-1)}return n};
+
+const renderStats=()=>{const c={new:0,learn:0,known:0};let due=0;W.forEach(w=>{c[status(w.id)]++;if(isDue(w.id))due++});
+  $('sDue').textContent=due;$('sNew').textContent=c.new;$('sLearn').textContent=c.learn;$('sKnown').textContent=c.known;$('sStreak').textContent=streak();
+  const n=S.newDay===today()?S.newCount:0;$('goalTxt').textContent=n+' / 20';$('goalBar').style.width=Math.min(100,n/20*100)+'%';
+  const tot=W.length||1;$('boxBar').innerHTML=`<i style="width:${c.known/tot*100}%;background:var(--ok)"></i><i style="width:${c.learn/tot*100}%;background:var(--grad)"></i>`;
+  $('totalW').textContent=W.length+' words';};
+
+/* ---------- speech ---------- */
+let deVoice=null;
+const pickVoice=()=>{if(!('speechSynthesis' in window))return;const v=speechSynthesis.getVoices();deVoice=v.find(x=>/^de(-|_)DE/i.test(x.lang))||v.find(x=>/^de/i.test(x.lang))||null};
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+const speak=(txt,rate=.85)=>{if(!('speechSynthesis' in window))return toast('Speech not supported here');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='de-DE';if(deVoice)u.voice=deVoice;u.rate=rate;speechSynthesis.speak(u)};
+
+/* ---------- IndexedDB doodles ---------- */
+let dbp=null;
+const db=()=>dbp||(dbp=new Promise((res,rej)=>{if(!window.indexedDB)return rej();const r=indexedDB.open('dp3',1);r.onupgradeneeded=()=>r.result.createObjectStore('doodles');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
+const idb=async(mode,fn)=>{try{const d=await db();return await new Promise((res,rej)=>{const t=d.transaction('doodles',mode),s=t.objectStore('doodles');let out;const q=fn(s);if(q)q.onsuccess=()=>{out=q.result};t.oncomplete=()=>res(out);t.onerror=()=>rej(t.error)})}catch(e){return null}};
+let DOOD={};
+const loadDoodles=async()=>{DOOD={};try{const d=await db();await new Promise(res=>{const c=d.transaction('doodles').objectStore('doodles').openCursor();c.onsuccess=()=>{const x=c.result;if(x){DOOD[x.key]=x.value;x.continue()}else res()};c.onerror=res})}catch(e){}};
+
+/* ---------- trainer ---------- */
+let what='due',how='cards',topicsSel=new Set(['fam']),Q=[],qi=0,right=0,answered=false;
+const nounsOnly=()=>how==='art';
+const buildQueue=()=>{let pool=W.filter(w=>!nounsOnly()||(isNoun(w)&&w.g!=='pl'));
+  if(what==='due')pool=pool.filter(w=>isDue(w.id));
+  else if(what==='new')pool=pool.filter(w=>!prog(w.id)).slice(0,10);
+  else if(what==='topic')pool=pool.filter(w=>topicsSel.has(w.topic));
+  else if(what==='mist')pool=pool.filter(w=>S.mis[w.id]);
+  return what==='new'?pool:shuffle(pool).slice(0,what==='topic'?25:40)};
+const start=()=>{Q=buildQueue();qi=0;right=0;render()};
+const cur=()=>Q[qi];
+const next=()=>{qi++;answered=false;renderStats();render()};
+const top=()=>`<div class="shead"><span class="mono tiny">${Math.min(qi+1,Q.length)} / ${Q.length}</span><span class="mono tiny">✓ ${right}</span><span style="display:flex;gap:6px"><button class="ib" type="button" data-act="say" aria-label="Hear it">🔊</button><button class="ib" type="button" data-act="draw" aria-label="Draw this word">✏️</button></span></div><div class="sprog"><i style="width:${qi/Math.max(1,Q.length)*100}%"></i></div>`;
+const img=w=>DOOD[w.id]?`<img src="${DOOD[w.id]}" alt="Your drawing">`:'';
+const render=()=>{const st=$('stage');
+  if(!Q.length){const msg={due:'Nothing due right now. 🎉 Try ✨ 10 new words or a topic.',new:'You have started every word. Great! Practise by topic instead.',topic:'Pick at least one topic above.',mist:'No mistakes saved. Nice work!'}[what];
+    st.innerHTML=`<div class="done"><b>✨</b><p>${nounsOnly()&&what!=='topic'?'No nouns in this selection. ':''}${msg}</p></div>`;return}
+  if(qi>=Q.length){const pct=Math.round(right/Q.length*100);st.innerHTML=`<div class="done"><b>${right} / ${Q.length}</b><p class="muted">${pct>=80?'Super gemacht! 🌟':pct>=50?'Gut! The tricky ones will come back sooner.':'Weiter so. Mistakes now mean fewer mistakes in June.'}</p><div class="acts"><button class="btn pri" type="button" data-act="again">↻ Another round</button></div></div>`;return}
+  const w=cur();answered=false;
+  if(how==='cards'){const rev=$('rev').checked;
+    st.innerHTML=top()+`<div class="fc ${gcls(w)}" data-act="flip" role="button" tabindex="0" aria-label="Card. Tap to turn.">
+      <div><div class="front-only">${rev?`<div class="w" style="font-size:clamp(24px,5vw,36px)">${esc(w.en)}</div><div class="sub">${isNoun(w)?'Nomen — with article!':w.g==='v'?'Verb':w.g==='a'?'Adjektiv':''}</div>`:`${img(w)}<div class="w" lang="de">${head(w)}</div>`}</div>
+      <div class="back">${img(w)}<div class="w" lang="de">${head(w)}</div><div class="sub" lang="de">${esc(forms(w))}</div><div class="sub" style="font-weight:600;color:var(--ink)">${esc(w.en)}</div>${w.ex?`<div class="sub" lang="de">„${esc(w.ex)}"</div>`:''}</div>
+      <div class="hint front-only">tap to turn</div></div>
+      <div class="acts"><button class="btn bad" type="button" data-act="no" disabled>✗ Nochmal</button><button class="btn good" type="button" data-act="yes" disabled>✓ Gewusst</button></div><div class="kbd">Space = turn · 1 = Nochmal · 2 = Gewusst</div>`;
+    if(!rev)setTimeout(()=>speak(plainHead(w)),150)}
+  else if(how==='art'){st.innerHTML=top()+`<div class="fc g-s" style="cursor:default">${img(w)}<div><div class="w" lang="de">___ ${esc(w.de)}</div><div class="sub">${esc(w.en)}</div></div></div>
+      <div class="artbtns">${['m','f','n'].map(g=>`<button type="button" class="g-${g}" data-art="${g}">${ART[g]}</button>`).join('')}</div><div class="fb" id="fb"></div><div class="kbd">1 = der · 2 = die · 3 = das</div>`}
+  else if(how==='type'){st.innerHTML=top()+`<div class="fc g-s" style="cursor:default;min-height:170px"><div><div class="w" style="font-size:clamp(24px,5vw,36px)">${esc(w.en)}</div><div class="sub">${isNoun(w)?(w.g==='pl'?'plural noun: type die + word':'noun: type the article too, e.g. „der Tisch"'):w.g==='v'?'verb (infinitive)':w.g==='a'?'adjective':'word'}</div></div></div>
+      <form class="type" id="tForm"><label class="sr" for="tIn">Your answer</label><input id="tIn" lang="de" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="auf Deutsch…"><button class="btn pri" type="submit">Check</button></form>
+      <div class="uml">${['ä','ö','ü','ß'].map(c=>`<button type="button" data-uml="${c}">${c}</button>`).join('')}</div><div class="fb" id="fb"></div>`;setTimeout(()=>{const i=$('tIn');if(i&&matchMedia('(hover:hover)').matches)i.focus()},50)}
+  else if(how==='listen'){const opts=shuffle([w,...shuffle(W.filter(x=>x.id!==w.id&&x.en!==w.en&&x.g===w.g)).slice(0,3)]);
+    st.innerHTML=top()+`<div class="fc ${gcls(w)}" data-act="say" style="min-height:150px"><div><div class="w">🔊</div><div class="sub">Tap to hear again. What does it mean?</div></div></div>
+      <div class="lopts">${opts.map(o=>`<button type="button" data-lid="${esc(o.id)}">${esc(o.en)}</button>`).join('')}</div><div class="fb" id="fb"></div>`;setTimeout(()=>speak(plainHead(w)),200)}};
+const flip=()=>{const fc=document.querySelector('.fc[data-act="flip"]');if(!fc)return;fc.classList.add('on');document.querySelectorAll('[data-act="no"],[data-act="yes"]').forEach(b=>b.disabled=false);if($('rev').checked)speak(plainHead(cur()))};
+const answer=ok=>{if(answered)return;answered=true;grade(cur().id,ok);if(ok)right++};
+const norm=s=>s.toLowerCase().trim().replace(/\s+/g,' ').replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[.!?,]/g,'');
+$('stage').addEventListener('click',e=>{const t=e.target.closest('[data-act],[data-art],[data-lid],[data-uml]');if(!t)return;const w=cur();
+  const a=t.dataset.act;
+  if(a==='again')return start();
+  if(a==='say')return speak(speakText(w));
+  if(a==='draw')return openDraw(w.id);
+  if(a==='flip')return flip();
+  if(a==='yes'||a==='no'){answer(a==='yes');return next()}
+  if(t.dataset.art&&!answered){const ok=t.dataset.art===w.g;answer(ok);document.querySelectorAll('[data-art]').forEach(b=>{b.disabled=true;if(b.dataset.art===w.g)b.classList.add('right');else if(b===t)b.classList.add('wrong')});
+    $('fb').className='fb '+(ok?'ok':'no');$('fb').innerHTML=(ok?'✓ Richtig: ':'✗ It\'s ')+`<span class="${gcls(w)}"><span class="art">${ART[w.g]}</span></span> ${esc(w.de)}`+(w.pl&&w.pl!=='–'?` · die ${esc(w.pl)}`:'');speak(plainHead(w));setTimeout(next,ok?1100:2200)}
+  if(t.dataset.lid&&!answered){const ok=t.dataset.lid===w.id;answer(ok);document.querySelectorAll('[data-lid]').forEach(b=>{b.disabled=true;if(b.dataset.lid===w.id)b.classList.add('right');else if(b===t)b.classList.add('wrong')});
+    $('fb').className='fb '+(ok?'ok':'no');$('fb').innerHTML=`<span class="${gcls(w)}" lang="de">${head(w)}</span> = ${esc(w.en)}`;setTimeout(next,ok?1100:2200)}
+  if(t.dataset.uml){const i=$('tIn');if(i){const s=i.selectionStart??i.value.length;i.value=i.value.slice(0,s)+t.dataset.uml+i.value.slice(i.selectionEnd??s);i.focus();i.setSelectionRange(s+1,s+1)}}});
+$('stage').addEventListener('submit',e=>{if(e.target.id!=='tForm')return;e.preventDefault();if(answered)return next();const w=cur(),v=$('tIn').value;if(!v.trim())return;
+  const target=plainHead(w);const ok=norm(v)===norm(target);const capOk=!isNoun(w)||v.trim().split(/\s+/).slice(-1)[0][0]===w.de[0];
+  answer(ok);$('fb').className='fb '+(ok?'ok':'no');$('fb').innerHTML=(ok?'✓ Richtig! ':'✗ Answer: ')+`<span class="${gcls(w)}" lang="de">${head(w)}</span>`+(ok&&!capOk?' <span class="tiny">(nouns start with a capital letter)</span>':'')+'<br><span class="tiny">Press Enter / Check for the next word</span>';
+  speak(target);$('tIn').readOnly=true;e.target.querySelector('button').textContent='Next →'});
+$('stage').addEventListener('keydown',e=>{if(e.target.matches('.fc')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();flip()}});
+document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select')||$('drawDlg').open)return;if(!Q.length||qi>=Q.length)return;
+  if(how==='cards'){if(e.key===' '){e.preventDefault();flip()}const fc=document.querySelector('.fc.on');if(fc&&(e.key==='1'||e.key==='2')){answer(e.key==='2');next()}}
+  if(how==='art'&&['1','2','3'].includes(e.key)){const b=document.querySelector(`[data-art="${'mfn'[+e.key-1]}"]`);if(b&&!b.disabled)b.click()}});
+const seg=(id,attr,cb)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset[attr])});
+seg('selWhat','what',v=>{what=v;$('tsel').style.display=v==='topic'?'flex':'none';start()});
+seg('selHow','how',v=>{how=v;start()});
+$('rev').addEventListener('change',start);
+const renderTsel=()=>{$('tsel').innerHTML=ALLT.map(t=>`<button type="button" data-t="${t.id}" aria-pressed="${topicsSel.has(t.id)}">${t.ic} ${esc(t.n)}</button>`).join('')};
+$('tsel').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;const id=b.dataset.t;topicsSel.has(id)?topicsSel.delete(id):topicsSel.add(id);renderTsel();start()});
+
+/* ---------- word list ---------- */
+let tf='all';
+const renderChips=()=>{$('tchips').innerHTML=[{id:'all',n:'Alle',ic:'🗂️'},...ALLT].map(t=>`<button type="button" data-tf="${t.id}" aria-pressed="${tf===t.id}">${t.ic} ${esc(t.n)}</button>`).join('')};
+$('tchips').addEventListener('click',e=>{const b=e.target.closest('[data-tf]');if(!b)return;tf=b.dataset.tf;renderChips();renderList()});
+const row=w=>{const p=prog(w.id),b=p?Math.min(5,p.b):0;return `<div class="wr ${gcls(w)}"><span class="cb"></span>${DOOD[w.id]?`<img class="th" src="${DOOD[w.id]}" alt="">`:'<span class="th none" aria-hidden="true">·</span>'}
+  <div><div class="de" lang="de">${head(w)}</div><div class="meta"><span lang="de">${esc(forms(w))}</span>${forms(w)?' · ':''}${esc(w.en)}</div><div class="dots" aria-label="Level ${b} of 5">${[1,2,3,4,5].map(i=>`<i class="${i<=b?'on':''}"></i>`).join('')}</div></div>
+  <div class="bt"><button class="ib" type="button" data-say="${esc(w.id)}" aria-label="Hear ${esc(w.de)}">🔊</button><button class="ib" type="button" data-draw="${esc(w.id)}" aria-label="Draw ${esc(w.de)}">✏️</button></div></div>`};
+const renderList=()=>{const q=norm($('q').value||''),sf=$('stf').value;
+  const ok=w=>(tf==='all'||w.topic===tf)&&(!q||norm(w.de).includes(q)||w.en.toLowerCase().includes(q.trim())||norm(plainHead(w)).includes(q))&&(sf==='all'||(sf==='draw'?!!DOOD[w.id]:status(w.id)===sf));
+  let n=0;$('wlist').innerHTML=ALLT.map(t=>{const ws=W.filter(w=>w.topic===t.id&&ok(w));n+=ws.length;if(!ws.length)return'';return `<div class="tgroup"><h3>${t.ic} ${esc(t.n)} <span class="tiny">${esc(t.en)} · ${ws.length}</span></h3><div class="wl">${ws.map(row).join('')}</div></div>`}).join('')||'<p class="muted">No words match.</p>';
+  $('wcount').textContent=n+' words shown'};
+$('q').addEventListener('input',renderList);$('stf').addEventListener('change',renderList);
+document.addEventListener('click',e=>{const s=e.target.closest('[data-say]'),d=e.target.closest('[data-draw]');if(s)speak(speakText(byId[s.dataset.say]));if(d)openDraw(d.dataset.draw)});
+
+/* ---------- draw dialog ---------- */
+const dcv=$('dcv'),dx=dcv.getContext('2d');let dId=null,dPen='#3b2a6b',dUndo=[],dDown=false,dLast=null;
+const openDraw=id=>{const w=byId[id];if(!w)return;dId=id;$('dTitle').innerHTML=`<span class="${gcls(w)}">${head(w)}</span> <span class="tiny">${esc(w.en)}</span>`;dx.clearRect(0,0,800,600);dUndo=[];
+  if(DOOD[id]){const im=new Image();im.onload=()=>dx.drawImage(im,0,0,800,600);im.src=DOOD[id]}
+  if($('drawDlg').showModal)$('drawDlg').showModal();else $('drawDlg').setAttribute('open','')};
+const dPos=e=>{const r=dcv.getBoundingClientRect();return{x:(e.clientX-r.left)*800/r.width,y:(e.clientY-r.top)*600/r.height,p:e.pointerType==='pen'&&e.pressure?e.pressure:.5}};
+const dStroke=(a,b)=>{dx.globalCompositeOperation=dPen==='erase'?'destination-out':'source-over';dx.strokeStyle=dPen==='erase'?'#000':dPen;dx.lineCap=dx.lineJoin='round';dx.lineWidth=dPen==='erase'?28:4+b.p*6;dx.beginPath();dx.moveTo(a.x,a.y);dx.lineTo(b.x+.01,b.y);dx.stroke()};
+dcv.addEventListener('pointerdown',e=>{e.preventDefault();dcv.setPointerCapture(e.pointerId);dUndo.push(dx.getImageData(0,0,800,600));if(dUndo.length>20)dUndo.shift();dDown=true;dLast=dPos(e);dStroke(dLast,dLast)});
+dcv.addEventListener('pointermove',e=>{if(!dDown)return;(e.getCoalescedEvents?e.getCoalescedEvents():[e]).forEach(ev=>{const p=dPos(ev);dStroke(dLast,p);dLast=p})});
+['pointerup','pointercancel','pointerleave'].forEach(t=>dcv.addEventListener(t,()=>{dDown=false}));
+document.querySelectorAll('[data-dpen]').forEach(b=>b.addEventListener('click',()=>{dPen=b.dataset.dpen;document.querySelectorAll('[data-dpen]').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+$('dUndo').addEventListener('click',()=>{if(dUndo.length)dx.putImageData(dUndo.pop(),0,0)});
+$('dClear').addEventListener('click',()=>{dUndo.push(dx.getImageData(0,0,800,600));dx.clearRect(0,0,800,600)});
+const closeDraw=()=>{if($('drawDlg').close)$('drawDlg').close();else $('drawDlg').removeAttribute('open')};
+$('dClose').addEventListener('click',closeDraw);
+const isBlank=()=>{const d=dx.getImageData(0,0,800,600).data;for(let i=3;i<d.length;i+=40)if(d[i])return false;return true};
+$('dSave').addEventListener('click',async()=>{if(isBlank()){toast('Draw something first');return}
+  const c=document.createElement('canvas');c.width=320;c.height=240;const x=c.getContext('2d');x.drawImage(dcv,0,0,320,240);const url=c.toDataURL('image/webp',.8).startsWith('data:image/webp')?c.toDataURL('image/webp',.8):c.toDataURL('image/png');
+  DOOD[dId]=url;await idb('readwrite',s=>s.put(url,dId));closeDraw();toast('Drawing saved ✏️');renderList();render()});
+$('dDel').addEventListener('click',async()=>{delete DOOD[dId];await idb('readwrite',s=>s.delete(dId));closeDraw();renderList();render()});
+
+/* ---------- own words ---------- */
+let editId=null;
+const syncForm=()=>{const t=$('fType').value;$('artBox').style.visibility=t==='noun'?'visible':'hidden';$('fFormLab').textContent=t==='noun'?'Plural':t==='verb'?'er/sie/es form':t==='adj'?'Comparative':'Other form';$('fForm').placeholder=t==='noun'?'Hunde':t==='verb'?'spielt':t==='adj'?'größer':'';$('fForm').disabled=t==='small'};
+$('fType').addEventListener('change',syncForm);syncForm();
+$('fHear').addEventListener('click',()=>{const t=$('fType').value,wd=$('fWord').value.trim();if(!wd)return;speak(t==='noun'?ART[$('fArt').value]+' '+wd:wd)});
+$('addForm').addEventListener('submit',e=>{e.preventDefault();const t=$('fType').value,de=$('fWord').value.trim(),en=$('fEn').value.trim(),f=$('fForm').value.trim(),ex=$('fEx').value.trim();if(!de||!en)return;
+  const o={id:editId||'own:'+Date.now(),de,en,ex};if(t==='noun'){o.g=$('fArt').value;o.de=de.charAt(0).toUpperCase()+de.slice(1);o.pl=f||'–'}else if(t==='verb'){o.g='v';o.er=f;o.pf=''}else if(t==='adj'){o.g='a';o.cmp=f}else o.g='s';
+  if(editId){S.own=S.own.map(x=>x.id===editId?o:x)}else S.own.push(o);save();toast(editId?'Word updated':'Added: '+plainHead(o));editId=null;$('addBtn').textContent='＋ Add word';$('cancelEdit').style.display='none';e.target.reset();syncForm();buildWords();renderOwn();renderList();renderStats()});
+$('cancelEdit').addEventListener('click',()=>{editId=null;$('addForm').reset();syncForm();$('addBtn').textContent='＋ Add word';$('cancelEdit').style.display='none'});
+const renderOwn=()=>{$('ownCount').textContent=S.own.length?'· '+S.own.length:'';$('ownList').innerHTML=S.own.length?[...S.own].reverse().map(o=>{const w=byId[o.id]||o;return `<div class="wr ${gcls(w)}"><span class="cb"></span>${DOOD[w.id]?`<img class="th" src="${DOOD[w.id]}" alt="">`:'<span class="th none">·</span>'}<div><div class="de" lang="de">${head(w)}</div><div class="meta">${esc(forms(w))}${forms(w)?' · ':''}${esc(w.en)}</div>${w.ex?`<div class="meta" lang="de">„${esc(w.ex)}"</div>`:''}</div>
+  <div class="bt"><button class="ib" type="button" data-say="${esc(w.id)}" aria-label="Hear">🔊</button><button class="ib" type="button" data-draw="${esc(w.id)}" aria-label="Draw">✏️</button><button class="ib" type="button" data-edit="${esc(w.id)}" aria-label="Edit">✎</button><button class="ib" type="button" data-rm="${esc(w.id)}" aria-label="Delete">🗑</button></div></div>`}).join(''):'<p class="tiny">No words yet. Add the first one from today\'s book unit!</p>'};
+$('ownList').addEventListener('click',e=>{const ed=e.target.closest('[data-edit]'),rm=e.target.closest('[data-rm]');
+  if(ed){const o=S.own.find(x=>x.id===ed.dataset.edit);if(!o)return;editId=o.id;$('fType').value=['m','f','n','pl'].includes(o.g)?'noun':o.g==='v'?'verb':o.g==='a'?'adj':'small';syncForm();if($('fType').value==='noun')$('fArt').value=o.g;$('fWord').value=o.de;$('fForm').value=o.pl&&o.pl!=='–'?o.pl:(o.er||o.cmp||'');$('fEn').value=o.en;$('fEx').value=o.ex||'';$('addBtn').textContent='✓ Save changes';$('cancelEdit').style.display='inline-flex';$('add').scrollIntoView()}
+  if(rm){if(rm.dataset.armed!=='1'){rm.dataset.armed='1';rm.textContent='?';setTimeout(()=>{rm.dataset.armed='';rm.textContent='🗑'},2500);return}S.own=S.own.filter(x=>x.id!==rm.dataset.rm);delete S.p[rm.dataset.rm];delete S.mis[rm.dataset.rm];save();buildWords();renderOwn();renderList();renderStats();renderMis()}});
+
+/* ---------- mistakes ---------- */
+const renderMis=()=>{const m=Object.entries(S.mis).filter(([id])=>byId[id]).sort((a,b)=>b[1].c-a[1].c);
+  $('mlist').innerHTML=m.length?m.map(([id,v])=>{const w=byId[id];return `<div class="mi ${gcls(w)}"><div><div class="de" lang="de" style="font-weight:700">${head(w)}</div><div class="tiny">${esc(w.en)} · ${v.ok||0}/3 right in a row</div></div><span class="n">×${v.c}</span></div>`}).join(''):'<p class="muted">No mistakes yet, or you\'ve fixed them all. 🎉</p>'};
+$('misPractice').addEventListener('click',()=>{$('selWhat').querySelector('[data-what="mist"]').click();$('learn').scrollIntoView()});
+
+/* ---------- backup ---------- */
+$('exportBtn').addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'deutschplan-vocab',v:1,saved:new Date().toISOString(),state:S,doodles:DOOD})],{type:'application/json'}));a.download='deutschplan-vocab-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();$('bkMsg').textContent='Backup downloaded ✓'});
+$('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(d.app!=='deutschplan-vocab')throw 0;
+  S=Object.assign({theme:null,p:{},own:[],mis:{},newDay:'',newCount:0,days:[]},d.state);save();for(const[k,v]of Object.entries(d.doodles||{}))if(typeof v==='string'&&v.startsWith('data:image/')){DOOD[k]=v;await idb('readwrite',s=>s.put(v,k))}
+  applyTheme();refresh();$('bkMsg').textContent='Restored ✓'}catch(err){$('bkMsg').textContent='That is not a vocab backup file.'}e.target.value=''});
+let rArm=0;$('resetBtn').addEventListener('click',()=>{if(!rArm){rArm=1;$('resetBtn').textContent='Tap again: reset progress & mistakes';setTimeout(()=>{rArm=0;$('resetBtn').textContent='Reset progress'},3000);return}rArm=0;S.p={};S.mis={};S.days=[];S.newCount=0;save();$('resetBtn').textContent='Reset progress';refresh();toast('Progress reset (your words and drawings stay)')});
+
+/* nav highlight */
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+['learn','words','add','mistakes','backup'].forEach(id=>io.observe($(id)));
+
+const refresh=()=>{buildWords();renderStats();renderTsel();renderChips();renderList();renderOwn();renderMis();start()};
+buildWords();renderStats();renderTsel();renderChips();renderList();renderOwn();renderMis();
+/* first visit: nothing is due yet, so open on new words */
+if(!Object.keys(S.p).length){$('selWhat').querySelector('[data-what="new"]').click()}else start();
+loadDoodles().then(()=>{renderList();renderOwn();render()});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mein Deutschplan</title>
+<meta name="description" content="German A2 study app: home screen with tracker, exam guide, vocab trainer, grammar drills, writing and speaking practice. Works offline in one file.">
+<meta name="theme-color" content="#0e0b1a">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="%%ICON%%">
+<link rel="apple-touch-icon" href="%%ICON%%">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+%%BASE%%
+<style>
+#frames iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:var(--bg);z-index:100;display:none}
+#frames iframe.on{display:block}
+body.inpage{overflow:hidden}
+.top{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font:700 18px var(--disp);flex:1}
+.brand img{width:30px;height:30px;border-radius:9px}
+.theme{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--panel2);display:grid;place-items:center}
+.theme svg{width:20px;height:20px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><img src="%%ICON%%" alt=""><span>Mein Deutschplan</span></div>
+    <button class="theme" id="themeBtn" type="button" aria-label="Switch light or dark theme"><svg id="themeIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></svg></button>
+  </div>
+</header>
+
+<main id="home">
+<!-- ============ HERO ============ -->
+<style>
+.hero{padding:26px 0 4px}
+.hello{font:600 15px var(--sans);color:var(--dim)}
+.hero h1{font-size:clamp(30px,6vw,50px);letter-spacing:-.02em;margin-top:4px}
+.hero h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.today{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;margin-top:18px}
+@media(max-width:700px){.today{grid-template-columns:minmax(0,1fr)}}
+.go{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:12px;text-align:left;border:0;border-radius:22px;padding:22px;background:var(--grad);color:#fff;box-shadow:var(--shadow);min-height:200px}
+.go::after{content:"";position:absolute;right:-50px;bottom:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.1)}
+.go .k{font:600 13px var(--mono);opacity:.9}
+.go b{font:800 clamp(26px,4vw,34px)/1.1 var(--disp)}
+.dots4{display:flex;gap:8px;position:relative;z-index:1}
+.dots4 span{flex:1;height:10px;border-radius:999px;background:rgba(255,255,255,.28)}
+.dots4 span.on{background:#fff}
+.go .cta{margin-top:auto;display:inline-flex;align-items:center;gap:8px;align-self:flex-start;background:rgba(255,255,255,.2);border-radius:12px;padding:10px 16px;font-weight:700;position:relative;z-index:1}
+.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.side .stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;justify-content:space-between}
+.side .stat b{font:800 30px var(--disp)}
+.side .stat span{font-size:13px;color:var(--faint)}
+</style>
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div class="hello" id="hello">Hallo!</div>
+    <h1 id="h1">Bereit für <span class="g">A2</span>?</h1>
+    <div class="today">
+      <button class="go" type="button" data-open="tracker">
+        <span class="k" id="goK">HEUTE</span>
+        <b id="goB">Start today's 45 minutes</b>
+        <div class="dots4" id="goDots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <span class="cta">Open today's plan →</span>
+      </button>
+      <div class="side">
+        <div class="stat"><span>Days to exam</span><b id="sExam">—</b><span id="sExamSub">set the date in Tracker</span></div>
+        <div class="stat"><span>Streak</span><b id="sStreak">0🔥</b><span>days in a row</span></div>
+        <div class="stat"><span>Words known</span><b id="sWords">0</b><span id="sWordsSub">of 334</span></div>
+        <div class="stat"><span>Grammar</span><b id="sGram">0/10</b><span>topics mastered</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ APPS ============ -->
+<style>
+.apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:560px){.apps{grid-template-columns:minmax(0,1fr)}}
+.app{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;border-radius:18px;padding:16px;border:1px solid var(--line);background:var(--panel);box-shadow:var(--shadow);min-height:96px;transition:transform .12s,border-color .2s}
+.app:hover{border-color:var(--pu)}
+.app:active{transform:scale(.98)}
+.app .ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:28px;background:color-mix(in srgb,var(--c) 22%,var(--panel2))}
+.app b{display:block;font:700 18px var(--disp)}
+.app .d{font-size:14px;color:var(--dim)}
+.app .s{font:600 12px var(--mono);color:var(--faint);margin-top:4px;display:block}
+.app .ar{color:var(--faint);font-size:20px}
+.when{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+@media(max-width:700px){.when{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.when div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--dim)}
+.when b{display:block;color:var(--ink);font-size:14px}
+</style>
+<section aria-labelledby="appsH" style="padding-top:26px">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="kick">Alles an einem Ort</div><h2 id="appsH">Your study tools</h2></div></div>
+    <div class="apps">
+      <button class="app" type="button" data-open="tracker" style="--c:var(--pu)"><span class="ic">📅</span><span><b>Tracker</b><span class="d">Daily blocks, timers, streak, writing pad, plan</span><span class="s" id="aTracker"></span></span><span class="ar">›</span></button>
+      <button class="app" type="button" data-open="vocab" style="--c:var(--das)"><span class="ic">📚</span><span><b>Vokabeln</b><span class="d">334 words, der/die/das, flashcards, draw words</span><span class="s" id="aVocab"></span></span><span class="ar">›</span></button>
+      <button class="app" type="button" data-open="grammar" style="--c:var(--bl)"><span class="ic">🧩</span><span><b>Grammatik</b><span class="d">10 topics: rules, drills, mind maps</span><span class="s" id="aGram"></span></span><span class="ar">›</span></button>
+      <button class="app" type="button" data-open="writing" style="--c:var(--die)"><span class="ic">✍️</span><span><b>Schreiben &amp; Sprechen</b><span class="d">12 writing tasks, phrases, introduction, shadowing</span><span class="s" id="aWrite"></span></span><span class="ar">›</span></button>
+      <button class="app" type="button" data-open="exam" style="--c:var(--warn)"><span class="ic">🎓</span><span><b>Prüfungsguide</b><span class="d">The A2 exam explained, speaking practice, timer, quiz</span><span class="s" id="aExam"></span></span><span class="ar">›</span></button>
+    </div>
+    <div class="when">
+      <div><b>📚 Block 1 · 10 min</b>Vokabeln</div>
+      <div><b>🧩 Block 2 · 15 min</b>Book + Grammatik</div>
+      <div><b>🎧 Block 3 · 10 min</b>Todaii or book audio</div>
+      <div><b>🗣️ Block 4 · 10 min</b>Schreiben &amp; Sprechen</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BACKUP ============ -->
+<style>
+.bk{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.bk .msg{flex:1;min-width:220px}
+footer{padding:36px 0 calc(50px + env(safe-area-inset-bottom));color:var(--faint);font-size:13px;text-align:center}
+</style>
+<section aria-labelledby="bkH">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="kick">Sicherung · backup</div><h2 id="bkH">Back up everything</h2><p>All progress lives in Chrome on this tablet. One tap saves every tool (ticks, words, scores, drawings, texts) into one file in Downloads. Do it every Sunday.</p></div></div>
+    <div class="card bk">
+      <div class="msg"><b id="bkLast">No backup yet.</b><div class="tiny">Voice recordings aren't included. Keep the ones you like with ⬇ in each tool.</div></div>
+      <button class="btn pri" type="button" id="bkAll">⬇ Back up everything</button>
+      <label class="btn" for="rsAll">⬆ Restore</label><input type="file" id="rsAll" accept=".json,application/json" class="sr">
+    </div>
+    <p class="tiny" id="bkMsg" style="margin-top:8px"></p>
+  </div>
+</section>
+</main>
+<footer>Mein Deutschplan · works offline · Viel Erfolg! 💜</footer>
+<div id="frames"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script id="pages" type="application/json">%%PAGES%%</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const pad2=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+let toastT;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2200)};
+const get=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')||{}}catch(e){return{}}};
+const PAGES=JSON.parse($('pages').textContent);
+const ORDER=['tracker','exam','vocab','grammar','writing'];
+
+/* ---------- theme (shared with every tool) ---------- */
+const SUN='<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+const MOON='<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
+const theme=()=>{let t=null;try{t=localStorage.getItem('dp:theme')}catch(e){}return t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')};
+const applyTheme=()=>{const light=theme()==='light';document.body.classList.toggle('light',light);$('themeIco').innerHTML=light?MOON:SUN;document.querySelector('meta[name=theme-color]').content=light?'#f5f3ff':'#0e0b1a'};
+$('themeBtn').addEventListener('click',()=>{try{localStorage.setItem('dp:theme',theme()==='light'?'dark':'light')}catch(e){}applyTheme();
+  /* keep open tools in step */
+  document.querySelectorAll('#frames iframe').forEach(f=>{try{f.contentWindow.location.reload()}catch(e){}})});
+applyTheme();
+
+/* ---------- open / close tools ---------- */
+const frames={};
+const decode=b=>new TextDecoder().decode(Uint8Array.from(atob(b),c=>c.charCodeAt(0)));
+const show=name=>{if(!PAGES[name])return;let f=frames[name];
+  if(!f){f=document.createElement('iframe');f.title=name;f.setAttribute('allow','microphone; autoplay; clipboard-write');f.srcdoc=decode(PAGES[name]);$('frames').appendChild(f);frames[name]=f}
+  else{try{f.contentWindow.dispatchEvent(new Event('focus'))}catch(e){}}
+  Object.values(frames).forEach(x=>x.classList.toggle('on',x===f));document.body.classList.add('inpage');document.title=f.title.charAt(0).toUpperCase()+f.title.slice(1)+' · Mein Deutschplan';
+  setTimeout(()=>{try{f.contentWindow.focus()}catch(e){}},50)};
+const hideAll=()=>{Object.values(frames).forEach(x=>x.classList.remove('on'));document.body.classList.remove('inpage');document.title='Mein Deutschplan';applyTheme();renderStats()};
+const route=()=>{const h=location.hash.slice(1);if(ORDER.includes(h))show(h);else hideAll()};
+addEventListener('hashchange',route);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)location.hash=b.dataset.open});
+window.dpHome=()=>{if(ORDER.includes(location.hash.slice(1)))history.back();else hideAll()};
+/* when the home button in a tool is used after a reload, history may be empty */
+addEventListener('popstate',()=>{if(!ORDER.includes(location.hash.slice(1)))hideAll()});
+
+/* ---------- stats from the tools ---------- */
+const MON=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const renderStats=()=>{const t=new Date(),tk=ymd(t);const h=t.getHours();
+  $('hello').textContent=(h<11?'Guten Morgen':h<17?'Guten Tag':'Guten Abend')+'! · '+t.getDate()+'. '+MON[t.getMonth()];
+  const p1=get('dp1:state'),days=p1.days||{};const counted=k=>{const d=days[k];return d&&d.b&&d.b[3]&&d.b.reduce((a,b)=>a+b,0)>=3};
+  const b=(days[tk]&&days[tk].b)||[0,0,0,0],n=b.reduce((a,x)=>a+x,0);
+  $('goDots').querySelectorAll('span').forEach((s,i)=>s.classList.toggle('on',!!b[i]));
+  $('goB').textContent=n===0?'Start today\'s 45 minutes':n<4?n+' of 4 blocks done. Keep going!':'All 4 blocks done. Super! 🎉';
+  $('goK').textContent='HEUTE · '+n+'/4';
+  let d=t;if(!counted(ymd(d)))d=addDays(d,-1);let s=0;while(counted(ymd(d))){s++;d=addDays(d,-1)}$('sStreak').textContent=s+'🔥';
+  if(p1.exam){const[a,m,dd]=p1.exam.split('-').map(Number);const diff=Math.round((new Date(a,m-1,dd)-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5);$('sExam').textContent=diff>0?diff:diff===0?'Heute!':'✓';$('sExamSub').textContent=dd+'. '+MON[m-1]+' '+a}
+  const p3=get('dp3:state'),known=Object.values(p3.p||{}).filter(x=>x.b>=4).length,started=Object.keys(p3.p||{}).length;
+  const today=ymd(t);const due=Object.values(p3.p||{}).filter(x=>x.d<=today).length;
+  $('sWords').textContent=known;$('sWordsSub').textContent=started+' started';
+  $('aVocab').textContent=due?due+' words due today':started?'Nothing due. Learn 10 new words?':'Start with 10 new words';
+  const p4=get('dp4:state'),mast=Object.values(p4.best||{}).filter(x=>x>=80).length;$('sGram').textContent=mast+'/10';$('aGram').textContent=mast+' of 10 topics mastered';
+  const p5=get('dp5:state'),wd=Object.values(p5.done||{}).filter(Boolean).length;$('aWrite').textContent=wd+' of 12 writing tasks done';
+  const p2=get('dp2:state');const pr=Object.values(p2.done||{}).filter(Boolean).length;$('aExam').textContent=pr+' of 13 exam parts practised';
+  $('aTracker').textContent=n+' of 4 blocks today';
+  const last=localStorage.getItem('dp:lastBackup');$('bkLast').textContent=last?'Last backup: '+last:'No backup yet.'};
+
+/* ---------- backup everything ---------- */
+const DBS={dp1:['pads'],dp3:['doodles'],dp4:['maps'],dp5:['pads']};
+const openDb=name=>new Promise(res=>{try{const r=indexedDB.open(name);r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}});
+const dumpDb=async(name,stores)=>{const out={};const d=await openDb(name);if(!d)return out;
+  for(const st of stores){if(!d.objectStoreNames.contains(st))continue;out[st]={};await new Promise(res=>{const c=d.transaction(st).objectStore(st).openCursor();c.onsuccess=()=>{const x=c.result;if(x){if(typeof x.value==='string')out[st][x.key]=x.value;x.continue()}else res()};c.onerror=res})}d.close();return out};
+const SCHEMA={dp1:{pads:1,recs:1},dp3:{doodles:1},dp4:{maps:1},dp5:{pads:1,recs:1}};
+const loadDb=async(name,data)=>{const d=await new Promise(res=>{const r=indexedDB.open(name,1);r.onupgradeneeded=()=>{for(const st of Object.keys(SCHEMA[name]))if(!r.result.objectStoreNames.contains(st))r.result.createObjectStore(st)};r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)});if(!d)return;
+  for(const[st,kv]of Object.entries(data||{})){if(!d.objectStoreNames.contains(st))continue;await new Promise(res=>{const t=d.transaction(st,'readwrite'),s=t.objectStore(st);for(const[k,v]of Object.entries(kv))if(typeof v==='string'&&v.startsWith('data:image/'))s.put(v,k);t.oncomplete=res;t.onerror=res})}d.close()};
+$('bkAll').addEventListener('click',async()=>{const ls={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^dp/.test(k))ls[k]=localStorage.getItem(k)}
+  const idb={};for(const[n,st]of Object.entries(DBS))idb[n]=await dumpDb(n,st);
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'mein-deutschplan',v:1,saved:new Date().toISOString(),ls,idb})],{type:'application/json'}));a.download='mein-deutschplan-backup-'+ymd(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();
+  const t=new Date();localStorage.setItem('dp:lastBackup',t.getDate()+'. '+MON[t.getMonth()]+' '+t.getFullYear());renderStats();toast('Backup saved in Downloads ✓')});
+$('rsAll').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(d.app!=='mein-deutschplan')throw 0;
+  for(const[k,v]of Object.entries(d.ls||{}))if(/^dp/.test(k))localStorage.setItem(k,v);
+  for(const[n,data]of Object.entries(d.idb||{}))if(SCHEMA[n])await loadDb(n,data);
+  Object.values(frames).forEach(f=>f.remove());for(const k in frames)delete frames[k];
+  applyTheme();renderStats();$('bkMsg').textContent='Restored ✓ Everything is back.'}catch(err){$('bkMsg').textContent='That file is not a Mein Deutschplan backup. (Single-tool backups restore inside each tool.)'}e.target.value=''});
+
+addEventListener('focus',renderStats);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!document.body.classList.contains('inpage'))renderStats()});
+renderStats();route();
+}
+</script>
+</body>
+</html>

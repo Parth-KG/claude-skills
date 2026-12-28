@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mein Deutschplan · Writing &amp; speaking</title>
+<meta name="description" content="Goethe A2 writing and speaking practice: SMS and e-mail tasks on a handwriting pad, word counter, self-check, model answers, phrase bank, self-introduction builder and shadowing with record and compare.">
+<meta name="theme-color" content="#0e0b1a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+body{
+  --bg:#0e0b1a; --bg2:#141029; --panel:#1a1533; --panel2:#231c42; --ink:#eeebff; --dim:#b3abd6; --faint:#7d76a6;
+  --line:rgba(185,170,255,.12); --line2:rgba(185,170,255,.22);
+  --pu:#a78bfa; --pu2:#c4b5fd; --bl:#6ea8ff; --bl2:#9cc3ff; --ok:#4ade80; --warn:#fbbf24; --bad:#f87171;
+  --der:#38bdf8; --die:#fb7185; --das:#4ade80;
+  --grad:linear-gradient(135deg,#8b5cf6,#3b82f6); --shadow:0 10px 30px rgba(0,0,0,.35);
+  --disp:'Sora','Segoe UI',system-ui,sans-serif; --sans:'Inter','Segoe UI',system-ui,-apple-system,Roboto,sans-serif; --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+  --r:16px;
+}
+body.light{
+  --bg:#f5f3ff; --bg2:#ede9fe; --panel:#ffffff; --panel2:#f3f0ff; --ink:#1c1535; --dim:#4b4370; --faint:#7a729c;
+  --line:rgba(60,40,140,.12); --line2:rgba(60,40,140,.22);
+  --pu:#6d28d9; --pu2:#7c3aed; --bl:#2563eb; --bl2:#1d4ed8; --ok:#15803d; --warn:#b45309; --bad:#dc2626;
+  --der:#0284c7; --die:#e11d48; --das:#16a34a; --shadow:0 8px 24px rgba(60,40,140,.10);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;
+  background-image:radial-gradient(900px 500px at 100% -10%,rgba(139,92,246,.16),transparent 60%),radial-gradient(700px 400px at -10% 20%,rgba(59,130,246,.12),transparent 60%);background-attachment:fixed}
+h1,h2,h3{font-family:var(--disp);line-height:1.1;margin:0}
+h2{font-size:clamp(24px,3.4vw,32px)}
+h3{font-size:18px}
+p{margin:.4em 0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--bl);outline-offset:2px;border-radius:8px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--pu);color:#fff;padding:8px 14px;border-radius:8px;z-index:99}
+.skip:focus{left:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line2);background:var(--panel2);font-weight:600;font-size:15px;transition:transform .12s,background .2s}
+.btn:hover{background:var(--bg2)}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--grad);color:#fff;border:0}
+.btn.sm{min-height:38px;padding:0 12px;font-size:14px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.muted{color:var(--dim)}
+.tiny{font-size:13px;color:var(--faint)}
+.mono{font-family:var(--mono)}
+section{padding:34px 0 8px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.sec-head p{margin:6px 0 0;color:var(--dim);max-width:62ch}
+.kick{font:600 13px var(--mono);color:var(--pu2);letter-spacing:.02em}
+.grid2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(30px);background:var(--panel2);border:1px solid var(--line2);padding:12px 18px;border-radius:12px;box-shadow:var(--shadow);opacity:0;transition:.25s;z-index:80;font-weight:600}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#write">Skip to writing</a>
+
+<!-- ============ TOP BAR ============ -->
+<style>
+.top{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font:700 17px var(--disp);white-space:nowrap}
+.flag{width:26px;height:26px;border-radius:8px;background:var(--grad);display:grid;place-items:center;color:#fff;font-size:13px;font-weight:800}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;color:var(--dim);font-weight:600;font-size:14px;padding:8px 12px;border-radius:999px}
+.nav a:hover,.nav a.on{color:var(--ink);background:var(--panel2)}
+.theme{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--panel2);display:grid;place-items:center}
+.theme svg{width:20px;height:20px}
+@media(max-width:560px){.brand span:last-child{display:none}}
+.say{display:inline-flex;align-items:center;gap:6px;border:1px solid color-mix(in srgb,var(--bl) 35%,transparent);background:color-mix(in srgb,var(--bl) 12%,transparent);color:var(--ink);border-radius:10px;padding:6px 10px;font-weight:600;font-size:15px;min-height:38px;text-align:left}
+.say::before{content:"🔊";font-size:12px}
+.ib{width:44px;height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--panel2);display:grid;place-items:center;font-size:16px;flex:none}
+.recdot{width:10px;height:10px;border-radius:50%;background:var(--bad);display:none;animation:blink 1s infinite}
+.recording .recdot{display:inline-block}
+@keyframes blink{50%{opacity:.25}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="flag" aria-hidden="true">S</span><span>Schreiben &amp; Sprechen</span></div>
+    <nav class="nav" aria-label="Sections"><a href="#write">Schreiben</a><a href="#phrases">Redemittel</a><a href="#intro">Vorstellen</a><a href="#shadow">Nachsprechen</a><a href="#backup">Backup</a></nav>
+    <button class="theme" id="themeBtn" type="button" aria-label="Switch light or dark theme"><svg id="themeIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></svg></button>
+  </div>
+</header>
+
+<main>
+<!-- ============ HERO ============ -->
+<style>
+.hero{padding:30px 0 0}
+.hero h1{font-size:clamp(32px,5.6vw,54px);letter-spacing:-.02em}
+.hero h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:clamp(16px,2vw,18px);color:var(--dim);max-width:64ch;margin-top:10px}
+.recipe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+@media(max-width:760px){.recipe{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.recipe div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.recipe b{display:block;font:700 15px var(--disp)}
+.recipe span{font-size:13px;color:var(--dim)}
+.recipe i{font-style:normal;font:800 22px var(--disp);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+</style>
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div class="kick">Goethe A2 · Schreiben &amp; Sprechen</div>
+    <h1 id="h1">Write it. <span class="g">Say it.</span> Check it.</h1>
+    <p class="lead">These are the two skills apps don't train. Here you write A2-style messages by hand like in the exam, check them against a list, compare with a model, and practise speaking out loud until the sentences come automatically.</p>
+    <div class="recipe">
+      <div><i>1</i><b>Read the task</b><span>Find the three points you must answer.</span></div>
+      <div><i>2</i><b>Write by hand</b><span>SMS 20–30 words, e-mail 30–40. Use the timer.</span></div>
+      <div><i>3</i><b>Self-check</b><span>All 3 points? Greeting, closing, verb in position 2?</span></div>
+      <div><i>4</i><b>Compare &amp; say it</b><span>Open the model, read it aloud, note one new phrase.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WRITING ============ -->
+<style>
+.wgrid{display:grid;grid-template-columns:280px minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:900px){.wgrid{grid-template-columns:minmax(0,1fr)}}
+.tlist{display:grid;gap:6px;position:sticky;top:76px}
+@media(max-width:900px){.tlist{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.tlist{grid-template-columns:minmax(0,1fr)}}
+.tlist h3{font-size:13px;color:var(--faint);font-family:var(--sans);margin:6px 0 2px;grid-column:1/-1}
+.ti{display:flex;align-items:center;gap:10px;text-align:left;min-height:52px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-weight:600;font-size:14px}
+.ti .st{width:24px;height:24px;border-radius:7px;border:2px solid var(--line2);display:grid;place-items:center;font-size:13px;flex:none}
+.ti.done .st{background:var(--ok);border-color:var(--ok);color:#06210f}
+.ti.sel{border-color:var(--pu);box-shadow:inset 0 0 0 1px var(--pu)}
+.ti small{display:block;font-weight:500;color:var(--faint);font-size:12px}
+.ws{background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:18px}
+.task{background:linear-gradient(135deg,color-mix(in srgb,var(--pu) 14%,var(--panel)),color-mix(in srgb,var(--bl) 10%,var(--panel)));border:1px solid var(--line2);border-radius:16px;padding:16px}
+.task .tag{font:600 12px var(--mono);color:var(--pu2)}
+body.light .task .tag{color:var(--pu)}
+.task .de{font:600 18px/1.45 var(--disp);margin:6px 0 4px}
+.task .en{font-size:14px;color:var(--dim)}
+.pts{display:grid;gap:6px;margin-top:12px}
+.pt{display:flex;gap:10px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 10px;cursor:pointer}
+.pt .n{width:26px;height:26px;border-radius:8px;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
+.pt .tx b{display:block;font-weight:600}
+.pt .tx span{font-size:13px;color:var(--faint)}
+.pt input{margin-left:auto;width:24px;height:24px;accent-color:var(--ok);flex:none}
+.wbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 10px}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:12px;overflow:hidden}
+.seg button{min-height:44px;padding:0 14px;border:0;background:var(--panel2);font-weight:600;font-size:14px}
+.seg button[aria-pressed="true"]{background:var(--grad);color:#fff}
+.timer{display:flex;align-items:center;gap:8px;margin-left:auto}
+.timer .clk{font:700 20px var(--mono);min-width:64px;text-align:right}
+.paper{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line2);background:#fdfcff;background-image:repeating-linear-gradient(to bottom,transparent 0 39px,rgba(110,168,255,.38) 39px 40px);touch-action:none}
+body:not(.light) .paper{background-color:#1d1838}
+.paper canvas{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}
+.ptools{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.pen{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 10px;border-radius:10px;border:1px solid var(--line2);background:var(--panel2);font-weight:600;font-size:13px}
+.pen i{width:14px;height:14px;border-radius:50%;background:var(--c)}
+.pen[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--c)}
+.typebox textarea{width:100%;min-height:220px;border-radius:14px;border:1px solid var(--line2);background:var(--bg2);padding:14px;font-size:18px;line-height:1.6;resize:vertical}
+.wc{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:14px}
+.wc b{font:700 16px var(--mono);padding:4px 10px;border-radius:999px;background:var(--panel2)}
+.wc b.in{background:color-mix(in srgb,var(--ok) 25%,var(--panel2));color:var(--ok)}
+.wc b.low{background:color-mix(in srgb,var(--warn) 25%,var(--panel2));color:var(--warn)}
+.manual{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--dim);margin-top:8px;flex-wrap:wrap}
+.manual input{width:80px;min-height:40px;border-radius:10px;border:1px solid var(--line2);background:var(--bg2);padding:0 10px;font-size:16px}
+.check{margin-top:16px;display:grid;gap:6px}
+.check label{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--bg2);cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--ok);flex:none}
+.model{display:none;margin-top:14px;border-radius:14px;padding:14px;background:var(--bg2);border:1px solid var(--line2)}
+.model.on{display:block}
+.model .ln{display:flex;gap:8px;align-items:center;margin:4px 0}
+.model .pn{width:22px;height:22px;border-radius:6px;background:var(--grad);color:#fff;font:800 12px var(--sans);display:grid;place-items:center;flex:none}
+.model .pn.x{background:var(--panel2);color:var(--faint)}
+.wact{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+</style>
+<section id="write" aria-labelledby="wH">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="kick">Schreiben · Teil 1 &amp; Teil 2</div><h2 id="wH">12 writing tasks</h2><p>Six SMS (Teil 1, informal, <b>du</b>) and six e-mails (Teil 2, more formal, often <b>Sie</b>). In the exam you have 30 minutes for both, so aim for about 12 minutes for an SMS and 18 for an e-mail.</p></div>
+      <div class="tiny" id="doneTxt"></div></div>
+    <div class="wgrid">
+      <div class="tlist" id="tlist" role="list"></div>
+      <div class="ws" id="ws">
+        <div class="task">
+          <div class="tag" id="tTag"></div>
+          <div class="de" lang="de" id="tDe"></div>
+          <div class="en" id="tEn"></div>
+          <div class="pts" id="tPts"></div>
+        </div>
+        <div class="wbar">
+          <div class="seg" role="group" aria-label="Writing mode"><button type="button" data-mode="hand" aria-pressed="true">✍️ Handwriting</button><button type="button" data-mode="type" aria-pressed="false">⌨️ Typing</button></div>
+          <div class="timer"><span class="clk" id="clk">12:00</span><button class="ib" type="button" id="tGo" aria-label="Start timer">▶</button><button class="ib" type="button" id="tRe" aria-label="Reset timer">↺</button></div>
+        </div>
+        <div id="handBox">
+          <div class="ptools" role="toolbar" aria-label="Pen tools">
+            <button class="pen" type="button" data-pen="ink" style="--c:var(--pu)" aria-pressed="true"><i></i>Ink</button>
+            <button class="pen" type="button" data-pen="blue" style="--c:var(--bl)" aria-pressed="false"><i></i>Blue</button>
+            <button class="pen" type="button" data-pen="red" style="--c:var(--die)" aria-pressed="false"><i></i>Red (corrections)</button>
+            <button class="pen" type="button" data-pen="eraser" style="--c:var(--faint)" aria-pressed="false">⌫ Eraser</button>
+            <button class="pen" type="button" id="hUndo" aria-label="Undo">↶</button>
+            <button class="pen" type="button" id="hClear">Clear</button>
+            <button class="pen" type="button" id="hSave">⬇ Image</button>
+          </div>
+          <div class="paper"><canvas id="hcv" width="1600" height="1000" aria-label="Handwriting area"></canvas></div>
+          <div class="manual"><label for="hWords">Count your words and type the number:</label><input type="number" id="hWords" min="0" max="200" inputmode="numeric"><span id="hWordMsg"></span></div>
+        </div>
+        <div id="typeBox" class="typebox" hidden>
+          <label class="sr" for="ta">Your text</label>
+          <textarea id="ta" lang="de" spellcheck="false" placeholder="Hallo …"></textarea>
+          <div class="wc"><b id="wcB">0</b><span id="wcMsg"></span></div>
+          <div class="manual"><button class="btn sm" type="button" id="taHear">🔊 Read my text aloud</button><span class="tiny">Hearing your own text helps you catch mistakes.</span></div>
+        </div>
+        <div class="check" id="checkBox"></div>
+        <div class="wact"><button class="btn" type="button" id="showModel">👀 Show model answer</button><button class="btn pri" type="button" id="markDone">✓ Mark task done</button></div>
+        <div class="model" id="model"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PHRASE BANK ============ -->
+<style>
+.pb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.pb{grid-template-columns:minmax(0,1fr)}}
+.pc h3{font-size:16px;margin-bottom:8px}
+.pr{display:flex;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.pr .tx{flex:1;min-width:0}
+.pr .en{display:block;font-size:13px;color:var(--faint);margin-top:2px}
+.star{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:none;font-size:18px;color:var(--faint);flex:none}
+.star[aria-pressed="true"]{color:#facc15;border-color:#facc15}
+.pbtools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.pbtools input{flex:1;min-width:200px;min-height:46px;border-radius:12px;border:1px solid var(--line2);background:var(--bg2);padding:0 14px;font-size:16px}
+</style>
+<section id="phrases" aria-labelledby="pbH">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="kick">Redemittel · phrase bank</div><h2 id="pbH">Phrases that carry every task</h2><p>Most A2 writing tasks are built from these. Tap to hear, ⭐ your favourites, and learn one group a week.</p></div></div>
+    <div class="pbtools"><label class="sr" for="pbq">Search phrases</label><input type="search" id="pbq" placeholder="Search…"><button class="btn sm" type="button" id="pbStar" aria-pressed="false">⭐ Favourites only</button></div>
+    <div class="pb" id="pb"></div>
+  </div>
+</section>
+
+<!-- ============ SELF INTRO ============ -->
+<style>
+.ig{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:860px){.ig{grid-template-columns:minmax(0,1fr)}}
+.ifrm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ifrm .full{grid-column:1/-1}
+.ifrm label.l{font-size:13px;color:var(--faint);display:block;margin-bottom:4px}
+.ifrm input[type=text],.ifrm input[type=number],.ifrm select{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line2);background:var(--bg2);padding:0 12px;font-size:16px}
+.cks{display:flex;flex-wrap:wrap;gap:6px}
+.cks label{display:inline-flex;gap:6px;align-items:center;padding:6px 10px;border-radius:999px;border:1px solid var(--line2);background:var(--panel2);font-size:14px;font-weight:600;cursor:pointer}
+.cks input{accent-color:var(--pu)}
+.itext{font:500 19px/1.7 var(--disp);background:var(--bg2);border:1px solid var(--line2);border-radius:14px;padding:16px}
+.recrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.clips{display:grid;gap:8px;margin-top:10px}
+.clips audio{width:100%;height:40px}
+</style>
+<section id="intro" aria-labelledby="inH">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="kick">Sich vorstellen · introduce yourself</div><h2 id="inH">Your own introduction, in German</h2><p>The speaking exam starts with a short introduction. Fill in your details and the page writes a correct German introduction. Then listen, say it, record it and compare until it flows.</p></div></div>
+    <div class="ig">
+      <form class="card ifrm" id="iForm" onsubmit="return false">
+        <div><label class="l" for="iName">Name</label><input type="text" id="iName" placeholder="Priya"></div>
+        <div><label class="l" for="iAge">Alter (age)</label><input type="number" id="iAge" min="10" max="99" placeholder="21"></div>
+        <div><label class="l" for="iCity">Stadt (city)</label><input type="text" id="iCity" placeholder="Pune"></div>
+        <div><label class="l" for="iJob">Ich bin … / Ich arbeite …</label><select id="iJob"><option value="Ich bin Studentin.">Studentin (f)</option><option value="Ich bin Student.">Student (m)</option><option value="Ich bin Schülerin.">Schülerin (f)</option><option value="Ich bin Schüler.">Schüler (m)</option><option value="Ich arbeite in einem Büro.">I work in an office</option><option value="Ich arbeite als Ingenieurin.">Ingenieurin (f)</option><option value="Ich arbeite als Ingenieur.">Ingenieur (m)</option><option value="Ich arbeite als Lehrerin.">Lehrerin (f)</option><option value="Ich arbeite als Krankenschwester.">Krankenschwester</option></select></div>
+        <div class="full"><span class="l">Sprachen (languages)</span><div class="cks" id="iLang"></div></div>
+        <div><label class="l" for="iFam">Familie</label><select id="iFam"><option value="Ich habe keine Geschwister.">no siblings</option><option value="Ich habe einen Bruder.">one brother</option><option value="Ich habe eine Schwester.">one sister</option><option value="Ich habe einen Bruder und eine Schwester.">a brother and a sister</option><option value="Ich habe zwei Brüder.">two brothers</option><option value="Ich habe zwei Schwestern.">two sisters</option></select></div>
+        <div><label class="l" for="iWhy">Warum Deutsch?</label><select id="iWhy"><option value="ich in Deutschland studieren möchte">to study in Germany</option><option value="ich in Deutschland arbeiten möchte">to work in Germany</option><option value="ich die A2-Prüfung machen möchte">for the A2 exam</option><option value="ich gern reise und Deutschland sehen möchte">to travel</option><option value="ich Freunde in Deutschland habe">friends in Germany</option><option value="mir die Sprache gefällt">I just like it</option></select></div>
+        <div class="full"><span class="l">Hobbys (up to 3)</span><div class="cks" id="iHob"></div></div>
+      </form>
+      <div class="card">
+        <h3 style="margin-bottom:10px">Meine Vorstellung</h3>
+        <div class="itext" lang="de" id="iText"></div>
+        <div class="recrow" id="iRecRow">
+          <button class="btn" type="button" id="iHear">🔊 Listen</button>
+          <button class="btn" type="button" id="iSlow">🐢 Slowly</button>
+          <button class="btn pri" type="button" id="iRec"><span class="recdot"></span><span>● Record me</span></button>
+          <button class="btn" type="button" id="iCmp" disabled>⇄ Compare</button>
+        </div>
+        <p class="tiny" id="iMsg" style="margin-top:8px">Goal: say it without reading, in under a minute.</p>
+        <div class="clips" id="iClips"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SHADOWING ============ -->
+<style>
+.sh-card{text-align:center;padding:26px 18px}
+.sh-card .de{font:800 clamp(22px,4vw,34px)/1.3 var(--disp);margin:10px 0 6px}
+.sh-card .en{color:var(--dim)}
+.sh-steps{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.sh-nav{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+</style>
+<section id="shadow" aria-labelledby="shH">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="kick">Nachsprechen · shadowing</div><h2 id="shH">Hear it, say it, compare</h2><p>The fastest way to sound natural: listen to a sentence, copy it straight away (rhythm, melody, ü and ch), record, compare. Five sentences a day takes three minutes.</p></div>
+      <select id="shCat" aria-label="Sentence group" style="min-height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--bg2);padding:0 10px;font-size:15px"></select></div>
+    <div class="card sh-card" id="shRec">
+      <div class="mono tiny" id="shNum"></div>
+      <div class="de" lang="de" id="shDe"></div>
+      <div class="en" id="shEn"></div>
+      <div class="sh-steps"><button class="btn" type="button" id="shHear">① 🔊 Hear</button><button class="btn pri" type="button" id="shGo"><span class="recdot"></span><span id="shGoL">② ● Say it (record)</span></button><button class="btn" type="button" id="shCmp" disabled>③ ⇄ Compare</button></div>
+      <p class="tiny" id="shMsg" style="margin-top:10px"></p>
+      <div class="sh-nav"><button class="btn" type="button" id="shPrev">‹ Back</button><button class="btn" type="button" id="shNext">Next ›</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BACKUP ============ -->
+<style>
+.bkrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+footer{padding:40px 0 60px;color:var(--faint);font-size:13px;text-align:center}
+</style>
+<section id="backup" aria-labelledby="bkH">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="kick">Sicherung</div><h2 id="bkH">Backup</h2><p>Your texts, handwriting pages, favourites and introduction details are saved in this browser. Recordings stay on the tablet only.</p></div></div>
+    <div class="card bkrow">
+      <button class="btn pri" type="button" id="exportBtn">⬇ Download backup</button>
+      <label class="btn" for="importFile">⬆ Restore</label><input type="file" id="importFile" accept=".json,application/json" class="sr">
+      <span class="tiny" id="bkMsg"></span>
+    </div>
+  </div>
+</section>
+</main>
+<footer>Mein Deutschplan · page 5 of 5 · Writing &amp; speaking · Du schaffst das! 💜</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* Writing tasks. m = model lines: [text, point index (0-2) or -1 for greeting/closing]. ids are save keys. */
+const TASKS=[
+{id:'s1',t:1,title:'Krank: kein Kurs heute',de:'Du bist krank und kannst heute nicht zum Deutschkurs kommen. Schreib deiner Freundin Lena eine SMS.',en:'You are ill and can\'t go to German class today. Text your friend Lena.',
+ p:['Entschuldige dich.','Warum kommst du nicht?','Bitte Lena um die Hausaufgaben.'],pe:['Apologise.','Why aren\'t you coming?','Ask Lena for the homework.'],
+ m:[['Hallo Lena,',-1],['Entschuldigung, ich kann heute nicht zum Kurs kommen.',0],['Ich bin krank und habe Fieber.',1],['Schickst du mir bitte die Hausaufgaben?',2],['Danke! Priya',-1]]},
+{id:'s2',t:1,title:'Zu spät zum Kino',de:'Du triffst Tom um 18 Uhr vor dem Kino, aber dein Bus kommt nicht. Schreib Tom eine SMS.',en:'You\'re meeting Tom at 6 pm outside the cinema, but your bus isn\'t coming. Text Tom.',
+ p:['Sag, dass du später kommst.','Warum?','Wann bist du da?'],pe:['Say you\'ll be late.','Why?','When will you be there?'],
+ m:[['Hallo Tom,',-1],['ich komme leider später.',0],['Mein Bus ist nicht gekommen und ich warte noch an der Haltestelle.',1],['Ich bin um halb sieben da.',2],['Bis gleich! Anna',-1]]},
+{id:'s3',t:1,title:'Einladung zur Party',de:'Du hast morgen Geburtstag und machst eine Party. Schreib deinem Freund Max eine SMS.',en:'It\'s your birthday tomorrow and you\'re having a party. Text your friend Max.',
+ p:['Lade Max ein.','Wann und wo ist die Party?','Was soll Max mitbringen?'],pe:['Invite Max.','When and where is the party?','What should Max bring?'],
+ m:[['Hallo Max,',-1],['morgen habe ich Geburtstag. Kommst du zu meiner Party?',0],['Sie beginnt um 19 Uhr bei mir zu Hause.',1],['Bring bitte etwas zu trinken mit!',2],['Bis morgen! Priya',-1]]},
+{id:'s4',t:1,title:'Im Supermarkt',de:'Du bist im Supermarkt. Schreib deiner Mitbewohnerin Sara eine SMS.',en:'You\'re at the supermarket. Text your flatmate Sara.',
+ p:['Frag, was ihr noch braucht.','Was hast du schon gekauft?','Wann bist du zu Hause?'],pe:['Ask what you still need.','What have you already bought?','When will you be home?'],
+ m:[['Hallo Sara,',-1],['ich bin gerade im Supermarkt. Brauchen wir noch etwas?',0],['Ich habe schon Milch, Brot und Äpfel gekauft.',1],['Ich bin um 17 Uhr zu Hause.',2],['Bis später! Priya',-1]]},
+{id:'s5',t:1,title:'Kein Fußball am Samstag',de:'Du kannst am Samstag nicht mit Paul Fußball spielen. Schreib Paul eine SMS.',en:'You can\'t play football with Paul on Saturday. Text Paul.',
+ p:['Sag ab.','Warum kannst du nicht?','Mach einen neuen Vorschlag.'],pe:['Cancel.','Why can\'t you?','Suggest another time.'],
+ m:[['Hallo Paul,',-1],['leider kann ich am Samstag nicht Fußball spielen.',0],['Meine Eltern besuchen mich.',1],['Hast du am Sonntag um 10 Uhr Zeit?',2],['Viele Grüße, Priya',-1]]},
+{id:'s6',t:1,title:'Schlüssel vergessen',de:'Du hast deinen Schlüssel bei deiner Freundin Mia vergessen. Schreib Mia eine SMS.',en:'You left your key at your friend Mia\'s place. Text Mia.',
+ p:['Was hast du vergessen?','Wo genau ist es?','Wann kannst du es abholen?'],pe:['What did you forget?','Where exactly is it?','When can you pick it up?'],
+ m:[['Hallo Mia,',-1],['ich habe meinen Schlüssel bei dir vergessen.',0],['Ich glaube, er liegt im Wohnzimmer auf dem Tisch.',1],['Kann ich ihn heute um 18 Uhr abholen?',2],['Danke! Priya',-1]]},
+{id:'e1',t:2,title:'Einladung von der Lehrerin',de:'Deine Lehrerin, Frau Wagner, lädt den Kurs zu einem Fest am Kursende ein. Schreib ihr eine E-Mail.',en:'Your teacher, Ms Wagner, invites the class to an end-of-course party. Write her an e-mail.',
+ p:['Bedanke dich für die Einladung.','Sag, dass du kommst.','Frag, was du mitbringen kannst.'],pe:['Thank her for the invitation.','Say you\'ll come.','Ask what you can bring.'],
+ m:[['Liebe Frau Wagner,',-1],['vielen Dank für die Einladung zum Fest.',0],['Ich komme sehr gern.',1],['Soll ich etwas mitbringen? Ich kann zum Beispiel einen Kuchen backen oder Getränke kaufen.',2],['Viele Grüße',-1],['Priya Sharma',-1]]},
+{id:'e2',t:2,title:'Arzttermin absagen',de:'Du hast morgen einen Termin bei Dr. Becker, aber du kannst nicht kommen. Schreib eine E-Mail an die Praxis.',en:'You have an appointment with Dr Becker tomorrow but can\'t go. E-mail the practice.',
+ p:['Sag den Termin ab.','Warum kannst du nicht kommen?','Bitte um einen neuen Termin.'],pe:['Cancel the appointment.','Why can\'t you come?','Ask for a new appointment.'],
+ m:[['Sehr geehrte Damen und Herren,',-1],['leider kann ich morgen um 10 Uhr nicht zu meinem Termin bei Dr. Becker kommen.',0],['Ich muss arbeiten.',1],['Haben Sie nächste Woche einen neuen Termin für mich?',2],['Mit freundlichen Grüßen',-1],['Priya Sharma',-1]]},
+{id:'e3',t:2,title:'Absage an den Nachbarn',de:'Dein Nachbar, Herr Klein, macht am Samstag ein Fest im Garten. Du kannst nicht kommen. Schreib ihm eine E-Mail.',en:'Your neighbour, Mr Klein, is having a garden party on Saturday. You can\'t go. Write him an e-mail.',
+ p:['Bedanke dich für die Einladung.','Warum kannst du nicht kommen?','Schlag ein Treffen vor.'],pe:['Thank him for the invitation.','Why can\'t you come?','Suggest meeting another time.'],
+ m:[['Lieber Herr Klein,',-1],['vielen Dank für die Einladung zu Ihrem Fest.',0],['Leider kann ich am Samstag nicht kommen, weil ich meine Familie besuche.',1],['Darf ich Sie nächste Woche zu einem Kaffee einladen?',2],['Viele Grüße',-1],['Priya Sharma',-1]]},
+{id:'e4',t:2,title:'Deutschkurs an der VHS',de:'Du möchtest einen Deutschkurs an der Volkshochschule machen. Schreib eine E-Mail an die Schule.',en:'You want to take a German course at the adult education centre. E-mail the school.',
+ p:['Sag, welchen Kurs du machen möchtest.','Frag nach dem Preis.','Frag, wann der Kurs beginnt.'],pe:['Say which course you want.','Ask about the price.','Ask when the course starts.'],
+ m:[['Sehr geehrte Damen und Herren,',-1],['ich möchte gern Ihren Abendkurs Deutsch A2 machen.',0],['Wie viel kostet der Kurs?',1],['Und wann beginnt er? Ich habe nur nach 18 Uhr Zeit.',2],['Mit freundlichen Grüßen',-1],['Priya Sharma',-1]]},
+{id:'e5',t:2,title:'Antwort an die Chefin',de:'Deine Chefin, Frau Roth, fragt: „Können Sie am Freitag länger arbeiten?" Schreib ihr eine E-Mail.',en:'Your boss, Ms Roth, asks: "Can you work longer on Friday?" Write her an e-mail.',
+ p:['Antworte auf die Frage.','Warum geht das (nicht)?','Schlag einen anderen Tag vor.'],pe:['Answer the question.','Why (not)?','Suggest another day.'],
+ m:[['Liebe Frau Roth,',-1],['leider kann ich am Freitag nicht länger arbeiten,',0],['weil ich am Abend einen Deutschkurs habe.',1],['Aber am Donnerstag habe ich Zeit. Ist das in Ordnung?',2],['Viele Grüße',-1],['Priya Sharma',-1]]},
+{id:'e6',t:2,title:'Fragen an das Hotel',de:'Du hast im Hotel „Seeblick" ein Zimmer gebucht. Schreib eine E-Mail an das Hotel.',en:'You\'ve booked a room at the Hotel Seeblick. E-mail the hotel.',
+ p:['Sag, wann du ankommst.','Frag nach einem Parkplatz.','Frag nach dem Frühstück.'],pe:['Say when you\'ll arrive.','Ask about parking.','Ask about breakfast.'],
+ m:[['Sehr geehrte Damen und Herren,',-1],['ich habe bei Ihnen ein Zimmer gebucht. Ich komme am Freitag erst um 22 Uhr an.',0],['Gibt es am Hotel einen Parkplatz?',1],['Und wann gibt es Frühstück?',2],['Mit freundlichen Grüßen',-1],['Priya Sharma',-1]]}
+];
+const PHRASES=[
+{c:'Anrede · opening',ic:'👋',l:[['Hallo Lena,','Hi Lena (informal)'],['Liebe Lena, / Lieber Max,','Dear Lena / Max (informal, f / m)'],['Liebe Frau Wagner, / Lieber Herr Klein,','Dear Ms Wagner / Mr Klein (semi-formal)'],['Sehr geehrte Damen und Herren,','Dear Sir or Madam (formal)']]},
+{c:'Gruß · closing',ic:'✉️',l:[['Viele Grüße','Best wishes (safe everywhere)'],['Liebe Grüße','Love / warm wishes (friends)'],['Bis bald!','See you soon!'],['Bis morgen!','See you tomorrow!'],['Mit freundlichen Grüßen','Yours sincerely (formal)']]},
+{c:'Sich entschuldigen · apologising',ic:'🙏',l:[['Es tut mir leid.','I\'m sorry.'],['Entschuldigung, ich komme zu spät.','Sorry, I\'m late.'],['Leider kann ich nicht kommen.','Unfortunately I can\'t come.']]},
+{c:'Gründe · reasons',ic:'💬',l:[['Ich bin krank.','I\'m ill.'],['Ich muss arbeiten.','I have to work.'],['Mein Bus hat Verspätung.','My bus is late.'],['Ich habe keine Zeit, weil ich einen Termin habe.','I have no time because I have an appointment.']]},
+{c:'Vorschläge · suggestions',ic:'💡',l:[['Hast du am Sonntag Zeit?','Are you free on Sunday?'],['Wollen wir ins Kino gehen?','Shall we go to the cinema?'],['Können wir uns um 18 Uhr treffen?','Can we meet at 6 pm?'],['Wie wäre es mit Samstag?','How about Saturday?']]},
+{c:'Einladen · inviting',ic:'🎉',l:[['Ich möchte dich zu meiner Party einladen.','I\'d like to invite you to my party.'],['Kommst du?','Are you coming?'],['Die Party beginnt um 19 Uhr.','The party starts at 7 pm.'],['Bring bitte etwas zu essen mit.','Please bring something to eat.']]},
+{c:'Zusagen & danken · accepting, thanking',ic:'✅',l:[['Vielen Dank für die Einladung!','Thank you very much for the invitation!'],['Ich komme sehr gern.','I\'d love to come.'],['Danke für deine Hilfe!','Thanks for your help!'],['Das ist eine gute Idee!','That\'s a good idea!']]},
+{c:'Fragen · asking',ic:'❓',l:[['Kannst du mir bitte die Hausaufgaben schicken?','Can you please send me the homework?'],['Wann beginnt der Kurs?','When does the course start?'],['Wie viel kostet das?','How much does it cost?'],['Gibt es einen Parkplatz?','Is there a car park?'],['Können Sie mir bitte helfen?','Can you help me, please? (formal)']]}
+];
+
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad2=n=>String(n).padStart(2,'0');
+let toastT;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2000)};
+const words=s=>s.trim()?s.trim().split(/\s+/).length:0;
+
+/* ---------- state ---------- */
+const KEY='dp5:state';
+let S={theme:null,sel:'s1',done:{},pts:{},chk:{},text:{},hw:{},mode:'hand',fav:{},intro:{},shCat:0,shI:0};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+try{if(!S.theme){const p1=JSON.parse(localStorage.getItem('dp1:state')||'{}');if(p1.theme)S.theme=p1.theme}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Could not save')}};
+if(!TASKS.find(t=>t.id===S.sel))S.sel='s1';
+
+/* ---------- theme ---------- */
+const SUN='<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+const MOON='<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
+const applyTheme=()=>{const light=S.theme?S.theme==='light':matchMedia('(prefers-color-scheme: light)').matches;document.body.classList.toggle('light',light);$('themeIco').innerHTML=light?MOON:SUN;document.querySelector('meta[name=theme-color]').content=light?'#f5f3ff':'#0e0b1a'};
+$('themeBtn').addEventListener('click',()=>{S.theme=document.body.classList.contains('light')?'dark':'light';save();applyTheme()});
+applyTheme();
+
+/* ---------- speech ---------- */
+let deVoice=null;
+const pickVoice=()=>{if(!('speechSynthesis' in window))return;const v=speechSynthesis.getVoices();deVoice=v.find(x=>/^de(-|_)DE/i.test(x.lang))||v.find(x=>/^de/i.test(x.lang))||null};
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+const speak=(txt,rate=.9)=>new Promise(res=>{if(!('speechSynthesis' in window)){toast('Speech not supported here');return res()}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='de-DE';if(deVoice)u.voice=deVoice;u.rate=rate;u.onend=res;u.onerror=res;speechSynthesis.speak(u)});
+document.addEventListener('click',e=>{const b=e.target.closest('.say');if(b)speak(b.dataset.s||b.textContent)});
+
+/* ---------- chime ---------- */
+let actx;const chime=()=>{try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();[0,.18,.36].forEach((t,k)=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=[660,880,1100][k];o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.0001,actx.currentTime+t);g.gain.exponentialRampToValueAtTime(.25,actx.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+t+.3);o.start(actx.currentTime+t);o.stop(actx.currentTime+t+.32)})}catch(e){}if(navigator.vibrate)navigator.vibrate([200,100,200])};
+
+/* ---------- IndexedDB (handwriting pages + latest recordings) ---------- */
+let dbp=null;
+const db=()=>dbp||(dbp=new Promise((res,rej)=>{if(!window.indexedDB)return rej();const r=indexedDB.open('dp5',1);r.onupgradeneeded=()=>{r.result.createObjectStore('pads');r.result.createObjectStore('recs')};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
+const idb=async(st,mode,fn)=>{try{const d=await db();return await new Promise((res,rej)=>{const t=d.transaction(st,mode),s=t.objectStore(st);let out;const q=fn(s);if(q)q.onsuccess=()=>{out=q.result};t.oncomplete=()=>res(out);t.onerror=()=>rej(t.error)})}catch(e){return null}};
+const idbAll=async st=>{const out={};try{const d=await db();await new Promise(res=>{const c=d.transaction(st).objectStore(st).openCursor();c.onsuccess=()=>{const x=c.result;if(x){out[x.key]=x.value;x.continue()}else res()};c.onerror=res})}catch(e){}return out};
+
+/* ---------- writing: task list ---------- */
+const task=()=>TASKS.find(t=>t.id===S.sel);
+const range=t=>t.t===1?[20,30]:[30,40];
+const renderList=()=>{const g=n=>TASKS.filter(t=>t.t===n).map(t=>`<button type="button" role="listitem" class="ti ${S.done[t.id]?'done':''} ${S.sel===t.id?'sel':''}" data-tk="${t.id}"><span class="st">${S.done[t.id]?'✓':''}</span><span><span lang="de">${esc(t.title)}</span><small>${t.t===1?'SMS · 20–30':'E-Mail · 30–40'} Wörter</small></span></button>`).join('');
+  $('tlist').innerHTML=`<h3>Teil 1 · SMS</h3>${g(1)}<h3>Teil 2 · E-Mail</h3>${g(2)}`;
+  const n=Object.values(S.done).filter(Boolean).length;$('doneTxt').textContent=n+' / '+TASKS.length+' done'};
+$('tlist').addEventListener('click',e=>{const b=e.target.closest('[data-tk]');if(!b)return;selectTask(b.dataset.tk);if(innerWidth<900)$('ws').scrollIntoView()});
+
+const CHK=[['greet','Greeting and closing that match (du → Hallo / Liebe… · Sie → Sehr geehrte… / Liebe Frau…)'],['dusie','du or Sie the whole way through, never mixed'],['verb','Verb in position 2 in every main clause (and at the end after weil/dass)'],['len','Length in range: not under half the target']];
+const selectTask=id=>{S.sel=id;save();const t=task();const [lo,hi]=range(t);
+  $('tTag').textContent=(t.t===1?'Teil 1 · SMS · informal':'Teil 2 · E-Mail')+' · '+lo+'–'+hi+' Wörter';$('tDe').textContent=t.de;$('tEn').textContent=t.en;
+  $('tPts').innerHTML=t.p.map((p,i)=>`<label class="pt"><span class="n">${i+1}</span><span class="tx"><b lang="de">${esc(p)}</b><span>${esc(t.pe[i])}</span></span><input type="checkbox" data-pt="${i}" ${S.pts[t.id+i]?'checked':''} aria-label="Point ${i+1} covered"></label>`).join('');
+  $('checkBox').innerHTML='<h3 style="font-size:15px;margin-bottom:2px">Self-check</h3>'+CHK.map(([k,l])=>`<label><input type="checkbox" data-ck="${k}" ${S.chk[t.id+k]?'checked':''}><span>${esc(l)}</span></label>`).join('');
+  $('ta').value=S.text[t.id]||'';updWC();$('hWords').value=S.hw[t.id]||'';updHW();
+  $('model').classList.remove('on');$('showModel').textContent='👀 Show model answer';
+  $('model').innerHTML='<h3 style="font-size:15px;margin-bottom:6px">Model answer <span class="tiny">· '+words(t.m.map(x=>x[0]).join(' '))+' words · numbers show which point each line answers</span></h3>'+t.m.map(([l,p])=>`<div class="ln"><span class="pn ${p<0?'x':''}">${p<0?'·':p+1}</span><button type="button" class="say" lang="de">${esc(l)}</button></div>`).join('')+'<div class="wact"><button class="btn sm" type="button" id="modelAll">🔊 Read whole text</button></div>';
+  $('markDone').textContent=S.done[t.id]?'↺ Mark as not done':'✓ Mark task done';
+  resetTimer();renderList();padLoad()};
+document.addEventListener('change',e=>{const t=task();if(e.target.dataset.pt!=null){S.pts[t.id+e.target.dataset.pt]=e.target.checked;save()}if(e.target.dataset.ck){S.chk[t.id+e.target.dataset.ck]=e.target.checked;save()}});
+$('showModel').addEventListener('click',()=>{const on=$('model').classList.toggle('on');$('showModel').textContent=on?'Hide model answer':'👀 Show model answer'});
+$('model').addEventListener('click',e=>{if(e.target.id==='modelAll')speak(task().m.map(x=>x[0]).join(' '))});
+$('markDone').addEventListener('click',()=>{const t=task();S.done[t.id]=!S.done[t.id];save();$('markDone').textContent=S.done[t.id]?'↺ Mark as not done':'✓ Mark task done';renderList();if(S.done[t.id]){toast('Aufgabe erledigt! ✓');chime()}});
+
+/* mode */
+const setMode=m=>{S.mode=m;save();document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));$('handBox').hidden=m!=='hand';$('typeBox').hidden=m!=='type'};
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+
+/* typing + word count */
+const wcState=(n,t)=>{const [lo,hi]=range(t);return n===0?['','']:n<lo/2?['low','Too short: under half the target scores very low.']:n<lo?['low','A bit short. Aim for '+lo+'–'+hi+'.']:n<=hi?['in','In range ✓']:n<=hi+10?['in','A little long, but fine.']:['low','Quite long. Keep it simple and on-task.']};
+const updWC=()=>{const t=task(),n=words($('ta').value),[c,m]=wcState(n,t);$('wcB').textContent=n+' Wörter';$('wcB').className=c;$('wcMsg').textContent=m};
+let taT;$('ta').addEventListener('input',()=>{updWC();clearTimeout(taT);taT=setTimeout(()=>{S.text[task().id]=$('ta').value;save()},400)});
+$('taHear').addEventListener('click',()=>{const v=$('ta').value.trim();if(v)speak(v)});
+const updHW=()=>{const t=task(),n=+$('hWords').value||0,[c,m]=wcState(n,t);$('hWordMsg').textContent=m;$('hWordMsg').style.color=c==='in'?'var(--ok)':c==='low'?'var(--warn)':''};
+$('hWords').addEventListener('input',()=>{S.hw[task().id]=$('hWords').value;save();updHW()});
+
+/* timer */
+let tLeft=0,tId=null,tEnd=0;
+const tTotal=()=>task().t===1?12*60:18*60;
+const tShow=()=>{$('clk').textContent=Math.floor(tLeft/60)+':'+pad2(tLeft%60);$('clk').style.color=tLeft<=60&&tId?'var(--bad)':''};
+const resetTimer=()=>{clearInterval(tId);tId=null;tLeft=tTotal();$('tGo').textContent='▶';tShow()};
+$('tGo').addEventListener('click',()=>{try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}
+  if(tId){clearInterval(tId);tId=null;$('tGo').textContent='▶';return}tEnd=Date.now()+tLeft*1000;$('tGo').textContent='⏸';
+  tId=setInterval(()=>{tLeft=Math.max(0,Math.round((tEnd-Date.now())/1000));tShow();if(tLeft<=0){clearInterval(tId);tId=null;$('tGo').textContent='▶';chime();toast('Zeit! Now do the self-check.')}},500)});
+$('tRe').addEventListener('click',resetTimer);
+
+/* handwriting pad */
+const cv=$('hcv'),ctx=cv.getContext('2d'),W=1600,H=1000;let pen='ink',down=false,last=null,undo=[],sT;
+const col=()=>{const cs=getComputedStyle(document.body);return{ink:cs.getPropertyValue('--pu'),blue:cs.getPropertyValue('--bl'),red:cs.getPropertyValue('--die')}[pen]};
+const pos=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height,p:e.pointerType==='pen'&&e.pressure?e.pressure:.5}};
+const stroke=(a,b)=>{ctx.globalCompositeOperation=pen==='eraser'?'destination-out':'source-over';ctx.strokeStyle=pen==='eraser'?'#000':col();ctx.lineCap=ctx.lineJoin='round';ctx.lineWidth=pen==='eraser'?40:3+b.p*5;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x+.01,b.y);ctx.stroke()};
+cv.addEventListener('pointerdown',e=>{if(e.button>0)return;e.preventDefault();cv.setPointerCapture(e.pointerId);undo.push(ctx.getImageData(0,0,W,H));if(undo.length>20)undo.shift();down=true;last=pos(e);stroke(last,last)});
+cv.addEventListener('pointermove',e=>{if(!down)return;e.preventDefault();(e.getCoalescedEvents?e.getCoalescedEvents():[e]).forEach(ev=>{const p=pos(ev);stroke(last,p);last=p})});
+const up=()=>{if(!down)return;down=false;clearTimeout(sT);sT=setTimeout(padSave,500)};
+['pointerup','pointercancel','pointerleave'].forEach(t=>cv.addEventListener(t,up));
+document.querySelectorAll('[data-pen]').forEach(b=>b.addEventListener('click',()=>{pen=b.dataset.pen;document.querySelectorAll('[data-pen]').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+$('hUndo').addEventListener('click',()=>{if(undo.length){ctx.putImageData(undo.pop(),0,0);padSave()}});
+let clr=0;$('hClear').addEventListener('click',()=>{if(!clr){clr=1;$('hClear').textContent='Tap again';setTimeout(()=>{clr=0;$('hClear').textContent='Clear'},2500);return}clr=0;$('hClear').textContent='Clear';undo.push(ctx.getImageData(0,0,W,H));ctx.clearRect(0,0,W,H);padSave()});
+$('hSave').addEventListener('click',()=>{const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='rgba(110,168,255,.45)';for(let y=78;y<H;y+=80)x.fillRect(0,y,W,2);x.drawImage(cv,0,0);const a=document.createElement('a');a.download='schreiben-'+task().id+'.png';a.href=c.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove()});
+const blank=()=>{const d=ctx.getImageData(0,0,W,H).data;for(let i=3;i<d.length;i+=64)if(d[i])return false;return true};
+const padSave=async()=>{const id=S.sel;if(blank())await idb('pads','readwrite',s=>s.delete(id));else await idb('pads','readwrite',s=>s.put(cv.toDataURL('image/png'),id))};
+const padLoad=async()=>{undo=[];ctx.clearRect(0,0,W,H);const id=S.sel;const url=await idb('pads','readonly',s=>s.get(id));if(url&&id===S.sel){const im=new Image();im.onload=()=>{ctx.globalCompositeOperation='source-over';ctx.drawImage(im,0,0,W,H)};im.src=url}};
+
+/* ---------- phrase bank ---------- */
+let favOnly=false;
+const renderPB=()=>{const q=$('pbq').value.trim().toLowerCase();
+  $('pb').innerHTML=PHRASES.map((g,gi)=>{const rows=g.l.map((p,i)=>({p,k:gi+'-'+i})).filter(({p,k})=>(!favOnly||S.fav[k])&&(!q||p[0].toLowerCase().includes(q)||p[1].toLowerCase().includes(q)));
+    if(!rows.length)return'';return `<div class="card pc"><h3>${g.ic} ${esc(g.c)}</h3>${rows.map(({p,k})=>`<div class="pr"><div class="tx"><button type="button" class="say" lang="de" data-s="${esc(p[0].replace(' / ',', '))}">${esc(p[0])}</button><span class="en">${esc(p[1])}</span></div><button type="button" class="star" data-fav="${k}" aria-pressed="${!!S.fav[k]}" aria-label="Favourite">★</button></div>`).join('')}</div>`}).join('')||'<p class="muted">Nothing here yet. Star some phrases first.</p>'};
+$('pbq').addEventListener('input',renderPB);
+$('pbStar').addEventListener('click',()=>{favOnly=!favOnly;$('pbStar').setAttribute('aria-pressed',favOnly);$('pbStar').classList.toggle('pri',favOnly);renderPB()});
+$('pb').addEventListener('click',e=>{const s=e.target.closest('[data-fav]');if(!s)return;const k=s.dataset.fav;S.fav[k]=!S.fav[k];save();s.setAttribute('aria-pressed',S.fav[k])});
+
+/* ---------- recorder helper ---------- */
+const canRec=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
+function Recorder(btn,box,msgEl,onDone){let rec=null,ch=[];
+  btn.addEventListener('click',async()=>{if(!canRec){msgEl.textContent='Recording needs Chrome on the tablet.';return}
+    if(rec&&rec.state==='recording'){rec.stop();return}
+    try{const st=await navigator.mediaDevices.getUserMedia({audio:true});rec=new MediaRecorder(st);ch=[];rec.ondataavailable=e=>{if(e.data.size)ch.push(e.data)};
+      rec.onstop=()=>{st.getTracks().forEach(t=>t.stop());box.classList.remove('recording');btn.lastElementChild.textContent=btn._lab;onDone(new Blob(ch,{type:rec.mimeType||'audio/webm'}))};
+      btn._lab=btn._lab||btn.lastElementChild.textContent;rec.start();box.classList.add('recording');btn.lastElementChild.textContent='■ Stop';msgEl.textContent='Recording…'}
+    catch(e){msgEl.textContent='Microphone blocked. Allow it in Chrome (icon left of the address bar → Permissions).'}})}
+const playBlob=b=>new Promise(res=>{const a=new Audio(URL.createObjectURL(b));a.onended=res;a.onerror=res;a.play().catch(res)});
+
+/* ---------- self intro ---------- */
+const LANGS=['Hindi','Englisch','Marathi','Tamil','Bengalisch','Gujarati','Telugu','Kannada','Malayalam','Punjabi','ein bisschen Deutsch'];
+const HOB=[['Lesen','lese ich gern','ich lese gern'],['Kochen','koche ich gern','ich koche gern'],['Musik','höre ich gern Musik','ich höre gern Musik'],['Tanzen','tanze ich gern','ich tanze gern'],['Badminton','spiele ich gern Badminton','ich spiele gern Badminton'],['Filme','sehe ich gern Filme','ich sehe gern Filme'],['Reisen','reise ich gern','ich reise gern'],['Malen','male ich gern','ich male gern'],['Yoga','mache ich gern Yoga','ich mache gern Yoga']];
+$('iLang').innerHTML=LANGS.map((l,i)=>`<label><input type="checkbox" data-lang="${i}">${esc(l)}</label>`).join('');
+$('iHob').innerHTML=HOB.map((h,i)=>`<label><input type="checkbox" data-hob="${i}">${esc(h[0])}</label>`).join('');
+const I=S.intro;
+const fillIntroForm=()=>{$('iName').value=I.name||'';$('iAge').value=I.age||'';$('iCity').value=I.city||'';if(I.job)$('iJob').value=I.job;if(I.fam)$('iFam').value=I.fam;if(I.why)$('iWhy').value=I.why;
+  document.querySelectorAll('[data-lang]').forEach(c=>c.checked=(I.langs||[0,1,10]).includes(+c.dataset.lang));document.querySelectorAll('[data-hob]').forEach(c=>c.checked=(I.hobs||[0,2]).includes(+c.dataset.hob))};
+const joinDe=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' und '+a[a.length-1];
+const introText=()=>{const name=($('iName').value.trim()||'Priya'),age=+$('iAge').value,city=$('iCity').value.trim()||'Pune';
+  const langs=[...document.querySelectorAll('[data-lang]:checked')].map(c=>LANGS[+c.dataset.lang]);const hobs=[...document.querySelectorAll('[data-hob]:checked')].map(c=>HOB[+c.dataset.hob]).slice(0,3);
+  const s=['Hallo, ich heiße '+name+'.'];if(age)s.push('Ich bin '+age+' Jahre alt.');s.push('Ich komme aus Indien und wohne in '+city+'.');s.push($('iFam').value);s.push($('iJob').value);
+  if(langs.length)s.push('Ich spreche '+joinDe(langs)+'.');
+  if(hobs.length){s.push('In meiner Freizeit '+hobs[0][1]+'.');if(hobs.length>1)s.push('Außerdem '+hobs[1][1]+(hobs[2]?' und '+hobs[2][2]:'')+'.')}
+  s.push('Ich lerne Deutsch, weil '+$('iWhy').value+'.');return s.join(' ')};
+const updIntro=()=>{const hobs=document.querySelectorAll('[data-hob]:checked');if(hobs.length>3){hobs[hobs.length-1].checked=false;toast('Up to 3 hobbies')}
+  Object.assign(I,{name:$('iName').value,age:$('iAge').value,city:$('iCity').value,job:$('iJob').value,fam:$('iFam').value,why:$('iWhy').value,langs:[...document.querySelectorAll('[data-lang]:checked')].map(c=>+c.dataset.lang),hobs:[...document.querySelectorAll('[data-hob]:checked')].map(c=>+c.dataset.hob)});S.intro=I;save();
+  $('iText').innerHTML=introText().split(/(?<=\.)\s+/).map(x=>`<button type="button" class="say" style="margin:3px 2px">${esc(x)}</button>`).join(' ')};
+$('iForm').addEventListener('input',updIntro);$('iForm').addEventListener('change',updIntro);
+$('iHear').addEventListener('click',()=>speak(introText()));$('iSlow').addEventListener('click',()=>speak(introText(),.65));
+let iBlob=null;
+const renderIClip=()=>{$('iClips').innerHTML=iBlob?`<span class="tiny">Your latest recording</span><audio controls src="${URL.createObjectURL(iBlob)}"></audio>`:'';$('iCmp').disabled=!iBlob};
+new Recorder($('iRec'),$('iRecRow'),$('iMsg'),async b=>{iBlob=b;await idb('recs','readwrite',s=>s.put(b,'intro'));$('iMsg').textContent='Saved. Tap ⇄ Compare: German voice first, then you.';renderIClip()});
+$('iCmp').addEventListener('click',async()=>{await speak(introText());await new Promise(r=>setTimeout(r,500));if(iBlob)playBlob(iBlob)});
+
+/* ---------- shadowing ---------- */
+const SH=[{n:'Alltag · everyday',l:[['Wie geht es dir?','How are you?'],['Mir geht es gut, danke. Und dir?','I\'m fine, thanks. And you?'],['Ich habe heute leider keine Zeit.','Unfortunately I don\'t have time today.'],['Kannst du das bitte wiederholen?','Can you repeat that, please?'],['Ich verstehe das nicht.','I don\'t understand that.'],['Wie spät ist es?','What time is it?'],['Ich hätte gern einen Kaffee, bitte.','I\'d like a coffee, please.']]},
+{n:'Termine · plans',l:[['Hast du am Samstag Zeit?','Are you free on Saturday?'],['Um zehn kann ich leider nicht.','Unfortunately I can\'t at ten.'],['Da muss ich arbeiten.','I have to work then.'],['Und wie ist es um zwei Uhr?','And what about two?'],['Ja, das passt mir gut.','Yes, that suits me.'],['Gut, dann treffen wir uns um zwei.','Good, then we\'ll meet at two.']]},
+{n:'Perfekt · past',l:[['Am Wochenende habe ich meine Oma besucht.','At the weekend I visited my grandmother.'],['Gestern bin ich ins Kino gegangen.','Yesterday I went to the cinema.'],['Ich habe einen Kuchen gebacken.','I baked a cake.'],['Wir sind mit dem Zug nach Mumbai gefahren.','We went to Mumbai by train.'],['Ich bin um sieben Uhr aufgestanden.','I got up at seven.'],['Am Abend habe ich ein Buch gelesen.','In the evening I read a book.']]},
+{n:'Laute · tricky sounds',l:[['Ich möchte zwölf Brötchen.','I\'d like twelve rolls. (ö)'],['Über die Brücke fahren wir früh.','We drive over the bridge early. (ü)'],['Ich lerne Deutsch, weil ich nach München möchte.','I\'m learning German because I want to go to Munich. (ich / ch)'],['Am Nachmittag koche ich, am Abend lese ich.','In the afternoon I cook, in the evening I read. (ach / ich)'],['Die Straße ist sehr schön.','The street is very beautiful. (ß, sch)']]}];
+$('shCat').innerHTML=SH.map((c,i)=>`<option value="${i}">${esc(c.n)}</option>`).join('');
+let shBlob=null;
+const shCur=()=>SH[S.shCat].l[S.shI];
+const renderSh=()=>{$('shCat').value=S.shCat;const [de,en]=shCur();$('shDe').textContent=de;$('shEn').textContent=en;$('shNum').textContent=(S.shI+1)+' / '+SH[S.shCat].l.length;shBlob=null;$('shCmp').disabled=true;$('shMsg').textContent=''};
+$('shCat').addEventListener('change',()=>{S.shCat=+$('shCat').value;S.shI=0;save();renderSh()});
+$('shHear').addEventListener('click',()=>speak(shCur()[0],.85));
+$('shPrev').addEventListener('click',()=>{const n=SH[S.shCat].l.length;S.shI=(S.shI-1+n)%n;save();renderSh()});
+$('shNext').addEventListener('click',()=>{const n=SH[S.shCat].l.length;S.shI=(S.shI+1)%n;save();renderSh()});
+new Recorder($('shGo'),$('shRec'),$('shMsg'),b=>{shBlob=b;$('shCmp').disabled=false;$('shMsg').textContent='Now tap ③ to compare.'});
+$('shCmp').addEventListener('click',async()=>{await speak(shCur()[0],.85);await new Promise(r=>setTimeout(r,400));if(shBlob)await playBlob(shBlob)});
+if(S.shCat>=SH.length)S.shCat=0;if(S.shI>=SH[S.shCat].l.length)S.shI=0;
+
+/* ---------- backup ---------- */
+$('exportBtn').addEventListener('click',async()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'deutschplan-writing',v:1,state:S,pads:await idbAll('pads')})],{type:'application/json'}));a.download='deutschplan-writing-backup.json';document.body.appendChild(a);a.click();a.remove();$('bkMsg').textContent='Backup downloaded ✓'});
+$('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(d.app!=='deutschplan-writing')throw 0;
+  S=Object.assign({theme:null,sel:'s1',done:{},pts:{},chk:{},text:{},hw:{},mode:'hand',fav:{},intro:{},shCat:0,shI:0},d.state);save();
+  for(const[k,v]of Object.entries(d.pads||{}))if(typeof v==='string'&&v.startsWith('data:image/'))await idb('pads','readwrite',s=>s.put(v,k));
+  location.reload()}catch(err){$('bkMsg').textContent='That is not a writing backup file.'}e.target.value=''});
+
+/* nav highlight */
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+['write','phrases','intro','shadow','backup'].forEach(id=>io.observe($(id)));
+
+/* boot */
+setMode(S.mode);selectTask(S.sel);renderPB();fillIntroForm();updIntro();renderSh();
+idb('recs','readonly',s=>s.get('intro')).then(b=>{if(b){iBlob=b;renderIClip()}});
+}
+</script>
+</body>
+</html>

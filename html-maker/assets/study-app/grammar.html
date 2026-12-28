@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mein Deutschplan · Grammar drills</title>
+<meta name="description" content="A2 German grammar drills: word order, accusative, modals, separable verbs, Perfekt, war/hatte, dative, prepositions, weil/dass/wenn, comparatives. Rules, drills, mind-map pad.">
+<meta name="theme-color" content="#0e0b1a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+body{
+  --bg:#0e0b1a; --bg2:#141029; --panel:#1a1533; --panel2:#231c42; --ink:#eeebff; --dim:#b3abd6; --faint:#7d76a6;
+  --line:rgba(185,170,255,.12); --line2:rgba(185,170,255,.22);
+  --pu:#a78bfa; --pu2:#c4b5fd; --bl:#6ea8ff; --bl2:#9cc3ff; --ok:#4ade80; --warn:#fbbf24; --bad:#f87171;
+  --der:#38bdf8; --die:#fb7185; --das:#4ade80;
+  --grad:linear-gradient(135deg,#8b5cf6,#3b82f6); --shadow:0 10px 30px rgba(0,0,0,.35);
+  --disp:'Sora','Segoe UI',system-ui,sans-serif; --sans:'Inter','Segoe UI',system-ui,-apple-system,Roboto,sans-serif; --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+  --r:16px;
+}
+body.light{
+  --bg:#f5f3ff; --bg2:#ede9fe; --panel:#ffffff; --panel2:#f3f0ff; --ink:#1c1535; --dim:#4b4370; --faint:#7a729c;
+  --line:rgba(60,40,140,.12); --line2:rgba(60,40,140,.22);
+  --pu:#6d28d9; --pu2:#7c3aed; --bl:#2563eb; --bl2:#1d4ed8; --ok:#15803d; --warn:#b45309; --bad:#dc2626;
+  --der:#0284c7; --die:#e11d48; --das:#16a34a; --shadow:0 8px 24px rgba(60,40,140,.10);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;
+  background-image:radial-gradient(900px 500px at 100% -10%,rgba(139,92,246,.16),transparent 60%),radial-gradient(700px 400px at -10% 20%,rgba(59,130,246,.12),transparent 60%);background-attachment:fixed}
+h1,h2,h3{font-family:var(--disp);line-height:1.1;margin:0}
+h2{font-size:clamp(24px,3.4vw,32px)}
+h3{font-size:18px}
+p{margin:.4em 0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--bl);outline-offset:2px;border-radius:8px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--pu);color:#fff;padding:8px 14px;border-radius:8px;z-index:99}
+.skip:focus{left:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line2);background:var(--panel2);font-weight:600;font-size:15px;transition:transform .12s,background .2s}
+.btn:hover{background:var(--bg2)}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--grad);color:#fff;border:0}
+.btn.sm{min-height:38px;padding:0 12px;font-size:14px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.muted{color:var(--dim)}
+.tiny{font-size:13px;color:var(--faint)}
+.mono{font-family:var(--mono)}
+section{padding:34px 0 8px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.sec-head p{margin:6px 0 0;color:var(--dim);max-width:62ch}
+.kick{font:600 13px var(--mono);color:var(--pu2);letter-spacing:.02em}
+.grid2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(30px);background:var(--panel2);border:1px solid var(--line2);padding:12px 18px;border-radius:12px;box-shadow:var(--shadow);opacity:0;transition:.25s;z-index:80;font-weight:600}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#studio">Skip to the drills</a>
+
+<!-- ============ TOP BAR ============ -->
+<style>
+.top{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font:700 17px var(--disp);white-space:nowrap}
+.flag{width:26px;height:26px;border-radius:8px;background:var(--grad);display:grid;place-items:center;color:#fff;font-size:13px;font-weight:800}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;color:var(--dim);font-weight:600;font-size:14px;padding:8px 12px;border-radius:999px}
+.nav a:hover,.nav a.on{color:var(--ink);background:var(--panel2)}
+.theme{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--panel2);display:grid;place-items:center}
+.theme svg{width:20px;height:20px}
+@media(max-width:560px){.brand span:last-child{display:none}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="flag" aria-hidden="true">G</span><span>Grammatik</span></div>
+    <nav class="nav" aria-label="Sections"><a href="#map">Themen</a><a href="#studio">Lernen</a><a href="#mix">Mix</a><a href="#mistakes">Fehler</a><a href="#backup">Backup</a></nav>
+    <button class="theme" id="themeBtn" type="button" aria-label="Switch light or dark theme"><svg id="themeIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></svg></button>
+  </div>
+</header>
+
+<main>
+<!-- ============ HERO / TOPIC MAP ============ -->
+<style>
+.hero{padding:30px 0 0}
+.hero h1{font-size:clamp(32px,5.6vw,54px);letter-spacing:-.02em}
+.hero h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:clamp(16px,2vw,18px);color:var(--dim);max-width:62ch;margin-top:10px}
+.over{display:flex;align-items:center;gap:14px;margin-top:16px}
+.over .bar{flex:1;height:12px;border-radius:999px;background:var(--line2);overflow:hidden}
+.over .bar i{display:block;height:100%;background:var(--grad);width:0;transition:width .5s}
+.tmap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:18px}
+@media(max-width:900px){.tmap{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.tmap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tc{position:relative;text-align:left;border-radius:16px;padding:14px;border:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;gap:8px;min-height:150px;transition:transform .15s,border-color .2s}
+.tc:hover{transform:translateY(-2px);border-color:var(--pu)}
+.tc.sel{border-color:var(--pu);box-shadow:0 0 0 2px var(--pu)}
+.tc .num{font:600 12px var(--mono);color:var(--faint)}
+.tc .ic{font-size:24px}
+.tc b{font:700 15px var(--disp);line-height:1.2}
+.tc .en{font-size:12px;color:var(--faint)}
+.tc .ring{position:absolute;top:12px;right:12px;--p:0;width:40px;height:40px;border-radius:50%;background:conic-gradient(var(--pu) calc(var(--p)*1%),var(--line2) 0);display:grid;place-items:center}
+.tc .ring span{width:32px;height:32px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font:600 10px var(--mono)}
+.tc.mast .ring{background:var(--ok)}
+.tc.mast .ring span::after{content:"✓";font-size:14px;color:var(--ok);font-weight:900}
+.tc .phase{font:600 11px var(--mono);color:var(--bl2);margin-top:auto}
+body.light .tc .phase{color:var(--bl)}
+</style>
+<section class="hero" id="map" aria-labelledby="h1">
+  <div class="wrap">
+    <div class="kick">Goethe A2 · Grammatik</div>
+    <h1 id="h1">Ten topics. <span class="g">That's A2.</span></h1>
+    <p class="lead">The grammar A2 needs, in roughly the order <i>Complete German</i> teaches it. Read the rule, drill it until you score 80%+ (the ring turns green), and draw your own mind map to make it stick.</p>
+    <div class="over"><span class="tiny">Mastered</span><div class="bar"><i id="overBar"></i></div><b class="mono" id="overTxt">0 / 10</b></div>
+    <div class="tmap" id="tmap"></div>
+  </div>
+</section>
+
+<!-- ============ STUDIO ============ -->
+<style>
+.studio{background:var(--panel);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.sh{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line);background:linear-gradient(135deg,color-mix(in srgb,var(--pu) 14%,var(--panel)),color-mix(in srgb,var(--bl) 10%,var(--panel)))}
+.sh .ic{font-size:30px}
+.sh h2{font-size:clamp(22px,3vw,28px)}
+.sh .sub{font-size:13px;color:var(--dim)}
+.sh .nv{margin-left:auto;display:flex;gap:6px}
+.ib{width:44px;height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--panel2);display:grid;place-items:center;font-size:16px}
+.tabs{display:flex;gap:4px;padding:10px 14px 0;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{flex:none;min-height:44px;padding:0 16px;border:0;background:none;font-weight:600;color:var(--dim);border-bottom:3px solid transparent}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--pu)}
+.pane{padding:18px}
+.rule{font-size:16px;max-width:820px}
+.rule table{width:100%;border-collapse:separate;border-spacing:0;margin:12px 0;font-size:15px;border:1px solid var(--line2);border-radius:12px;overflow:hidden}
+.rule th,.rule td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line)}
+.rule tr:last-child td{border-bottom:0}
+.rule th{background:var(--panel2);font-size:13px;color:var(--faint)}
+.rule td:first-child{font-weight:600}
+.rule .end{color:var(--pu2);font-weight:800}
+body.light .rule .end{color:var(--pu)}
+.rule-wrap{overflow-x:auto}
+.exs{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.say{display:inline-flex;align-items:center;gap:6px;border:1px solid color-mix(in srgb,var(--bl) 35%,transparent);background:color-mix(in srgb,var(--bl) 12%,transparent);color:var(--ink);border-radius:10px;padding:8px 12px;font-weight:600;font-size:15px;min-height:40px}
+.say::before{content:"🔊";font-size:13px}
+.booknote{margin-top:14px;padding:10px 14px;border-radius:12px;background:var(--bg2);border-left:4px solid var(--bl);font-size:14px;color:var(--dim)}
+</style>
+<section id="studio" aria-labelledby="stH">
+  <div class="wrap">
+    <div class="studio">
+      <div class="sh"><span class="ic" id="stIc"></span><div><h2 id="stH"></h2><div class="sub" id="stSub"></div></div>
+        <div class="nv"><button class="ib" type="button" id="prevT" aria-label="Previous topic">‹</button><button class="ib" type="button" id="nextT" aria-label="Next topic">›</button></div></div>
+      <div class="tabs" role="tablist" aria-label="Topic views">
+        <button type="button" role="tab" id="tab-rule" aria-selected="true" aria-controls="p-rule">📘 Regel</button>
+        <button type="button" role="tab" id="tab-drill" aria-selected="false" aria-controls="p-drill">🎯 Üben</button>
+        <button type="button" role="tab" id="tab-map" aria-selected="false" aria-controls="p-map">🧠 Mind map</button>
+      </div>
+      <div class="pane" id="p-rule" role="tabpanel" aria-labelledby="tab-rule">
+        <div class="rule rule-wrap" id="ruleBox" lang="en"></div>
+        <h3 style="margin-top:16px;font-size:15px">Hear the examples</h3>
+        <div class="exs" id="exBox" lang="de"></div>
+        <div class="booknote" id="bookNote"></div>
+        <div style="margin-top:14px"><button class="btn pri" type="button" id="goDrill">🎯 Start the drill →</button></div>
+      </div>
+      <div class="pane" id="p-drill" role="tabpanel" aria-labelledby="tab-drill" hidden><div class="drill" id="drillBox"></div></div>
+      <div class="pane" id="p-map" role="tabpanel" aria-labelledby="tab-map" hidden>
+        <p class="tiny" style="margin-bottom:10px">Draw the rule your own way: tables, arrows, colours, little pictures. Explaining it to yourself on paper is one of the best ways to learn it. Saved per topic.</p>
+        <div class="mtools" role="toolbar" aria-label="Pen tools">
+          <button class="pen" type="button" data-pen="ink" style="--c:var(--pu)" aria-pressed="true"><i></i>Ink</button>
+          <button class="pen" type="button" data-pen="der" style="--c:var(--der)" aria-pressed="false"><i></i>der</button>
+          <button class="pen" type="button" data-pen="die" style="--c:var(--die)" aria-pressed="false"><i></i>die</button>
+          <button class="pen" type="button" data-pen="das" style="--c:var(--das)" aria-pressed="false"><i></i>das</button>
+          <button class="pen" type="button" data-pen="hl" style="--c:#facc15" aria-pressed="false"><i></i>Marker</button>
+          <button class="pen" type="button" data-pen="eraser" style="--c:var(--faint)" aria-pressed="false">⌫</button>
+          <label class="size">Size <input type="range" id="penSize" min="1" max="16" value="4"></label>
+          <button class="pen" type="button" id="mUndo" aria-label="Undo">↶</button>
+          <button class="pen" type="button" id="mGrid">Grid</button>
+          <button class="pen" type="button" id="mClear">Clear</button>
+          <button class="pen" type="button" id="mSave">⬇ Image</button>
+        </div>
+        <div class="mpaper grid" id="mpaper"><canvas id="mcv" width="1600" height="1100" aria-label="Mind map drawing area"></canvas></div>
+        <p class="tiny" id="mStat" style="margin-top:6px"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DRILL ENGINE STYLES ============ -->
+<style>
+.dh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.dprog{height:8px;border-radius:999px;background:var(--line2);overflow:hidden;margin-bottom:16px}
+.dprog i{display:block;height:100%;background:var(--grad);width:0;transition:width .3s}
+.dq{font:700 clamp(19px,2.6vw,24px)/1.35 var(--disp);margin-bottom:14px}
+.dq .gap{display:inline-block;min-width:60px;border-bottom:3px solid var(--pu);margin:0 4px}
+.dopts{display:grid;gap:8px}
+.dopt{text-align:left;min-height:52px;padding:10px 16px;border-radius:14px;border:1px solid var(--line2);background:var(--panel2);font-size:17px;font-weight:600}
+.dopt:hover:not([disabled]){border-color:var(--pu)}
+.dopt.ok{background:color-mix(in srgb,var(--ok) 22%,var(--panel));border-color:var(--ok)}
+.dopt.no{background:color-mix(in srgb,var(--bad) 18%,var(--panel));border-color:var(--bad)}
+.zone{min-height:62px;border:2px dashed var(--line2);border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px;background:var(--bg2)}
+.zone.ok{border-style:solid;border-color:var(--ok)}
+.zone.no{border-style:solid;border-color:var(--bad)}
+.zone:empty::before{content:"Tap the words in the right order…";color:var(--faint);font-size:14px;padding-left:6px}
+.pool{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:46px;padding:0 16px;border-radius:12px;border:1px solid var(--line2);background:var(--panel2);font-size:17px;font-weight:600}
+.zone .chip{background:color-mix(in srgb,var(--pu) 18%,var(--panel2));border-color:color-mix(in srgb,var(--pu) 45%,transparent)}
+.tin{display:flex;gap:8px}
+.tin input{flex:1;min-height:52px;border-radius:14px;border:1px solid var(--line2);background:var(--bg2);padding:0 14px;font-size:20px}
+.uml{display:flex;gap:6px;margin-top:8px}
+.uml button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line2);background:var(--panel2);font-size:18px;font-weight:700}
+.dexp{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--bg2);border-left:4px solid var(--pu);display:none}
+.dexp.on{display:block}
+.dexp.ok{border-left-color:var(--ok)}.dexp.no{border-left-color:var(--bad)}
+.dact{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.dend{text-align:center;padding:24px 0}
+.dend b{font:800 52px var(--disp);display:block;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* mind map */
+.mtools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+.pen{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line2);background:var(--panel2);font-weight:600;font-size:14px}
+.pen i{width:16px;height:16px;border-radius:50%;background:var(--c)}
+.pen[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--c,var(--pu))}
+.size{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--faint)}
+.size input{width:90px;accent-color:var(--pu)}
+.mpaper{border-radius:14px;overflow:hidden;border:1px solid var(--line2);background:#fdfcff;touch-action:none}
+body:not(.light) .mpaper{background:#1d1838}
+.mpaper.grid{background-image:linear-gradient(rgba(167,139,250,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(167,139,250,.2) 1px,transparent 1px);background-size:30px 30px}
+.mpaper canvas{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}
+</style>
+
+<!-- ============ MIX ============ -->
+<section id="mix" aria-labelledby="mixH">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="kick">Gemischt · mixed review</div><h2 id="mixH">15 random questions</h2><p>Questions from every topic, mixed up the way the exam mixes them. Good for a Saturday revision.</p></div>
+      <button class="btn pri" type="button" id="mixGo">▶ New mix</button></div>
+    <div class="card"><div class="drill" id="mixBox"><p class="muted">Tap “New mix” to start.</p></div></div>
+  </div>
+</section>
+
+<!-- ============ MISTAKES ============ -->
+<style>
+.mlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.mi{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--bad);border-radius:12px;padding:12px 14px}
+.mi .q{font-weight:700}
+.mi .a{color:var(--ok);font-weight:700;margin-top:4px}
+.mi .x{font-size:13px;color:var(--faint);margin-top:4px}
+.mi .t{font:600 11px var(--mono);color:var(--faint);display:flex;justify-content:space-between}
+</style>
+<section id="mistakes" aria-labelledby="misH">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="kick">Fehlerheft · mistake notebook</div><h2 id="misH">What tripped you up</h2><p>Every wrong answer lands here, with the right answer and why. Getting it right twice in a row removes it.</p></div>
+      <button class="btn" type="button" id="misGo">🔁 Practise these</button></div>
+    <div class="mlist" id="mlist"></div>
+  </div>
+</section>
+
+<!-- ============ BACKUP ============ -->
+<style>
+.bkrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+footer{padding:40px 0 60px;color:var(--faint);font-size:13px;text-align:center}
+</style>
+<section id="backup" aria-labelledby="bkH">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="kick">Sicherung</div><h2 id="bkH">Backup</h2><p>Scores, mistakes and mind maps are saved in this browser. Download a backup every week.</p></div></div>
+    <div class="card bkrow">
+      <button class="btn pri" type="button" id="exportBtn">⬇ Download backup</button>
+      <label class="btn" for="importFile">⬆ Restore</label><input type="file" id="importFile" accept=".json,application/json" class="sr">
+      <span class="tiny" id="bkMsg"></span>
+    </div>
+  </div>
+</section>
+</main>
+<footer>Mein Deutschplan · page 4 of 5 · Grammar drills</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* Grammar topics. Drill types: mc {q,o,a,ex} · order {q,w,acc,ex} (w = chips; acc = accepted sentences) · type {q,a:[answers],ex}.
+   Topic ids are save keys: never rename. */
+const G=[
+{id:'wort',n:'Verb auf Position 2',en:'Word order: verb second',ic:'2️⃣',book:'early units',
+rule:`<p>In a normal German sentence the <b>conjugated verb is always in position 2</b>. Position 1 can be the subject, a time, a place… If it isn't the subject, the subject moves <b>behind</b> the verb.</p>
+<table><tr><th>1</th><th>2 (verb)</th><th>rest</th></tr>
+<tr><td>Ich</td><td class="end">arbeite</td><td>heute nicht.</td></tr>
+<tr><td>Heute</td><td class="end">arbeite</td><td>ich nicht.</td></tr>
+<tr><td>Am Montag</td><td class="end">habe</td><td>ich einen Termin.</td></tr></table>
+<p><b>Questions:</b> W-question → W-word, then verb (<i>Wo <b>wohnst</b> du?</i>). Yes/no question → verb first (<i><b>Kommst</b> du morgen?</i>).</p>`,
+ex:['Heute arbeite ich nicht.','Am Montag habe ich einen Termin.','Wo wohnst du?','Kommst du morgen?'],
+d:[
+{t:'order',q:'Build the sentence, starting with "Heute".',w:['Heute','arbeite','ich','nicht'],acc:['Heute arbeite ich nicht'],ex:'Time first → verb second → subject third.'},
+{t:'order',q:'Build the sentence.',w:['Am Montag','habe','ich','einen Termin'],acc:['Am Montag habe ich einen Termin','Ich habe am Montag einen Termin'],ex:'Either the time or the subject can come first, but the verb stays in position 2.'},
+{t:'order',q:'Make a W-question.',w:['Wo','wohnst','du'],acc:['Wo wohnst du?'],ex:'W-word first, verb second.'},
+{t:'order',q:'Make a yes/no question.',w:['Kommst','du','morgen'],acc:['Kommst du morgen?'],ex:'Yes/no questions start with the verb.'},
+{t:'mc',q:'Morgen ___ ins Kino.',o:['wir gehen','gehen wir','gehen'],a:1,ex:'"Morgen" is position 1, so the verb comes next: Morgen gehen wir ins Kino.'},
+{t:'mc',q:'Was ___ du am Wochenende?',o:['machst','machen','macht'],a:0,ex:'du → -st: du machst.'},
+{t:'mc',q:'Which sentence is correct?',o:['Im Sommer ich fahre nach Goa.','Im Sommer fahre ich nach Goa.','Ich im Sommer fahre nach Goa.'],a:1,ex:'Verb in position 2. "Im Sommer" takes position 1, so the subject goes after the verb.'},
+{t:'order',q:'Build the sentence.',w:['Ich','spreche','ein bisschen','Deutsch'],acc:['Ich spreche ein bisschen Deutsch'],ex:'Subject, verb, then the rest.'}
+]},
+{id:'akk',n:'Akkusativ',en:'The accusative',ic:'🎯',book:'early units',
+rule:`<p>The <b>direct object</b> (the thing you have, buy, see, need…) is in the accusative. Good news: <b>only the masculine changes</b>.</p>
+<table><tr><th></th><th>der (m)</th><th>die (f)</th><th>das (n)</th><th>die (Pl.)</th></tr>
+<tr><td>Nominativ</td><td>der / ein / kein</td><td>die / eine / keine</td><td>das / ein / kein</td><td>die / – / keine</td></tr>
+<tr><td>Akkusativ</td><td>de<b class="end">n</b> / ein<b class="end">en</b> / kein<b class="end">en</b></td><td>die / eine / keine</td><td>das / ein / kein</td><td>die / – / keine</td></tr></table>
+<p><b>Pronouns:</b> ich → <b class="end">mich</b> · du → <b class="end">dich</b> · er → <b class="end">ihn</b> · sie → sie · es → es · wir → <b class="end">uns</b> · ihr → <b class="end">euch</b> · Sie → Sie</p>
+<p>Typical verbs: haben, brauchen, kaufen, sehen, suchen, essen, trinken, möchten, es gibt.</p>`,
+ex:['Ich kaufe einen Apfel.','Hast du einen Hund?','Es gibt hier keinen Supermarkt.','Ich liebe ihn.'],
+d:[
+{t:'mc',q:'Ich kaufe ___ Apfel.',o:['ein','einen','einem'],a:1,ex:'der Apfel → accusative masculine: einen Apfel.'},
+{t:'mc',q:'Hast du ___ Hund?',o:['ein','einen','eine'],a:1,ex:'der Hund → einen Hund.'},
+{t:'mc',q:'Ich brauche ___ neue Jacke.',o:['ein','einen','eine'],a:2,ex:'die Jacke is feminine, and the feminine doesn\'t change: eine.'},
+{t:'mc',q:'Wir haben ___ Auto.',o:['kein','keinen','keine'],a:0,ex:'das Auto is neuter, and the neuter doesn\'t change: kein Auto.'},
+{t:'mc',q:'Siehst du ___ Mann dort?',o:['der','den','dem'],a:1,ex:'der Mann → den Mann (accusative).'},
+{t:'mc',q:'Ich trinke ___ Kaffee.',o:['der','den','dem'],a:1,ex:'der Kaffee → den Kaffee.'},
+{t:'mc',q:'Es gibt hier ___ Supermarkt.',o:['kein','keinen','keine'],a:1,ex:'"Es gibt" + accusative. der Supermarkt → keinen.'},
+{t:'mc',q:'Thomas ist nett. Ich mag ___.',o:['er','ihn','ihm'],a:1,ex:'er → ihn in the accusative.'},
+{t:'mc',q:'Kennst du ___ noch? Ich bin Priya!',o:['ich','mich','mir'],a:1,ex:'ich → mich in the accusative.'}
+]},
+{id:'modal',n:'Modalverben',en:'Modal verbs',ic:'🔑',book:'early units',
+rule:`<p>können, müssen, wollen, dürfen, sollen, möchten. The modal is in <b>position 2</b>, and the second verb goes to the <b>end, in the infinitive</b>.</p>
+<table><tr><th></th><th>können</th><th>müssen</th><th>wollen</th><th>dürfen</th><th>möchten</th></tr>
+<tr><td>ich</td><td class="end">kann</td><td class="end">muss</td><td class="end">will</td><td class="end">darf</td><td>möchte</td></tr>
+<tr><td>du</td><td>kannst</td><td>musst</td><td>willst</td><td>darfst</td><td>möchtest</td></tr>
+<tr><td>er/sie/es</td><td class="end">kann</td><td class="end">muss</td><td class="end">will</td><td class="end">darf</td><td>möchte</td></tr>
+<tr><td>wir/sie/Sie</td><td>können</td><td>müssen</td><td>wollen</td><td>dürfen</td><td>möchten</td></tr></table>
+<p>⚠ ich and er have the <b>same</b> form and no -t: <i>ich kann, er kann</i>.</p>`,
+ex:['Ich kann heute nicht kommen.','Du musst mehr Wasser trinken.','Ich möchte einen Kaffee trinken.','Kannst du mir helfen?'],
+d:[
+{t:'mc',q:'Ich ___ heute nicht kommen.',o:['kann','kannst','können'],a:0,ex:'ich kann (no ending).'},
+{t:'mc',q:'Du ___ mehr Wasser trinken.',o:['musst','muss','müssen'],a:0,ex:'du musst.'},
+{t:'order',q:'Build the sentence.',w:['Ich','möchte','einen Kaffee','trinken'],acc:['Ich möchte einen Kaffee trinken'],ex:'Modal in position 2, infinitive at the end.'},
+{t:'order',q:'Build the sentence.',w:['Wir','müssen','am Samstag','arbeiten'],acc:['Wir müssen am Samstag arbeiten','Am Samstag müssen wir arbeiten'],ex:'arbeiten goes to the end.'},
+{t:'mc',q:'Hier ___ man nicht rauchen.',o:['darf','dürfen','darfst'],a:0,ex:'man is like er: man darf.'},
+{t:'mc',q:'Er ___ Deutsch lernen.',o:['will','wollt','willst'],a:0,ex:'er will (same as ich will).'},
+{t:'mc',q:'Kannst du mir ___?',o:['helfen','hilfst','geholfen'],a:0,ex:'After a modal: the infinitive.'},
+{t:'order',q:'Make a yes/no question.',w:['Kannst','du','mir','helfen'],acc:['Kannst du mir helfen?'],ex:'Question: modal first, infinitive at the end.'}
+]},
+{id:'trenn',n:'Trennbare Verben',en:'Separable verbs',ic:'✂️',book:'early units',
+rule:`<p>Verbs like <i>aufstehen, anrufen, einkaufen, fernsehen</i> split in the present: the verb goes to position 2, and the <b>prefix goes to the very end</b>.</p>
+<table><tr><th>Infinitive</th><th>Present</th><th>Perfekt</th></tr>
+<tr><td>aufstehen</td><td>Ich stehe um 7 Uhr <b class="end">auf</b>.</td><td>Ich bin <b class="end">auf</b>ge<b>standen</b>.</td></tr>
+<tr><td>anrufen</td><td>Ich rufe dich morgen <b class="end">an</b>.</td><td>Ich habe dich <b class="end">an</b>gerufen.</td></tr>
+<tr><td>einkaufen</td><td>Wir kaufen heute <b class="end">ein</b>.</td><td>Wir haben <b class="end">ein</b>gekauft.</td></tr></table>
+<p>With a modal it stays together at the end: <i>Ich muss heute <b>einkaufen</b>.</i> In the Perfekt, <b>-ge-</b> goes between the prefix and the verb.</p>`,
+ex:['Ich stehe um sieben Uhr auf.','Ich rufe dich morgen an.','Der Zug kommt um acht Uhr an.','Ich muss heute einkaufen.'],
+d:[
+{t:'mc',q:'Ich ___ um sieben Uhr ___. (aufstehen)',o:['stehe … auf','aufstehe … –','stehe … an'],a:0,ex:'Ich stehe um sieben Uhr auf: the prefix goes to the end.'},
+{t:'order',q:'Build the sentence.',w:['Ich','rufe','dich','morgen','an'],acc:['Ich rufe dich morgen an','Morgen rufe ich dich an'],ex:'"an" goes to the very end.'},
+{t:'order',q:'Build the sentence.',w:['Der Zug','kommt','um 8 Uhr','an'],acc:['Der Zug kommt um 8 Uhr an','Um 8 Uhr kommt der Zug an'],ex:'ankommen → kommt … an.'},
+{t:'mc',q:'Wann ___ der Film ___? (anfangen)',o:['fängt … an','anfängt … –','fangt … an'],a:0,ex:'anfangen → er fängt … an (with umlaut, like fahren → fährt).'},
+{t:'mc',q:'Ich muss heute ___.',o:['einkaufen','kaufe ein','eingekauft'],a:0,ex:'With a modal, the separable verb stays together at the end.'},
+{t:'mc',q:'Ich habe meine Freunde ___.',o:['eingeladen','geeinladen','einladen'],a:0,ex:'Perfekt: ein + ge + laden = eingeladen.'},
+{t:'mc',q:'Am Abend ___ ich ___. (fernsehen)',o:['sehe … fern','fernsehe … –','sehe … an'],a:0,ex:'fernsehen → ich sehe … fern.'},
+{t:'mc',q:'Räumst du heute dein Zimmer ___?',o:['auf','an','ein'],a:0,ex:'aufräumen = to tidy up → räumst … auf.'}
+]},
+{id:'perf',n:'Perfekt',en:'Past tense (Perfekt)',ic:'⏪',book:'A2 core · by 31 March',
+rule:`<p>Spoken past tense = <b>haben/sein</b> in position 2 + <b>Partizip II</b> at the end.</p>
+<table><tr><th>Type</th><th>Pattern</th><th>Example</th></tr>
+<tr><td>regular</td><td><b class="end">ge</b>…<b class="end">t</b></td><td>machen → gemacht, kaufen → gekauft</td></tr>
+<tr><td>irregular</td><td><b class="end">ge</b>…<b class="end">en</b></td><td>essen → gegessen, schreiben → geschrieben</td></tr>
+<tr><td>separable</td><td>prefix + <b class="end">ge</b> + …</td><td>einkaufen → eingekauft</td></tr>
+<tr><td>be-/ver-/er-, -ieren</td><td><b class="end">no ge-</b></td><td>besucht, verstanden, erzählt, telefoniert</td></tr></table>
+<p><b>sein</b> for movement from A to B and for change: gehen, fahren, kommen, fliegen, laufen, aufstehen. Also <b>sein</b> and <b>bleiben</b>: <i>ich bin gewesen, ich bin geblieben</i>. Almost everything else takes <b>haben</b>.</p>`,
+ex:['Ich habe gestern Pizza gegessen.','Wir sind nach Berlin gefahren.','Am Wochenende habe ich meine Oma besucht.','Er ist zu Hause geblieben.'],
+d:[
+{t:'mc',q:'Ich ___ gestern Pizza gegessen.',o:['habe','bin','hat'],a:0,ex:'essen → haben.'},
+{t:'mc',q:'Wir ___ nach Berlin gefahren.',o:['haben','sind','seid'],a:1,ex:'fahren = movement → sein. wir sind.'},
+{t:'type',q:'machen → Ich habe ___',a:['gemacht'],ex:'Regular: ge-mach-t.'},
+{t:'type',q:'kaufen → Ich habe ___',a:['gekauft'],ex:'Regular: ge-kauf-t.'},
+{t:'mc',q:'Sie ist um 7 Uhr ___.',o:['aufgestanden','aufgesteht','geaufstanden'],a:0,ex:'auf + ge + standen.'},
+{t:'mc',q:'Hast du das ___?',o:['verstanden','geverstanden','verstehen'],a:0,ex:'ver- verbs: no ge-.'},
+{t:'type',q:'schreiben → Ich habe ___',a:['geschrieben'],ex:'Irregular: geschrieben.'},
+{t:'order',q:'Build the sentence.',w:['Ich','habe','am Wochenende','meine Oma','besucht'],acc:['Ich habe am Wochenende meine Oma besucht','Am Wochenende habe ich meine Oma besucht'],ex:'haben in position 2, participle at the end. besuchen → besucht (no ge-).'},
+{t:'mc',q:'Er ___ zu Hause geblieben.',o:['hat','ist','war'],a:1,ex:'bleiben → sein.'},
+{t:'type',q:'trinken → Ich habe ___',a:['getrunken'],ex:'Irregular: getrunken.'}
+]},
+{id:'praet',n:'war & hatte',en:'Simple past of sein / haben',ic:'🕰️',book:'A2 core',
+rule:`<p>For <b>sein</b> and <b>haben</b> (and the modals), Germans normally use the simple past, not the Perfekt.</p>
+<table><tr><th></th><th>sein</th><th>haben</th><th>können</th></tr>
+<tr><td>ich</td><td class="end">war</td><td class="end">hatte</td><td>konnte</td></tr>
+<tr><td>du</td><td>war<b class="end">st</b></td><td>hatte<b class="end">st</b></td><td>konntest</td></tr>
+<tr><td>er/sie/es</td><td class="end">war</td><td class="end">hatte</td><td>konnte</td></tr>
+<tr><td>wir</td><td>war<b class="end">en</b></td><td>hatte<b class="end">n</b></td><td>konnten</td></tr>
+<tr><td>ihr</td><td>war<b class="end">t</b></td><td>hatte<b class="end">t</b></td><td>konntet</td></tr>
+<tr><td>sie/Sie</td><td>war<b class="end">en</b></td><td>hatte<b class="end">n</b></td><td>konnten</td></tr></table>
+<p>Also: musste, wollte, durfte. ich and er are again the same.</p>`,
+ex:['Gestern war ich krank.','Wie war der Urlaub?','Wir hatten keine Zeit.','Gestern konnte ich leider nicht kommen.'],
+d:[
+{t:'mc',q:'Gestern ___ ich krank.',o:['war','warst','waren'],a:0,ex:'ich war.'},
+{t:'mc',q:'___ du am Wochenende zu Hause?',o:['Warst','War','Wart'],a:0,ex:'du warst.'},
+{t:'mc',q:'Wir ___ keine Zeit.',o:['hatte','hatten','hattet'],a:1,ex:'wir hatten.'},
+{t:'mc',q:'Wie ___ der Urlaub?',o:['war','waren','hatte'],a:0,ex:'der Urlaub = er → war.'},
+{t:'mc',q:'Ich ___ Kopfschmerzen.',o:['hatte','hattest','war'],a:0,ex:'Kopfschmerzen haben → ich hatte.'},
+{t:'mc',q:'Ihr ___ sehr nett.',o:['war','wart','waren'],a:1,ex:'ihr wart.'},
+{t:'mc',q:'Gestern ___ ich leider nicht kommen.',o:['konnte','konntest','können'],a:0,ex:'ich konnte, the simple past of können.'}
+]},
+{id:'dat',n:'Dativ',en:'The dative',ic:'🎁',book:'A2 core · by 31 March',
+rule:`<p>The dative is the <b>receiver</b> (the person you give to or help), and it comes after some verbs and prepositions.</p>
+<table><tr><th></th><th>der (m)</th><th>die (f)</th><th>das (n)</th><th>die (Pl.)</th></tr>
+<tr><td>Dativ</td><td>de<b class="end">m</b> / ein<b class="end">em</b></td><td>de<b class="end">r</b> / ein<b class="end">er</b></td><td>de<b class="end">m</b> / ein<b class="end">em</b></td><td>de<b class="end">n</b> … + <b class="end">n</b></td></tr></table>
+<p><b>Pronouns:</b> ich → <b class="end">mir</b> · du → <b class="end">dir</b> · er → <b class="end">ihm</b> · sie → <b class="end">ihr</b> · es → <b class="end">ihm</b> · wir → <b class="end">uns</b> · ihr → <b class="end">euch</b> · sie → <b class="end">ihnen</b> · Sie → <b class="end">Ihnen</b></p>
+<p>Dative verbs: <b>helfen, danken, gefallen, gehören, schmecken, antworten</b>. Giving: <i>Ich gebe <b>der Frau</b> (Dat) <b>das Geld</b> (Akk).</i></p>`,
+ex:['Ich helfe dem Mann.','Das Buch gefällt mir.','Wie geht es dir?','Ich schenke dem Kind einen Ball.'],
+d:[
+{t:'mc',q:'Ich helfe ___ Mann.',o:['der','den','dem'],a:2,ex:'helfen + dative; der Mann → dem Mann.'},
+{t:'mc',q:'Das Buch gefällt ___. (ich)',o:['mich','mir','ich'],a:1,ex:'gefallen + dative: mir.'},
+{t:'mc',q:'Ich gebe ___ Frau das Geld.',o:['die','der','den'],a:1,ex:'The receiver is dative: die Frau → der Frau.'},
+{t:'mc',q:'Vielen Dank! Wir danken ___. (Sie)',o:['Sie','Ihnen','Ihr'],a:1,ex:'danken + dative: Ihnen.'},
+{t:'mc',q:'Ich schenke ___ Kind einen Ball.',o:['das','dem','den'],a:1,ex:'das Kind → dem Kind (dative).'},
+{t:'mc',q:'Kannst du ___ helfen? (wir)',o:['uns','wir','unser'],a:0,ex:'wir → uns.'},
+{t:'mc',q:'Wie geht es ___? (du)',o:['dich','dir','du'],a:1,ex:'Wie geht es dir? is a fixed phrase with the dative.'},
+{t:'mc',q:'Der Kuchen schmeckt ___ Kindern.',o:['die','den','dem'],a:1,ex:'Plural dative: den + noun + n → den Kindern.'}
+]},
+{id:'praep',n:'Präpositionen',en:'Prepositions',ic:'📍',book:'A2 core · by 31 March',
+rule:`<table><tr><th>Always Akkusativ</th><th>Always Dativ</th><th>Wo? Dativ · Wohin? Akkusativ</th></tr>
+<tr><td><b>für, ohne, durch, gegen, um</b></td><td><b>aus, bei, mit, nach, seit, von, zu</b></td><td><b>in, an, auf, über, unter, vor, hinter, neben, zwischen</b></td></tr></table>
+<p><b>Short forms:</b> zu dem = <b class="end">zum</b> · zu der = <b class="end">zur</b> · in dem = <b class="end">im</b> · in das = <b class="end">ins</b> · an dem = <b class="end">am</b> · bei dem = <b class="end">beim</b> · von dem = <b class="end">vom</b></p>
+<p><b>Wo?</b> (where, no movement) → Dativ: <i>Ich bin <b>im</b> Kino.</i><br><b>Wohin?</b> (moving to) → Akkusativ: <i>Ich gehe <b>ins</b> Kino.</i></p>
+<p>⚠ <b>nach Hause</b> (going home) · <b>zu Hause</b> (at home).</p>`,
+ex:['Ich fahre mit dem Bus.','Ich gehe heute zum Arzt.','Wir gehen ins Kino.','Ich bin zu Hause.'],
+d:[
+{t:'mc',q:'Ich fahre mit ___ Bus.',o:['der','den','dem'],a:2,ex:'mit + dative: der Bus → dem Bus.'},
+{t:'mc',q:'Das Geschenk ist für ___ Mutter.',o:['mein','meine','meiner'],a:1,ex:'für + accusative; feminine doesn\'t change: meine.'},
+{t:'mc',q:'Ich gehe heute ___ Arzt.',o:['zum','zur','zu'],a:0,ex:'zu + dem Arzt = zum Arzt.'},
+{t:'mc',q:'Sie wohnt seit ___ Jahr in Berlin.',o:['ein','einem','einen'],a:1,ex:'seit + dative: das Jahr → einem Jahr.'},
+{t:'mc',q:'Das Buch liegt auf ___ Tisch. (Wo?)',o:['den','dem','der'],a:1,ex:'Wo? → dative: dem Tisch.'},
+{t:'mc',q:'Ich lege das Buch auf ___ Tisch. (Wohin?)',o:['den','dem','der'],a:0,ex:'Wohin? (movement) → accusative: den Tisch.'},
+{t:'mc',q:'Wir gehen am Abend ___ Kino.',o:['im','ins','in'],a:1,ex:'Going there (Wohin?) → in das = ins.'},
+{t:'mc',q:'Ich bin gerade ___ Kino.',o:['im','ins','in den'],a:0,ex:'Being there (Wo?) → in dem = im.'},
+{t:'mc',q:'Ich komme ___ Indien.',o:['von','aus','nach'],a:1,ex:'Your country of origin: aus.'},
+{t:'mc',q:'Um 18 Uhr fahre ich ___ Hause.',o:['nach','zu','bei'],a:0,ex:'Going home = nach Hause.'},
+{t:'mc',q:'Heute Abend bin ich ___ Hause.',o:['nach','zu','bei'],a:1,ex:'At home = zu Hause.'}
+]},
+{id:'neben',n:'weil · dass · wenn',en:'Subordinate clauses',ic:'🔚',book:'A2 core · by 31 March',
+rule:`<p>After <b>weil</b> (because), <b>dass</b> (that) and <b>wenn</b> (if, when) the conjugated verb goes to the <b>end</b>. Always put a comma before them.</p>
+<table><tr><th>Main clause</th><th>Subordinate clause → verb at the end</th></tr>
+<tr><td>Ich komme nicht,</td><td>weil ich krank <b class="end">bin</b>.</td></tr>
+<tr><td>Ich glaube,</td><td>dass es morgen <b class="end">regnet</b>.</td></tr>
+<tr><td>Ich lerne Deutsch,</td><td>weil ich in Deutschland studieren <b class="end">möchte</b>.</td></tr></table>
+<p><b>denn</b> also means "because", but keeps normal word order: <i>…, denn ich <b>bin</b> krank.</i><br>If the wenn-clause comes first, the main clause starts with the verb: <i>Wenn ich Zeit habe, <b>lese</b> ich.</i></p>`,
+ex:['Ich komme nicht, weil ich krank bin.','Ich glaube, dass es morgen regnet.','Wenn ich Zeit habe, lese ich ein Buch.'],
+d:[
+{t:'order',q:'Ich komme nicht, weil …',w:['ich','bin','krank'],acc:['ich krank bin'],ex:'weil → verb at the end: ich krank bin.'},
+{t:'order',q:'Ich glaube, dass …',w:['morgen','regnet','es'],acc:['es morgen regnet'],ex:'dass → verb at the end.'},
+{t:'order',q:'Ich lerne Deutsch, weil …',w:['ich','möchte','in Deutschland','studieren'],acc:['ich in Deutschland studieren möchte'],ex:'With a modal, the modal comes last: studieren möchte.'},
+{t:'mc',q:'Ich bleibe zu Hause, weil ich müde ___.',o:['bin','ist','sein'],a:0,ex:'ich bin, at the end.'},
+{t:'mc',q:'Which sentence is correct?',o:['Ich weiß, dass du hast keine Zeit.','Ich weiß, dass du keine Zeit hast.','Ich weiß, dass hast du keine Zeit.'],a:1,ex:'dass → verb at the end.'},
+{t:'mc',q:'___ das Wetter schön ist, gehen wir in den Park.',o:['Wenn','Dass','Denn'],a:0,ex:'wenn = if/when.'},
+{t:'mc',q:'Ich komme nicht, ___ ich habe keine Zeit.',o:['weil','denn','dass'],a:1,ex:'The verb "habe" is in normal position 2, so it must be denn.'},
+{t:'order',q:'Wenn ich Zeit habe, …',w:['ich','lese','ein Buch'],acc:['lese ich ein Buch'],ex:'The wenn-clause takes position 1, so the main clause starts with the verb.'}
+]},
+{id:'komp',n:'Komparativ',en:'Comparing things',ic:'📏',book:'A2 core',
+rule:`<p><b>Comparative:</b> adjective + <b class="end">-er</b> + <b>als</b>. <b>Superlative:</b> <b>am</b> + adjective + <b class="end">-sten</b>. Short words often get an umlaut.</p>
+<table><tr><th></th><th>Komparativ</th><th>Superlativ</th></tr>
+<tr><td>klein</td><td>klein<b class="end">er</b></td><td>am klein<b class="end">sten</b></td></tr>
+<tr><td>groß</td><td>gr<b class="end">ö</b>ß<b class="end">er</b></td><td>am größten</td></tr>
+<tr><td>alt</td><td><b class="end">ä</b>lt<b class="end">er</b></td><td>am ältesten</td></tr>
+<tr><td>gut</td><td><b class="end">besser</b></td><td>am <b class="end">besten</b></td></tr>
+<tr><td>gern</td><td><b class="end">lieber</b></td><td>am <b class="end">liebsten</b></td></tr>
+<tr><td>viel</td><td><b class="end">mehr</b></td><td>am <b class="end">meisten</b></td></tr></table>
+<p>Different → <b>als</b>: <i>größer als ich</i>. The same → <b>so … wie</b>: <i>so groß wie ich</i>.</p>`,
+ex:['Mein Bruder ist älter als ich.','Ich trinke lieber Tee als Kaffee.','Am liebsten esse ich Pizza.','Ich bin so groß wie meine Schwester.'],
+d:[
+{t:'mc',q:'Berlin ist ___ als München. (groß)',o:['großer','größer','mehr groß'],a:1,ex:'groß → größer (umlaut + er).'},
+{t:'mc',q:'Mein Bruder ist älter ___ ich.',o:['als','wie','dann'],a:0,ex:'Comparative + als.'},
+{t:'mc',q:'Ich bin so groß ___ meine Schwester.',o:['als','wie','so'],a:1,ex:'so … wie = as … as.'},
+{t:'mc',q:'Ich trinke ___ Tee als Kaffee. (gern)',o:['gerner','lieber','mehr gern'],a:1,ex:'gern → lieber → am liebsten.'},
+{t:'mc',q:'Am ___ esse ich Pizza. (gern)',o:['liebsten','besten','meisten'],a:0,ex:'gern → am liebsten.'},
+{t:'mc',q:'Im Winter ist es ___ als im Sommer. (kalt)',o:['kalter','kälter','kältest'],a:1,ex:'kalt → kälter.'},
+{t:'mc',q:'Lisa singt gut, aber Anna singt ___.',o:['guter','besser','am besten'],a:1,ex:'gut → besser (comparing two people).'},
+{t:'type',q:'teuer → Das Hotel ist ___ als die Pension.',a:['teurer'],ex:'teuer drops the e: teurer.'}
+]}
+];
+
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let toastT;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2000)};
+
+/* ---------- state ---------- */
+const KEY='dp4:state';
+let S={theme:null,best:{},mis:{},sel:'wort'};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+try{if(!S.theme){const p1=JSON.parse(localStorage.getItem('dp1:state')||'{}');if(p1.theme)S.theme=p1.theme}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+if(!G.find(t=>t.id===S.sel))S.sel=G[0].id;
+
+/* ---------- theme ---------- */
+const SUN='<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+const MOON='<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
+const applyTheme=()=>{const light=S.theme?S.theme==='light':matchMedia('(prefers-color-scheme: light)').matches;document.body.classList.toggle('light',light);$('themeIco').innerHTML=light?MOON:SUN;document.querySelector('meta[name=theme-color]').content=light?'#f5f3ff':'#0e0b1a'};
+$('themeBtn').addEventListener('click',()=>{S.theme=document.body.classList.contains('light')?'dark':'light';save();applyTheme()});
+applyTheme();
+
+/* ---------- speech ---------- */
+let deVoice=null;
+const pickVoice=()=>{if(!('speechSynthesis' in window))return;const v=speechSynthesis.getVoices();deVoice=v.find(x=>/^de(-|_)DE/i.test(x.lang))||v.find(x=>/^de/i.test(x.lang))||null};
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+const speak=(txt,rate=.85)=>{if(!('speechSynthesis' in window))return toast('Speech not supported here');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='de-DE';if(deVoice)u.voice=deVoice;u.rate=rate;speechSynthesis.speak(u)};
+document.addEventListener('click',e=>{const b=e.target.closest('.say');if(b)speak(b.dataset.s||b.textContent)});
+
+/* ---------- topic map ---------- */
+const MAST=80;
+const renderMap=()=>{let m=0;
+  $('tmap').innerHTML=G.map((t,i)=>{const b=S.best[t.id]||0,ok=b>=MAST;if(ok)m++;
+    return `<button type="button" class="tc ${ok?'mast':''} ${S.sel===t.id?'sel':''}" data-t="${t.id}" aria-label="${esc(t.n)}: best ${b}%"><span class="ring" style="--p:${b}"><span>${ok?'':b+'%'}</span></span><span class="num">${String(i+1).padStart(2,'0')}</span><span class="ic">${t.ic}</span><b lang="de">${esc(t.n)}</b><span class="en">${esc(t.en)}</span><span class="phase">${esc(t.book)}</span></button>`}).join('');
+  $('overTxt').textContent=m+' / '+G.length;$('overBar').style.width=m/G.length*100+'%'};
+$('tmap').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;select(b.dataset.t);setTab('rule');$('studio').scrollIntoView()});
+
+/* ---------- studio ---------- */
+const topic=()=>G.find(t=>t.id===S.sel);
+const select=id=>{S.sel=id;save();const t=topic();$('stIc').textContent=t.ic;$('stH').textContent=t.n;$('stH').lang='de';$('stSub').textContent=t.en+' · best score '+(S.best[t.id]||0)+'%';
+  $('ruleBox').innerHTML=t.rule;$('exBox').innerHTML=t.ex.map(x=>`<button type="button" class="say">${esc(x)}</button>`).join('');
+  $('bookNote').innerHTML='📗 <b>In your plan:</b> '+esc(t.book)+'. Find this topic in <i>Complete German</i>, do the book exercises, then come back for the drill.';
+  renderMap();topicDrill=null;$('drillBox').innerHTML='';loadMap()};
+const tabs=['rule','drill','map'];
+const setTab=k=>{tabs.forEach(x=>{$('tab-'+x).setAttribute('aria-selected',x===k);$('p-'+x).hidden=x!==k});if(k==='drill'&&!topicDrill)startTopicDrill();if(k==='map')fitMap()};
+tabs.forEach(k=>$('tab-'+k).addEventListener('click',()=>setTab(k)));
+$('goDrill').addEventListener('click',()=>setTab('drill'));
+const idx=()=>G.findIndex(t=>t.id===S.sel);
+$('prevT').addEventListener('click',()=>{select(G[(idx()-1+G.length)%G.length].id);setTab('rule')});
+$('nextT').addEventListener('click',()=>{select(G[(idx()+1)%G.length].id);setTab('rule')});
+
+/* ---------- drill engine ---------- */
+const norm=s=>s.toLowerCase().replace(/[.,!?„“"]/g,'').replace(/\s+/g,' ').trim().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss');
+const mkey=(tid,i)=>tid+':'+i;
+const fill=q=>{if(!q.q.includes('___'))return q.o[q.a];const parts=q.o[q.a].split(' … ');let n=0;return q.q.replace(/\s*\([^)]*\)\s*$/,'').replace(/___/g,()=>{const p=parts[n++];return p&&p!=='–'?p:''}).replace(/\s+/g,' ').replace(/\s([.?!])/g,'$1').trim()};
+const logResult=(tid,i,ok)=>{const k=mkey(tid,i);if(!ok){const m=S.mis[k]||(S.mis[k]={c:0,ok:0});m.c++;m.ok=0}else if(S.mis[k]){S.mis[k].ok++;if(S.mis[k].ok>=2)delete S.mis[k]}save()};
+function Drill(box,items,onEnd){ /* items: [{tid,i,q}] */
+  let k=0,score=0,done=false;
+  const show=()=>{done=false;if(k>=items.length)return end();const {q}=items[k];
+    let body='';
+    if(q.t==='mc')body=`<div class="dq" lang="de">${fmtQ(q.q)}</div><div class="dopts">${shuffle(q.o.map((o,i)=>[o,i])).map(([o,i])=>`<button type="button" class="dopt" data-o="${i}" lang="de">${esc(o)}</button>`).join('')}</div>`;
+    else if(q.t==='order')body=`<div class="dq">${esc(q.q)}</div><div class="zone" data-z></div><div class="pool" lang="de">${shuffle(q.w.map((w,i)=>[w,i])).map(([w,i])=>`<button type="button" class="chip" data-c="${i}">${esc(w)}</button>`).join('')}</div><div class="dact"><button class="btn pri" type="button" data-check>Check</button><button class="btn" type="button" data-reset>↺ Reset</button></div>`;
+    else body=`<div class="dq" lang="de">${fmtQ(q.q)}</div><form class="tin" data-f><label class="sr" for="tin${k}">Answer</label><input id="tin${k}" lang="de" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="…"><button class="btn pri" type="submit">Check</button></form><div class="uml">${['ä','ö','ü','ß'].map(c=>`<button type="button" data-u="${c}">${c}</button>`).join('')}</div>`;
+    box.innerHTML=`<div class="dh"><span class="mono tiny">${k+1} / ${items.length}${items[k].label?' · '+esc(items[k].label):''}</span><span class="mono tiny">✓ ${score}</span></div><div class="dprog"><i style="width:${k/items.length*100}%"></i></div>${body}<div class="dexp" data-x></div><div class="dact" data-next hidden><button class="btn pri" type="button" data-go>Next →</button></div>`};
+  const fmtQ=s=>esc(s).replace(/___/g,'<span class="gap">&nbsp;</span>');
+  const resolve=(ok,correctText,spoken)=>{done=true;const {tid,i,q}=items[k];if(ok)score++;logResult(tid,i,ok);
+    const x=box.querySelector('[data-x]');x.className='dexp on '+(ok?'ok':'no');x.innerHTML=(ok?'<b>✓ Richtig!</b> ':'<b>✗ Not quite.</b> ')+(correctText?`<span lang="de">Answer: <b>${esc(correctText)}</b></span><br>`:'')+esc(q.ex);
+    if(correctText&&!spoken)speak(correctText);
+    box.querySelector('[data-next]').hidden=false;const g=box.querySelector('[data-go]');g.textContent=k===items.length-1?'See result':'Next →';g.focus()};
+  const end=()=>{const pct=Math.round(score/items.length*100);onEnd&&onEnd(pct,score);
+    box.innerHTML=`<div class="dend"><b>${pct}%</b><p>${score} of ${items.length} right. ${pct>=MAST?'Super! 🌟':pct>=50?'Gut. Read the rule once more and go again.':'Read the rule tab again slowly. You\'ll get there.'}</p><div class="dact" style="justify-content:center"><button class="btn pri" type="button" data-again>↻ Again</button></div></div>`};
+  box.onclick=e=>{const t=e.target;
+    if(t.closest('[data-again]'))return onAgain();
+    if(t.closest('[data-go]')){k++;return show()}
+    if(done)return;const q=items[k]&&items[k].q;if(!q)return;
+    const o=t.closest('[data-o]');if(o&&q.t==='mc'){const ok=+o.dataset.o===q.a;box.querySelectorAll('[data-o]').forEach(b=>{b.disabled=true;if(+b.dataset.o===q.a)b.classList.add('ok');else if(b===o)b.classList.add('no')});
+      const full=fill(q);speak(full);return resolve(ok,ok?'':full,true)}
+    const c=t.closest('[data-c]');if(c&&q.t==='order'){const z=box.querySelector('[data-z]');(c.parentElement===z?box.querySelector('.pool'):z).appendChild(c);return}
+    if(t.closest('[data-reset]')){const p=box.querySelector('.pool');box.querySelectorAll('[data-z] .chip').forEach(ch=>p.appendChild(ch));return}
+    if(t.closest('[data-check]')&&q.t==='order'){const z=box.querySelector('[data-z]');const ans=[...z.children].map(ch=>ch.textContent).join(' ');if(!ans)return;
+      const ok=q.acc.some(a=>norm(a)===norm(ans));z.classList.add(ok?'ok':'no');box.querySelectorAll('.chip').forEach(ch=>ch.disabled=true);box.querySelector('[data-check]').disabled=true;box.querySelector('[data-reset]').disabled=true;
+      const sent=a=>{const t=/[?.!]$/.test(a)?a:a+'.';return q.q.endsWith('…')?q.q.replace('…',t):t};speak(sent(ok?(q.acc.find(a=>norm(a)===norm(ans))||ans):q.acc[0]));return resolve(ok,ok?'':sent(q.acc[0]),true)}
+    const u=t.closest('[data-u]');if(u){const i=box.querySelector('input');const s=i.selectionStart??i.value.length;i.value=i.value.slice(0,s)+u.dataset.u+i.value.slice(i.selectionEnd??s);i.focus();i.setSelectionRange(s+1,s+1)}};
+  box.onsubmit=e=>{e.preventDefault();if(done)return;const q=items[k].q;const v=box.querySelector('input').value;if(!v.trim())return;const ok=q.a.some(a=>norm(a)===norm(v));box.querySelector('input').readOnly=true;resolve(ok,ok?'':q.a[0])};
+  let onAgain=()=>{};
+  this.onAgain=f=>{onAgain=f};
+  show()}
+let topicDrill=null;
+const startTopicDrill=()=>{const t=topic();const items=shuffle(t.d.map((q,i)=>({tid:t.id,i,q})));
+  topicDrill=new Drill($('drillBox'),items,pct=>{if(pct>(S.best[t.id]||0)){S.best[t.id]=pct;save();if(pct>=MAST)toast('Mastered: '+t.n+' ✓')}renderMap();$('stSub').textContent=t.en+' · best score '+(S.best[t.id]||0)+'%';renderMis()});
+  topicDrill.onAgain(startTopicDrill)};
+const startMix=(fromMistakes)=>{let pool=[];G.forEach(t=>t.d.forEach((q,i)=>{if(!fromMistakes||S.mis[mkey(t.id,i)])pool.push({tid:t.id,i,q,label:t.n})}));
+  if(!pool.length){$('mixBox').innerHTML='<p class="muted">No mistakes to practise. 🎉</p>';return}
+  const d=new Drill($('mixBox'),shuffle(pool).slice(0,15),()=>renderMis());d.onAgain(()=>startMix(fromMistakes))};
+$('mixGo').addEventListener('click',()=>startMix(false));
+$('misGo').addEventListener('click',()=>{startMix(true);$('mix').scrollIntoView()});
+
+/* ---------- mistakes ---------- */
+const answerOf=q=>q.t==='mc'?q.o[q.a]:q.t==='order'?q.acc[0]:q.a[0];
+const renderMis=()=>{const list=Object.entries(S.mis).map(([k,v])=>{const[tid,i]=k.split(':');const t=G.find(x=>x.id===tid);const q=t&&t.d[+i];return q?{t,q,v}:null}).filter(Boolean).sort((a,b)=>b.v.c-a.v.c);
+  $('mlist').innerHTML=list.length?list.map(({t,q,v})=>`<div class="mi"><div class="t"><span>${t.ic} ${esc(t.n)}</span><span>×${v.c} · ${v.ok}/2</span></div><div class="q" lang="de">${esc(q.q)}</div><div class="a" lang="de">→ ${esc(answerOf(q))}</div><div class="x">${esc(q.ex)}</div></div>`).join(''):'<p class="muted">No mistakes saved. Either you\'re perfect or you haven\'t started yet. 😉</p>'};
+
+/* ---------- mind map canvas ---------- */
+let dbp=null;
+const db=()=>dbp||(dbp=new Promise((res,rej)=>{if(!window.indexedDB)return rej();const r=indexedDB.open('dp4',1);r.onupgradeneeded=()=>r.result.createObjectStore('maps');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
+const idb=async(mode,fn)=>{try{const d=await db();return await new Promise((res,rej)=>{const t=d.transaction('maps',mode),s=t.objectStore('maps');let out;const q=fn(s);if(q)q.onsuccess=()=>{out=q.result};t.oncomplete=()=>res(out);t.onerror=()=>rej(t.error)})}catch(e){return null}};
+const cv=$('mcv'),ctx=cv.getContext('2d'),W=1600,H=1100;let pen='ink',down=false,last=null,undo=[],saveT,gridOn=true;
+const col=()=>{const cs=getComputedStyle(document.body);return{ink:cs.getPropertyValue('--pu'),der:cs.getPropertyValue('--der'),die:cs.getPropertyValue('--die'),das:cs.getPropertyValue('--das'),hl:'rgba(250,204,21,.38)'}[pen]};
+const pos=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height,p:e.pointerType==='pen'&&e.pressure?e.pressure:.5}};
+const wid=p=>{const b=+$('penSize').value*2;return pen==='hl'?b*4:pen==='eraser'?b*5:b*(.55+p.p*.9)};
+const stroke=(a,b)=>{ctx.globalCompositeOperation=pen==='eraser'?'destination-out':pen==='hl'?'multiply':'source-over';ctx.strokeStyle=pen==='eraser'?'#000':col();ctx.lineCap=ctx.lineJoin='round';ctx.lineWidth=wid(b);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x+.01,b.y);ctx.stroke()};
+cv.addEventListener('pointerdown',e=>{if(e.button>0)return;e.preventDefault();cv.setPointerCapture(e.pointerId);undo.push(ctx.getImageData(0,0,W,H));if(undo.length>20)undo.shift();down=true;last=pos(e);stroke(last,last)});
+cv.addEventListener('pointermove',e=>{if(!down)return;e.preventDefault();(e.getCoalescedEvents?e.getCoalescedEvents():[e]).forEach(ev=>{const p=pos(ev);stroke(last,p);last=p})});
+const up=()=>{if(!down)return;down=false;clearTimeout(saveT);saveT=setTimeout(saveMap,500)};
+['pointerup','pointercancel','pointerleave'].forEach(t=>cv.addEventListener(t,up));
+document.querySelectorAll('[data-pen]').forEach(b=>b.addEventListener('click',()=>{pen=b.dataset.pen;document.querySelectorAll('[data-pen]').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+$('mUndo').addEventListener('click',()=>{if(undo.length){ctx.putImageData(undo.pop(),0,0);saveMap()}});
+let clr=0;$('mClear').addEventListener('click',()=>{if(!clr){clr=1;$('mClear').textContent='Tap again';setTimeout(()=>{clr=0;$('mClear').textContent='Clear'},2500);return}clr=0;$('mClear').textContent='Clear';undo.push(ctx.getImageData(0,0,W,H));ctx.clearRect(0,0,W,H);saveMap()});
+$('mGrid').addEventListener('click',()=>{gridOn=!gridOn;$('mpaper').classList.toggle('grid',gridOn);$('mGrid').textContent=gridOn?'Grid':'Blank'});
+$('mSave').addEventListener('click',()=>{const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(cv,0,0);const a=document.createElement('a');a.download='mindmap-'+S.sel+'.png';a.href=c.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove()});
+const blank=()=>{const d=ctx.getImageData(0,0,W,H).data;for(let i=3;i<d.length;i+=64)if(d[i])return false;return true};
+const saveMap=async()=>{const id=S.sel;if(blank())await idb('readwrite',s=>s.delete(id));else await idb('readwrite',s=>s.put(cv.toDataURL('image/png'),id));$('mStat').textContent='Saved ✓ ('+topic().n+')'};
+const loadMap=async()=>{undo=[];ctx.clearRect(0,0,W,H);$('mStat').textContent='';const id=S.sel;const url=await idb('readonly',s=>s.get(id));if(url&&id===S.sel){const im=new Image();im.onload=()=>{ctx.globalCompositeOperation='source-over';ctx.drawImage(im,0,0,W,H)};im.src=url}};
+const fitMap=()=>{};
+
+/* ---------- backup ---------- */
+const allMaps=async()=>{const out={};try{const d=await db();await new Promise(res=>{const c=d.transaction('maps').objectStore('maps').openCursor();c.onsuccess=()=>{const x=c.result;if(x){out[x.key]=x.value;x.continue()}else res()};c.onerror=res})}catch(e){}return out};
+$('exportBtn').addEventListener('click',async()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'deutschplan-grammar',v:1,state:S,maps:await allMaps()})],{type:'application/json'}));a.download='deutschplan-grammar-backup.json';document.body.appendChild(a);a.click();a.remove();$('bkMsg').textContent='Backup downloaded ✓'});
+$('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(d.app!=='deutschplan-grammar')throw 0;S=Object.assign({theme:null,best:{},mis:{},sel:'wort'},d.state);save();
+  for(const[k,v]of Object.entries(d.maps||{}))if(typeof v==='string'&&v.startsWith('data:image/'))await idb('readwrite',s=>s.put(v,k));applyTheme();select(S.sel);renderMis();$('bkMsg').textContent='Restored ✓'}catch(err){$('bkMsg').textContent='That is not a grammar backup file.'}e.target.value=''});
+
+/* nav highlight */
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+['map','studio','mix','mistakes','backup'].forEach(id=>io.observe($(id)));
+
+select(S.sel);renderMis();
+}
+</script>
+</body>
+</html>

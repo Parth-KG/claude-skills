@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mein Deutschplan · A2 exam guide</title>
+<meta name="description" content="Interactive guide to the Goethe-Zertifikat A2: every part of Lesen, Hören, Schreiben and Sprechen, timers, score calculator, speaking practice and quiz.">
+<meta name="theme-color" content="#0e0b1a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+body{
+  --bg:#0e0b1a; --bg2:#141029; --panel:#1a1533; --panel2:#231c42; --ink:#eeebff; --dim:#b3abd6; --faint:#7d76a6;
+  --line:rgba(185,170,255,.12); --line2:rgba(185,170,255,.22);
+  --pu:#a78bfa; --pu2:#c4b5fd; --bl:#6ea8ff; --bl2:#9cc3ff; --ok:#4ade80; --warn:#fbbf24; --bad:#f87171;
+  --der:#38bdf8; --die:#fb7185; --das:#4ade80;
+  --grad:linear-gradient(135deg,#8b5cf6,#3b82f6); --shadow:0 10px 30px rgba(0,0,0,.35);
+  --disp:'Sora','Segoe UI',system-ui,sans-serif; --sans:'Inter','Segoe UI',system-ui,-apple-system,Roboto,sans-serif; --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+  --r:16px;
+}
+body.light{
+  --bg:#f5f3ff; --bg2:#ede9fe; --panel:#ffffff; --panel2:#f3f0ff; --ink:#1c1535; --dim:#4b4370; --faint:#7a729c;
+  --line:rgba(60,40,140,.12); --line2:rgba(60,40,140,.22);
+  --pu:#6d28d9; --pu2:#7c3aed; --bl:#2563eb; --bl2:#1d4ed8; --ok:#15803d; --warn:#b45309; --bad:#dc2626;
+  --der:#0284c7; --die:#e11d48; --das:#16a34a; --shadow:0 8px 24px rgba(60,40,140,.10);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;
+  background-image:radial-gradient(900px 500px at 100% -10%,rgba(139,92,246,.16),transparent 60%),radial-gradient(700px 400px at -10% 20%,rgba(59,130,246,.12),transparent 60%);background-attachment:fixed}
+h1,h2,h3{font-family:var(--disp);line-height:1.1;margin:0}
+h2{font-size:clamp(24px,3.4vw,32px)}
+h3{font-size:18px}
+p{margin:.4em 0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--bl);outline-offset:2px;border-radius:8px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--pu);color:#fff;padding:8px 14px;border-radius:8px;z-index:99}
+.skip:focus{left:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line2);background:var(--panel2);font-weight:600;font-size:15px;transition:transform .12s,background .2s}
+.btn:hover{background:var(--bg2)}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--grad);color:#fff;border:0}
+.btn.sm{min-height:38px;padding:0 12px;font-size:14px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.muted{color:var(--dim)}
+.tiny{font-size:13px;color:var(--faint)}
+.mono{font-family:var(--mono)}
+section{padding:34px 0 8px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.sec-head p{margin:6px 0 0;color:var(--dim);max-width:62ch}
+.kick{font:600 13px var(--mono);color:var(--pu2);letter-spacing:.02em}
+.grid2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(30px);background:var(--panel2);border:1px solid var(--line2);padding:12px 18px;border-radius:12px;box-shadow:var(--shadow);opacity:0;transition:.25s;z-index:80;font-weight:600}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#overview">Skip to content</a>
+
+<!-- ============ TOP BAR ============ -->
+<style>
+.top{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font:700 17px var(--disp);white-space:nowrap}
+.flag{width:26px;height:26px;border-radius:8px;background:var(--grad);display:grid;place-items:center;color:#fff;font-size:13px;font-weight:800}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;color:var(--dim);font-weight:600;font-size:14px;padding:8px 12px;border-radius:999px}
+.nav a:hover,.nav a.on{color:var(--ink);background:var(--panel2)}
+.theme{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--panel2);display:grid;place-items:center}
+.theme svg{width:20px;height:20px}
+@media(max-width:560px){.brand span:last-child{display:none}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="flag" aria-hidden="true">A2</span><span>Prüfungsguide</span></div>
+    <nav class="nav" aria-label="Sections">
+      <a href="#overview">Überblick</a><a href="#lesen">Lesen</a><a href="#hoeren">Hören</a><a href="#schreiben">Schreiben</a><a href="#sprechen">Sprechen</a><a href="#sim">Timer</a><a href="#calc">Punkte</a><a href="#quiz">Quiz</a><a href="#tag">Prüfungstag</a><a href="#res">Material</a>
+    </nav>
+    <button class="theme" id="themeBtn" type="button" aria-label="Switch light or dark theme"><svg id="themeIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></svg></button>
+  </div>
+</header>
+
+<main>
+<!-- ============ HERO + OVERVIEW ============ -->
+<style>
+.hero{padding:34px 0 0}
+.hero h1{font-size:clamp(34px,6vw,58px);letter-spacing:-.02em}
+.hero h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:clamp(17px,2vw,19px);color:var(--dim);max-width:60ch;margin-top:12px}
+.pts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
+@media(max-width:640px){.pts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mod{display:block;text-decoration:none;color:inherit;border-radius:var(--r);padding:16px;border:1px solid var(--line);background:var(--panel);position:relative;overflow:hidden;transition:transform .15s}
+.mod:hover{transform:translateY(-2px)}
+.mod::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--c)}
+.mod .ic{font-size:26px}
+.mod b{display:block;font:700 19px var(--disp);margin-top:4px}
+.mod .en{font-size:13px;color:var(--faint)}
+.mod .row{display:flex;justify-content:space-between;margin-top:10px;font:600 13px var(--mono);color:var(--dim)}
+.mod .prog{height:6px;border-radius:9px;background:var(--line2);margin-top:8px;overflow:hidden}
+.mod .prog i{display:block;height:100%;background:var(--c);width:0}
+.split{display:grid;grid-template-columns:3fr 1fr;gap:6px;margin-top:18px}
+.split div{border-radius:12px;padding:12px 14px;font-size:14px}
+.split .w{background:color-mix(in srgb,var(--pu) 18%,var(--panel));border:1px solid color-mix(in srgb,var(--pu) 40%,transparent)}
+.split .o{background:color-mix(in srgb,var(--bl) 18%,var(--panel));border:1px solid color-mix(in srgb,var(--bl) 40%,transparent)}
+.split b{font:800 22px var(--disp);display:block}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+@media(max-width:640px){.rules{grid-template-columns:minmax(0,1fr)}}
+.rules div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.rules b{font:800 28px var(--disp);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rules span{display:block;font-size:14px;color:var(--dim)}
+.grades{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.grades span{font:600 13px var(--mono);padding:6px 10px;border-radius:999px;background:var(--panel2);border:1px solid var(--line)}
+.flow{display:flex;gap:6px;align-items:stretch;flex-wrap:wrap;margin-top:12px}
+.flow div{flex:1 1 120px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
+.flow b{display:block;font:700 15px var(--disp)}
+.src{font-size:13px;color:var(--faint);margin-top:12px}
+.src a{color:var(--bl2)}
+</style>
+<section class="hero" id="overview" aria-labelledby="h1">
+  <div class="wrap">
+    <div class="kick">Goethe-Zertifikat A2 · für Erwachsene</div>
+    <h1 id="h1">Know the exam <span class="g">before</span> you sit it.</h1>
+    <p class="lead">Four modules, 100 points, no surprises. Tap a module to see every part, what it looks like, how to beat it, and tick it off once you've practised it.</p>
+    <div class="pts" id="modCards"></div>
+    <div class="split" aria-label="Points split">
+      <div class="w"><b>75 points · written</b>Lesen + Hören + Schreiben · 90 minutes in one go, no break</div>
+      <div class="o"><b>25 · oral</b>Sprechen · ~15 min in pairs</div>
+    </div>
+    <h3 style="margin-top:22px">To pass, you need all three</h3>
+    <div class="rules">
+      <div><b>60+</b><span>points overall (out of 100)</span></div>
+      <div><b>45+</b><span>points in the written part (out of 75)</span></div>
+      <div><b>15+</b><span>points in the oral part (out of 25)</span></div>
+    </div>
+    <div class="grades" aria-label="Grades"><span>90–100 sehr gut</span><span>80–89 gut</span><span>70–79 befriedigend</span><span>60–69 ausreichend</span><span>0–59 nicht bestanden</span></div>
+    <h3 style="margin-top:22px">How the day runs</h3>
+    <div class="flow">
+      <div><b>📖 Lesen</b>30 min · 20 questions</div>
+      <div><b>🎧 Hören</b>30 min · 20 questions</div>
+      <div><b>✍️ Schreiben</b>30 min · 2 texts</div>
+      <div><b>🗣️ Sprechen</b>~15 min · pair · usually separate slot</div>
+    </div>
+    <p class="src">Source: Goethe-Institut, A2 exam rules (Durchführungsbestimmungen, as of 1 Sept 2025) and the official A2 model exam. Rules can change, so check goethe.de before you book.</p>
+  </div>
+</section>
+
+<!-- ============ MODULE SECTIONS (shared styles) ============ -->
+<style>
+.teile{display:grid;gap:12px}
+.teil{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.teil.done{border-color:color-mix(in srgb,var(--ok) 55%,transparent)}
+.t-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px;width:100%;background:none;border:0;text-align:left}
+.t-num{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:800 15px var(--disp);background:color-mix(in srgb,var(--c) 22%,var(--panel2));color:var(--ink)}
+.t-head h3{font-size:17px}
+.t-head .s{font-size:13px;color:var(--faint)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.chip{font:600 12px var(--mono);padding:3px 8px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--dim)}
+.chip.hot{border-color:var(--warn);color:var(--warn)}
+.arrow{transition:transform .2s;color:var(--faint)}
+.teil.open .arrow{transform:rotate(90deg)}
+.t-body{display:none;padding:0 16px 16px 74px}
+@media(max-width:600px){.t-body{padding:0 16px 16px}}
+.teil.open .t-body{display:block}
+.t-body h4{margin:12px 0 4px;font-size:14px;color:var(--pu2)}
+body.light .t-body h4{color:var(--pu)}
+.t-body ul{margin:4px 0;padding-left:20px}
+.t-body li{margin:3px 0}
+.practised{display:flex;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-weight:600}
+.chk{appearance:none;width:30px;height:30px;border-radius:9px;border:2px solid var(--line2);display:grid;place-items:center;margin:0;cursor:pointer;background:var(--bg2);flex:none}
+.chk:checked{background:var(--ok);border-color:var(--ok)}
+.chk:checked::after{content:"✓";color:#06210f;font-weight:900;font-size:17px}
+.mock{border:1px dashed var(--line2);border-radius:12px;padding:12px;margin-top:8px;background:var(--bg2);font-size:15px}
+.mock .q{font-weight:600}
+.mock .opt{display:block;margin:2px 0;color:var(--dim)}
+.say{display:inline-flex;align-items:center;gap:6px;border:0;background:color-mix(in srgb,var(--bl) 16%,transparent);color:var(--ink);border-radius:8px;padding:3px 8px;font-weight:600;cursor:pointer}
+.say::before{content:"🔊";font-size:13px}
+.say:hover{background:color-mix(in srgb,var(--bl) 28%,transparent)}
+.mod-intro{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.mod-intro .stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.mod-intro .stat b{display:block;font:800 22px var(--disp)}
+.mod-intro .stat span{font-size:13px;color:var(--faint)}
+</style>
+
+<section id="lesen" aria-labelledby="lesenH" style="--c:var(--pu)">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="kick">Modul 1 · reading</div><h2 id="lesenH">📖 Lesen</h2><p>Short everyday texts. Every answer is in the text: the trick is finding it fast, not understanding every word.</p></div></div>
+    <div class="mod-intro"><div class="stat"><b>30 min</b><span>time</span></div><div class="stat"><b>4 Teile</b><span>parts</span></div><div class="stat"><b>20</b><span>questions · 1 point each</span></div><div class="stat"><b>×1.25</b><span>→ 25 points</span></div></div>
+    <div class="teile" data-mod="lesen"></div>
+  </div>
+</section>
+
+<section id="hoeren" aria-labelledby="hoerenH" style="--c:var(--bl)">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="kick">Modul 2 · listening</div><h2 id="hoerenH">🎧 Hören</h2><p>Announcements, phone messages, conversations and an interview. Watch out: <b>two parts are played only once</b>. Read the questions before each recording starts.</p></div></div>
+    <div class="mod-intro"><div class="stat"><b>30 min</b><span>time</span></div><div class="stat"><b>4 Teile</b><span>parts</span></div><div class="stat"><b>20</b><span>questions · 1 point each</span></div><div class="stat"><b>×1.25</b><span>→ 25 points</span></div></div>
+    <div class="teile" data-mod="hoeren"></div>
+  </div>
+</section>
+
+<section id="schreiben" aria-labelledby="schreibenH" style="--c:var(--die)">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="kick">Modul 3 · writing</div><h2 id="schreibenH">✍️ Schreiben</h2><p>Two short texts, written by hand straight onto the answer sheet. Each task gives you <b>three points to cover</b>. Covering all three matters more than fancy grammar.</p></div></div>
+    <div class="mod-intro"><div class="stat"><b>30 min</b><span>time</span></div><div class="stat"><b>2 Teile</b><span>SMS + e-mail</span></div><div class="stat"><b>20</b><span>raw points</span></div><div class="stat"><b>×1.25</b><span>→ 25 points</span></div></div>
+    <div class="teile" data-mod="schreiben"></div>
+  </div>
+</section>
+
+<section id="sprechen" aria-labelledby="sprechenH" style="--c:var(--das)">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="kick">Modul 4 · speaking</div><h2 id="sprechenH">🗣️ Sprechen</h2><p>You and a partner, two examiners, about 15 minutes. There is <b>no preparation time</b>, so the phrases have to be automatic. The practice tools below are made for that.</p></div></div>
+    <div class="mod-intro"><div class="stat"><b>~15 min</b><span>in pairs</span></div><div class="stat"><b>3 Teile</b><span>+ short intro</span></div><div class="stat"><b>0 min</b><span>preparation</span></div><div class="stat"><b>25</b><span>points</span></div></div>
+    <div class="teile" data-mod="sprechen"></div>
+  </div>
+</section>
+
+<!-- ============ SPEAKING PRACTICE ============ -->
+<style>
+.prac{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+@media(max-width:900px){.prac{grid-template-columns:minmax(0,1fr)}}
+.pcard{display:flex;flex-direction:column;gap:10px}
+.flip{perspective:900px;min-height:190px;cursor:pointer}
+.flip-in{position:relative;width:100%;min-height:190px;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:16px;display:flex;flex-direction:column;justify-content:center;gap:6px;border:1px solid var(--line2)}
+.face.front{background:linear-gradient(135deg,color-mix(in srgb,var(--das) 20%,var(--panel)),var(--panel))}
+.face.back{background:var(--panel2);transform:rotateY(180deg)}
+.face .lab{font:600 12px var(--mono);color:var(--faint)}
+.face .big{font:800 28px var(--disp)}
+.face .de{font:600 17px var(--disp)}
+.row-b{display:flex;gap:8px;flex-wrap:wrap}
+.kw{display:flex;gap:6px;flex-wrap:wrap}
+.kw span{background:var(--panel2);border:1px solid var(--line2);border-radius:999px;padding:4px 10px;font-weight:600;font-size:14px}
+.ring{--p:0;width:64px;height:64px;border-radius:50%;background:conic-gradient(var(--das) calc(var(--p)*1%),var(--line2) 0);display:grid;place-items:center;flex:none}
+.ring span{width:52px;height:52px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font:600 13px var(--mono)}
+.model{display:none;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:15px}
+.model.on{display:block}
+.clips{display:grid;gap:8px}
+.clips audio{width:100%;height:40px}
+.recdot{width:10px;height:10px;border-radius:50%;background:var(--bad);display:none;animation:blink 1s infinite}
+.recording .recdot{display:inline-block}
+@keyframes blink{50%{opacity:.25}}
+/* Teil 3 planner */
+.planner{margin-top:14px}
+.cals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.calcol h4{margin:0 0 6px;font-size:14px}
+.slot{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;align-items:center;min-height:40px;border-radius:10px;padding:4px 8px;margin-bottom:4px;border:1px solid var(--line);background:var(--bg2);font-size:14px;width:100%;text-align:left}
+.slot .h{font:600 13px var(--mono);color:var(--faint)}
+.slot.busy{background:color-mix(in srgb,var(--die) 14%,var(--panel))}
+.slot.free{color:var(--faint)}
+.slot.hidden-ev .ev{filter:blur(5px)}
+button.slot:hover{border-color:var(--pu)}
+.slot.pick-ok{background:color-mix(in srgb,var(--ok) 25%,var(--panel));border-color:var(--ok)}
+.slot.pick-no{background:color-mix(in srgb,var(--bad) 22%,var(--panel));border-color:var(--bad)}
+.dlg{display:grid;gap:6px;margin-top:12px}
+.dlg p{margin:0;padding:8px 12px;border-radius:12px;max-width:85%;font-size:15px}
+.dlg .a{background:color-mix(in srgb,var(--pu) 18%,var(--panel2))}
+.dlg .b{background:color-mix(in srgb,var(--bl) 18%,var(--panel2));justify-self:end}
+.phr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+@media(max-width:640px){.phr{grid-template-columns:minmax(0,1fr)}}
+.phr div{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px}
+.phr .en{display:block;color:var(--faint);font-size:13px}
+@media(max-width:560px){.cals{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="sprechen-ueben" aria-labelledby="spUH" style="--c:var(--das)">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="kick">Sprechen üben · practice tools</div><h2 id="spUH">Practise all three parts</h2><p>Use these with a partner (one reads the card, one answers) or alone with the recorder. Tap any German sentence to hear it.</p></div></div>
+    <div class="prac">
+      <div class="card pcard">
+        <h3>Teil 1 · Fragen zur Person</h3>
+        <p class="tiny">Turn a card. Ask a question with the word, then answer it. Tap the card to see an example.</p>
+        <div class="flip" id="t1card" role="button" tabindex="0" aria-label="Topic card, tap to flip">
+          <div class="flip-in">
+            <div class="face front"><span class="lab">Fragen zur Person</span><span class="big" lang="de" id="t1word">Hobby</span><span class="tiny">Ask a question with this word</span></div>
+            <div class="face back"><span class="lab">Example question</span><span class="de" lang="de" id="t1q"></span><span class="lab" style="margin-top:6px">Example answer</span><span class="de" lang="de" id="t1a"></span></div>
+          </div>
+        </div>
+        <div class="row-b"><button class="btn sm" type="button" id="t1next">↻ New card</button><button class="btn sm" type="button" id="t1hear">🔊 Hear example</button></div>
+        <p class="tiny">Use <b>du</b> with your partner, like the examples. Sie is fine too, as long as you stay consistent.</p>
+      </div>
+      <div class="card pcard">
+        <h3>Teil 2 · Von sich erzählen</h3>
+        <p class="tiny">Talk for about 1 minute about the question. Use every keyword.</p>
+        <div class="de" lang="de" style="font:700 19px var(--disp)" id="t2q"></div>
+        <div class="kw" lang="de" id="t2kw"></div>
+        <div class="row-b" style="align-items:center">
+          <div class="ring" id="t2ring"><span id="t2time">1:00</span></div>
+          <button class="btn sm pri" type="button" id="t2go">▶ 1-min talk</button>
+          <button class="btn sm" type="button" id="t2next">↻ New card</button>
+        </div>
+        <div class="row-b" id="recBox"><button class="btn sm" type="button" id="recBtn"><span class="recdot"></span><span id="recLab">● Record me</span></button><button class="btn sm" type="button" id="t2model">Model answer</button></div>
+        <div class="model" lang="de" id="t2ans"></div>
+        <div class="clips" id="clips"></div>
+        <p class="tiny" id="recMsg"></p>
+      </div>
+      <div class="card pcard">
+        <h3>Teil 3 · Phrases for planning</h3>
+        <p class="tiny">The phrases that carry Teil 3. Tap to hear, then say them back.</p>
+        <div class="phr" style="grid-template-columns:minmax(0,1fr)" id="t3phr"></div>
+      </div>
+    </div>
+
+    <div class="card planner">
+      <h3>Teil 3 · Find a free hour together</h3>
+      <p class="tiny" lang="de" style="font-size:15px;color:var(--ink)"><b>Aufgabe:</b> Ihr wollt am Samstag zusammen ein Geschenk für Anna kaufen. Wann habt ihr beide Zeit?</p>
+      <p class="tiny">This is your Saturday, and your partner's is hidden. Tap the hour you think works for both of you, then reveal the dialogue to hear how the conversation goes in German.</p>
+      <div class="cals">
+        <div class="calcol"><h4>Du · your calendar</h4><div id="calA"></div></div>
+        <div class="calcol"><h4>Partner · tap an hour where you're free</h4><div id="calB"></div></div>
+      </div>
+      <div class="row-b" style="margin-top:10px"><button class="btn sm" type="button" id="plNew">↻ New Saturday</button><button class="btn sm" type="button" id="plShow">Show partner's calendar</button><button class="btn sm pri" type="button" id="plDlg">Show the dialogue</button><button class="btn sm" type="button" id="plPlay">🔊 Play dialogue</button></div>
+      <p class="tiny" id="plMsg" aria-live="polite" style="margin-top:8px"></p>
+      <div class="dlg" lang="de" id="plDialog"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SIMULATOR ============ -->
+<style>
+.sim{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px}
+@media(max-width:860px){.sim{grid-template-columns:minmax(0,1fr)}}
+.clock{font:800 clamp(56px,10vw,96px)/1 var(--disp);letter-spacing:-.03em;text-align:center;margin:10px 0}
+.phase-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.phase-bar div{border-radius:10px;padding:8px;text-align:center;font-weight:600;font-size:14px;background:var(--panel2);border:1px solid var(--line);position:relative;overflow:hidden}
+.phase-bar div i{position:absolute;inset:auto 0 0 0;height:4px;background:var(--grad);width:0}
+.phase-bar div.on{border-color:var(--pu);color:var(--ink)}
+.modes{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.modes button[aria-pressed="true"]{background:var(--grad);color:#fff;border:0}
+.simbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.simlist{margin:6px 0;padding-left:20px;color:var(--dim)}
+.simlist li{margin:4px 0}
+</style>
+<section id="sim" aria-labelledby="simH">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="kick">Prüfungssimulation · from April</div><h2 id="simH">Exam timer</h2><p>Practise under real time. The full written run goes Lesen → Hören → Schreiben back to back (90 min) like on the day, and chimes at every switch.</p></div></div>
+    <div class="sim">
+      <div class="card">
+        <div class="modes" role="group" aria-label="Timer mode">
+          <button class="btn sm" type="button" data-mode="full" aria-pressed="true">Full written · 90 min</button>
+          <button class="btn sm" type="button" data-mode="lesen" aria-pressed="false">Lesen 30</button>
+          <button class="btn sm" type="button" data-mode="hoeren" aria-pressed="false">Hören 30</button>
+          <button class="btn sm" type="button" data-mode="schreiben" aria-pressed="false">Schreiben 30</button>
+        </div>
+        <div class="phase-bar" id="phaseBar"></div>
+        <div class="clock mono" id="clock" aria-live="off">90:00</div>
+        <p class="tiny" style="text-align:center" id="clockSub">Ready when you are.</p>
+        <div class="simbtns"><button class="btn pri" type="button" id="simGo">▶ Start</button><button class="btn" type="button" id="simReset">↺ Reset</button></div>
+      </div>
+      <div class="card">
+        <h3>Make it real</h3>
+        <ul class="simlist">
+          <li>Print the Goethe model exam, or open it on a second screen.</li>
+          <li>Phone on flight mode, no dictionary, no pausing.</li>
+          <li>In Hören, play the official audio straight through. It has the pauses built in.</li>
+          <li>Leave the last 3 minutes of Lesen and Hören for transferring answers to the answer sheet.</li>
+          <li>Afterwards, mark it with the answer key and log the scores in the tracker (page 1).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CALCULATOR ============ -->
+<style>
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
+.cin{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:10px;align-items:center;margin-bottom:10px}
+.cin label b{display:block}
+.cin label span{font-size:13px;color:var(--faint)}
+.cin input{min-height:48px;border-radius:12px;border:1px solid var(--line2);background:var(--bg2);padding:0 12px;font-size:18px;text-align:center;font-family:var(--mono)}
+.res{display:grid;gap:8px}
+.rrow{display:grid;grid-template-columns:110px minmax(0,1fr) 64px;gap:10px;align-items:center;font-size:14px}
+.rtrack{height:14px;border-radius:999px;background:var(--line2);position:relative}
+.rtrack i{display:block;height:100%;border-radius:999px;background:var(--grad)}
+.rtrack .mark{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);opacity:.6}
+.verdict{margin-top:14px;border-radius:14px;padding:16px;border:1px solid var(--line2);background:var(--bg2)}
+.verdict.pass{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--panel))}
+.verdict.fail{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--panel))}
+.verdict b.big{font:800 34px var(--disp);display:block}
+</style>
+<section id="calc" aria-labelledby="calcH">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="kick">Punkterechner · score calculator</div><h2 id="calcH">Did that mock pass?</h2><p>Type the raw scores from a practice exam. The calculator scales them the way Goethe does and checks all three pass rules.</p></div></div>
+    <div class="calc">
+      <div class="card">
+        <div class="cin"><label for="cL"><b>📖 Lesen</b><span>correct answers out of 20</span></label><input id="cL" type="number" min="0" max="20" inputmode="numeric" placeholder="0–20"></div>
+        <div class="cin"><label for="cH"><b>🎧 Hören</b><span>correct answers out of 20</span></label><input id="cH" type="number" min="0" max="20" inputmode="numeric" placeholder="0–20"></div>
+        <div class="cin"><label for="cS"><b>✍️ Schreiben</b><span>raw points out of 20 (ask a teacher or use the model answers)</span></label><input id="cS" type="number" min="0" max="20" inputmode="numeric" placeholder="0–20"></div>
+        <div class="cin"><label for="cP"><b>🗣️ Sprechen</b><span>points out of 25</span></label><input id="cP" type="number" min="0" max="25" inputmode="numeric" placeholder="0–25"></div>
+        <p class="tiny">Lesen, Hören and Schreiben are each multiplied by 1.25, so they're worth up to 25 points each.</p>
+      </div>
+      <div class="card">
+        <div class="res" id="cRes"></div>
+        <div class="verdict" id="cVerdict"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<style>
+.qz{max-width:760px}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.qprog{height:8px;background:var(--line2);border-radius:999px;overflow:hidden;margin-bottom:16px}
+.qprog i{display:block;height:100%;background:var(--grad);width:0;transition:width .3s}
+.qq{font:700 20px var(--disp);margin-bottom:14px}
+.qopts{display:grid;gap:8px}
+.qopt{text-align:left;min-height:50px;padding:10px 14px;border-radius:12px;border:1px solid var(--line2);background:var(--panel2);font-size:16px;font-weight:500}
+.qopt:hover:not([disabled]){border-color:var(--pu)}
+.qopt.ok{background:color-mix(in srgb,var(--ok) 22%,var(--panel));border-color:var(--ok)}
+.qopt.no{background:color-mix(in srgb,var(--bad) 18%,var(--panel));border-color:var(--bad)}
+.qexp{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--bg2);border-left:4px solid var(--pu);display:none}
+.qexp.on{display:block}
+</style>
+<section id="quiz" aria-labelledby="quizH">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="kick">Quiz · 10 questions</div><h2 id="quizH">Do you know the exam?</h2><p>Every question is about the real format. Get them all right and nothing on exam day will surprise you.</p></div></div>
+    <div class="card qz">
+      <div class="qhead"><span class="mono tiny" id="qNum">1 / 10</span><span class="mono tiny" id="qScore">Score 0</span></div>
+      <div class="qprog"><i id="qBar"></i></div>
+      <div id="qBody"></div>
+      <div class="row-b" style="margin-top:14px"><button class="btn pri" type="button" id="qNext" disabled>Next →</button><button class="btn" type="button" id="qRestart">↺ Restart</button></div>
+      <p class="tiny" id="qBest" style="margin-top:8px"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXAM DAY ============ -->
+<style>
+.tag{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:860px){.tag{grid-template-columns:minmax(0,1fr)}}
+.cl{display:grid;gap:4px}
+.cl label{display:flex;gap:12px;align-items:flex-start;padding:10px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.cl label:last-child{border-bottom:0}
+.warnbox{border-radius:14px;padding:14px 16px;border:1px solid var(--warn);background:color-mix(in srgb,var(--warn) 12%,var(--panel));margin-bottom:12px}
+</style>
+<section id="tag" aria-labelledby="tagH">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="kick">Anmeldung &amp; Prüfungstag</div><h2 id="tagH">Booking and exam day</h2></div></div>
+    <div class="tag">
+      <div class="card">
+        <h3>Booking at Max Mueller Bhavan</h3>
+        <div class="cl" id="clBook"></div>
+      </div>
+      <div class="card">
+        <div class="warnbox"><b>Passport only.</b> Since 1 Sept 2025, Goethe-Institut India accepts only a valid national passport, in the original, as ID. If you don't have one, apply now.</div>
+        <h3>The night before &amp; on the day</h3>
+        <div class="cl" id="clDay"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESOURCES + BACKUP ============ -->
+<style>
+.resg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:860px){.resg{grid-template-columns:minmax(0,1fr)}}
+.resg a{display:block;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;transition:border-color .2s}
+.resg a:hover{border-color:var(--pu)}
+.resg a b{display:block;font:700 16px var(--disp)}
+.resg a span{font-size:13px;color:var(--faint)}
+.bkrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+footer{padding:40px 0 60px;color:var(--faint);font-size:13px;text-align:center}
+</style>
+<section id="res" aria-labelledby="resH">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="kick">Offizielles Material · free</div><h2 id="resH">The official practice material</h2><p>All free from the Goethe-Institut. These are the real exam format, so they're better than any app for April–June.</p></div></div>
+    <div class="resg">
+      <a href="https://www.goethe.de/pro/relaunch/prf/materialien/A2/A2_Modellsatz_Erwachsene.pdf" target="_blank" rel="noopener"><b>📄 Model exam 1</b><span>Complete A2 exam with answer key (PDF)</span></a>
+      <a href="https://goethemp4s.akamaized.net/resources/files/mp475/pruefungstraining_1_hoeren_a2_erwachsene-v2.mp4" target="_blank" rel="noopener"><b>🎧 Model exam 1 · audio</b><span>Hören recording for exam 1</span></a>
+      <a href="https://www.goethe.de/pro/relaunch/prf/materialien/A2/A2_Uebungssatz_Erwachsene.pdf" target="_blank" rel="noopener"><b>📄 Practice exam 2</b><span>A second full set (PDF)</span></a>
+      <a href="https://goethemp4s.akamaized.net/resources/files/mp310/pruefungstraining_2_hoeren_a2_erwachsene-v7.mp3" target="_blank" rel="noopener"><b>🎧 Practice exam 2 · audio</b><span>Hören recording for exam 2 (MP3)</span></a>
+      <a href="https://bfu.goethe.de/a2_mod_2MX5/" target="_blank" rel="noopener"><b>💻 Online exam training</b><span>Click-through version that marks answers right or wrong</span></a>
+      <a href="https://www.goethe.de/pro/relaunch/prf/en/Goethe-Zertifikat_A2_Wortliste.pdf" target="_blank" rel="noopener"><b>📚 A2 word list</b><span>The official vocabulary list (PDF)</span></a>
+      <a href="https://www.goethe.de/en/m/spr/prf/ueb/pa2.html" target="_blank" rel="noopener"><b>🎬 All training material</b><span>Goethe's A2 page, including the speaking sample video</span></a>
+      <a href="https://www.goethe.de/ins/in/en/m/sta/new/prf/gzsd2/inf.html" target="_blank" rel="noopener"><b>🇮🇳 A2 at Goethe India</b><span>Dates, fees and booking (only book through this site)</span></a>
+    </div>
+    <div class="card bkrow">
+      <div style="flex:1;min-width:220px"><b>Backup</b><p class="tiny">Your ticks, checklists and best quiz score live in this browser. Save a backup now and then.</p></div>
+      <button class="btn pri" type="button" id="exportBtn">⬇ Download backup</button>
+      <label class="btn" for="importFile">⬆ Restore</label><input type="file" id="importFile" accept=".json,application/json" class="sr">
+      <span class="tiny" id="bkMsg"></span>
+    </div>
+  </div>
+</section>
+</main>
+<footer>Mein Deutschplan · page 2 of 5 · A2 exam guide · Viel Erfolg! 🍀</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const pad2=n=>String(n).padStart(2,'0');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let toastT;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2200)};
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- state ---------- */
+const KEY='dp2:state';
+let S={theme:null,done:{},cl:{},best:0};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+/* share theme with page 1 if set there */
+try{if(!S.theme){const p1=JSON.parse(localStorage.getItem('dp1:state')||'{}');if(p1.theme)S.theme=p1.theme}}catch(e){}
+
+/* ---------- theme ---------- */
+const SUN='<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+const MOON='<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
+const applyTheme=()=>{const light=S.theme?S.theme==='light':matchMedia('(prefers-color-scheme: light)').matches;document.body.classList.toggle('light',light);$('themeIco').innerHTML=light?MOON:SUN;document.querySelector('meta[name=theme-color]').content=light?'#f5f3ff':'#0e0b1a'};
+$('themeBtn').addEventListener('click',()=>{S.theme=document.body.classList.contains('light')?'dark':'light';save();applyTheme()});
+applyTheme();
+
+/* ---------- speech ---------- */
+let deVoice=null;
+const pickVoice=()=>{if(!('speechSynthesis' in window))return;const v=speechSynthesis.getVoices();deVoice=v.find(x=>/^de(-|_)DE/i.test(x.lang))||v.find(x=>/^de/i.test(x.lang))||null};
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+const speak=(txt,rate=.9)=>new Promise(res=>{if(!('speechSynthesis' in window)){toast('Speech is not supported here');return res()}
+  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='de-DE';if(deVoice)u.voice=deVoice;u.rate=rate;u.onend=res;u.onerror=res;speechSynthesis.speak(u)});
+const speakQueue=async lines=>{for(const l of lines){await speak(l);await new Promise(r=>setTimeout(r,350))}};
+document.addEventListener('click',e=>{const b=e.target.closest('.say');if(b)speak(b.dataset.s||b.textContent)});
+const sayBtn=t=>`<button type="button" class="say" lang="de" data-s="${esc(t)}">${esc(t)}</button>`;
+
+/* ---------- module + Teil data (from the official A2 model exam) ---------- */
+const MODS=[
+{id:'lesen',n:'Lesen',en:'Reading',ic:'📖',c:'var(--pu)',min:'30 min',teile:[
+ {t:'Zeitungsartikel',en:'A short newspaper article',chips:['5 items','a / b / c'],
+  what:'A short magazine or newspaper article, for example a portrait of a person. You choose the correct ending for 5 statements about it.',
+  tips:['Read the 5 questions first, then the text: the questions follow the order of the text.','Names, numbers and times are often traps. Check exactly who did what.','Don\'t stop on unknown words. Ask yourself whether you need that word to answer.'],
+  mock:{q:'Herr Kaya arbeitet …',o:['a) seit zehn Jahren als Koch.','b) in einem Café in Berlin.','c) am Wochenende im Fernsehen.']}},
+ {t:'Informationstafel',en:'An information board or directory',chips:['5 items','a / b / c'],
+  what:'A list such as a department-store floor guide. For 5 situations ("You want to buy a lamp. Where do you go?") you pick the floor. One option is often "anderer Stock" (another floor).',
+  tips:['Don\'t read the whole board. Scan for the key word from the situation, or its category (Lampe → Wohnen/Licht).','"Anderer Stock" is a real answer. Choose it when none of the three options fits.'],
+  mock:{q:'Sie möchten ein Geschenk für ein Baby kaufen.',o:['a) Erdgeschoss','b) 2. Stock','c) anderer Stock']}},
+ {t:'E-Mail',en:'A personal e-mail',chips:['5 items','a / b / c'],
+  what:'A friend writes about her life: a new city, work, a flat, plans. You answer 5 multiple-choice questions.',
+  tips:['Look out for time words: früher (before), jetzt (now), bald (soon). Questions often test what is true now.','Negation changes everything: nicht, kein, noch nicht.'],
+  mock:{q:'Gülcan wohnt jetzt …',o:['a) bei ihren Eltern.','b) in einer WG.','c) allein in einer kleinen Wohnung.']}},
+ {t:'Anzeigen zuordnen',en:'Matching ads to people',chips:['5 items','matching','one ad = X'],
+  what:'Six people need something (a restaurant, a course, a flat) and there are six short ads. Match each person to an ad. One person has no matching ad, so you write X.',
+  tips:['Underline the one must-have detail for each person (open on Sunday, vegetarian, near the station).','Expect one X. If an ad only half fits, it\'s probably the trap.'],
+  mock:{q:'Sie möchten am Sonntagabend mit Kindern essen gehen.',o:['Anzeige a–f … or X']}}
+ ]},
+{id:'hoeren',n:'Hören',en:'Listening',ic:'🎧',c:'var(--bl)',min:'30 min',teile:[
+ {t:'Ansagen & Nachrichten',en:'Short announcements and phone messages',chips:['5 items','a / b / c','heard twice'],
+  what:'Five short texts: a radio announcement, a message on an answering machine, an announcement at the station. One question each.',
+  tips:['Before each text, read its question and underline what you need: Wann? Wo? Wie viel?','First listen: pick an answer. Second listen: check it.','Times and numbers are often said twice with a change ("nicht um 3, sondern um 4"). The second one counts.'],
+  mock:{q:'Wann beginnt der Kurs?',o:['a) Um 17 Uhr.','b) Um 18 Uhr.','c) Um 19 Uhr.']}},
+ {t:'Gespräch · Zuordnung',en:'One conversation, matching to days',chips:['5 items','matching pictures','heard ONCE'],hot:true,
+  what:'Two people talk about their plans for the week. You match a picture (activity) to each day. Each letter is used once.',
+  tips:['Played only once, so look at all the pictures first and say their German words in your head.','Write the day next to the picture as you hear it, and tidy up afterwards.','Cross out pictures as you use them, so the last answers get easier.'],
+  mock:{q:'Was macht Lisa am Dienstag?',o:['Pictures a–i: Kino, Sport, Oma besuchen, …']}},
+ {t:'Kurze Gespräche',en:'Five short conversations',chips:['5 items','picture a / b / c','heard ONCE'],hot:true,
+  what:'Five mini-dialogues (shopping, the doctor, directions). For each you choose one of three pictures.',
+  tips:['Also played only once. Look at the three pictures before it starts: what is different between them?','All three pictures are usually mentioned. Listen for the one they actually choose or need.'],
+  mock:{q:'Was kauft die Frau?',o:['a) 🍎 Äpfel','b) 🍌 Bananen','c) 🍊 Orangen']}},
+ {t:'Interview · Ja / Nein',en:'Radio interview, yes or no',chips:['5 items','ja / nein','heard twice'],
+  what:'A longer radio interview, for example with a young athlete. You decide whether 5 statements are true (ja) or not (nein).',
+  tips:['Statements follow the order of the interview.','Watch the details: a word like "immer", "nie" or "nur" in a statement usually makes it nein.'],
+  mock:{q:'Max trainiert jeden Tag.',o:['Ja','Nein']}}
+ ]},
+{id:'schreiben',n:'Schreiben',en:'Writing',ic:'✍️',c:'var(--die)',min:'30 min',teile:[
+ {t:'SMS · 20–30 Wörter',en:'A short text message to a friend',chips:['20–30 words','3 points','informal: du'],
+  what:'You write a text message to a friend. The task gives you three things to say, for example: say sorry that you\'re late, give the reason, suggest a new time and place.',
+  tips:['Cover all three points, one or two sentences each. This counts more than anything else.','Informal: Hallo / Liebe … · du · Viele Grüße / Bis bald.','Under about half the word count, or off-topic, scores very low. Over is fine, within reason.'],
+  model:['Hallo Ekaterini,','es tut mir leid, ich komme heute zu spät.','Mein Bus hat Verspätung.','Können wir uns um 19 Uhr im Café am Markt treffen?','Bis gleich!','Deine Priya']},
+ {t:'E-Mail · 30–40 Wörter',en:'A semi-formal e-mail (e.g. to a boss or teacher)',chips:['30–40 words','3 points','formal: Sie'],
+  what:'You reply to an invitation or a message from someone like your boss, a teacher or a neighbour. Again, three points to cover.',
+  tips:['Formal: Sehr geehrter Herr … / Liebe Frau … · Sie · Viele Grüße / Mit freundlichen Grüßen.','Don\'t mix du and Sie in one text.','Answer each point in its own sentence, in the order given.'],
+  model:['Lieber Herr Lehmann,','vielen Dank für die Einladung zu Ihrem Geburtstag am Samstag.','Ich komme sehr gern.','Darf ich meinen Mann mitbringen? Er möchte Sie gern kennenlernen.','Können Sie mir bitte den Weg zu Ihrem Haus beschreiben?','Viele Grüße','Priya Sharma']}
+ ]},
+{id:'sprechen',n:'Sprechen',en:'Speaking',ic:'🗣️',c:'var(--das)',min:'~15 min',teile:[
+ {t:'Fragen zur Person',en:'Ask and answer questions with word cards',chips:['~3 min','4 cards each','interaction'],
+  what:'Each of you gets four cards with a topic word (Geburtstag, Wohnort, Beruf, Hobby…). You ask your partner a question with each word, then answer their four questions.',
+  tips:['Learn the W-questions: Wann? Wo? Was? Wie? Welche? Wie viele?','Answer in a full sentence, with one extra detail ("Ich wohne in Pune, mit meiner Familie.").','Practise with the card trainer below.'],
+  ex:['Wann hast du Geburtstag?','Ich habe im Mai Geburtstag.']},
+ {t:'Von sich erzählen',en:'Talk about yourself using a card',chips:['~3 min each','4 keywords','monologue'],
+  what:'You get a card with a question about your life ("Was machst du am Wochenende?") and four keyword prompts. You talk about it; the examiner may ask a follow-up.',
+  tips:['Use every keyword, in order: that\'s your structure.','Say 1–2 sentences per keyword. Add a weil-sentence for an easy bonus.','If you blank, say "Moment, ich überlege…" and keep going.'],
+  ex:['Am Wochenende treffe ich oft meine Freunde.','Wir gehen ins Kino, weil wir Filme lieben.']},
+ {t:'Etwas gemeinsam planen',en:'Plan something together using two calendars',chips:['~5 min','calendars','negotiation'],
+  what:'You and your partner each get a calendar for the same day with different appointments. You need to find a free time to do something together (e.g. buy a birthday present).',
+  tips:['Suggest, react, suggest again: "Hast du um 10 Uhr Zeit?" → "Nein, da …" → "Und um 14 Uhr?"','Give a reason when you say no: it shows grammar.','Close it clearly: "Gut, dann treffen wir uns um 14 Uhr."'],
+  ex:['Hast du am Samstag um zehn Uhr Zeit?','Nein, da habe ich einen Arzttermin. Und um zwei Uhr?']}
+ ]}
+];
+const totalTeile=m=>m.teile.length;
+const doneTeile=m=>m.teile.filter((_,i)=>S.done[m.id+i]).length;
+const renderModCards=()=>{$('modCards').innerHTML=MODS.map(m=>`<a class="mod" href="#${m.id}" style="--c:${m.c}"><span class="ic">${m.ic}</span><b>${m.n}</b><span class="en">${m.en} · ${m.min}</span><div class="row"><span>25 pts</span><span>${doneTeile(m)}/${totalTeile(m)} practised</span></div><div class="prog"><i style="width:${doneTeile(m)/totalTeile(m)*100}%"></i></div></a>`).join('')};
+const renderTeile=()=>{MODS.forEach(m=>{const box=document.querySelector(`.teile[data-mod="${m.id}"]`);const open=[...box.querySelectorAll('.teil.open')].map(x=>x.dataset.k);
+  box.innerHTML=m.teile.map((t,i)=>{const k=m.id+i,isOpen=open.includes(k);
+   const mock=t.mock?`<h4>Looks like this</h4><div class="mock" lang="de"><div class="q">${esc(t.mock.q)}</div>${t.mock.o.map(o=>`<span class="opt">${esc(o)}</span>`).join('')}</div><p class="tiny">Invented example in the exam's style.</p>`:'';
+   const model=t.model?`<h4>Model answer (tap a line to hear it)</h4><div class="mock">${t.model.map(l=>sayBtn(l)).join('<br>')}</div><p class="tiny">${t.model.join(' ').split(/\s+/).length} words in total · all three points covered.</p>`:'';
+   const ex=t.ex?`<h4>Sounds like this</h4><div class="mock">${t.ex.map(l=>sayBtn(l)).join('<br>')}</div>`:'';
+   return `<div class="teil ${S.done[k]?'done':''} ${isOpen?'open':''}" data-k="${k}" style="--c:${m.c}">
+    <button type="button" class="t-head" aria-expanded="${isOpen}"><span class="t-num">T${i+1}</span><span><h3>${esc(t.t)}</h3><span class="s">${esc(t.en)}</span><span class="chips">${t.chips.map(c=>`<span class="chip ${/ONCE/.test(c)?'hot':''}">${esc(c)}</span>`).join('')}</span></span><span class="arrow" aria-hidden="true">▶</span></button>
+    <div class="t-body"><h4>What you get</h4><p>${esc(t.what)}</p>${mock}${model}${ex}<h4>How to beat it</h4><ul>${t.tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+    <label class="practised"><input type="checkbox" class="chk" data-done="${k}" ${S.done[k]?'checked':''}> I've practised Teil ${i+1} with real exam material</label></div></div>`}).join('')})};
+document.addEventListener('click',e=>{const h=e.target.closest('.t-head');if(!h)return;const t=h.parentElement;t.classList.toggle('open');h.setAttribute('aria-expanded',t.classList.contains('open'))});
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.done;if(!k)return;S.done[k]=e.target.checked;save();e.target.closest('.teil').classList.toggle('done',e.target.checked);renderModCards();if(e.target.checked)toast('Teil abgehakt ✓')});
+
+/* ---------- Sprechen Teil 1 cards ---------- */
+const T1=[['Geburtstag','Wann hast du Geburtstag?','Ich habe im Mai Geburtstag.'],['Wohnort','Wo wohnst du?','Ich wohne in Pune, mit meiner Familie.'],['Beruf','Was bist du von Beruf?','Ich bin Studentin.'],['Hobby','Was ist dein Hobby?','Ich lese gern und ich koche gern.'],['Familie','Hast du Geschwister?','Ja, ich habe einen Bruder.'],['Sprachen','Welche Sprachen sprichst du?','Ich spreche Hindi, Englisch und ein bisschen Deutsch.'],['Essen','Was isst du gern?','Ich esse gern Pizza und Dal.'],['Reisen','Wohin reist du gern?','Ich reise gern ans Meer.'],['Wochenende','Was machst du am Wochenende?','Am Wochenende treffe ich Freunde.'],['Sport','Welchen Sport machst du?','Ich spiele Badminton.'],['Musik','Welche Musik hörst du gern?','Ich höre gern Popmusik.'],['Wohnung','Wie ist deine Wohnung?','Meine Wohnung ist klein, aber hell.'],['Freunde','Wie viele gute Freunde hast du?','Ich habe drei gute Freunde.'],['Frühstück','Was isst du zum Frühstück?','Ich esse Brot und trinke Tee.']];
+let t1i=0;
+const t1show=()=>{const c=T1[t1i];$('t1word').textContent=c[0];$('t1q').textContent=c[1];$('t1a').textContent=c[2];$('t1card').classList.remove('on')};
+$('t1card').addEventListener('click',()=>$('t1card').classList.toggle('on'));
+$('t1card').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('t1card').classList.toggle('on')}});
+$('t1next').addEventListener('click',()=>{let n;do n=Math.floor(Math.random()*T1.length);while(n===t1i);t1i=n;t1show()});
+$('t1hear').addEventListener('click',()=>speakQueue([T1[t1i][1],T1[t1i][2]]));
+t1i=Math.floor(Math.random()*T1.length);t1show();
+
+/* ---------- Sprechen Teil 2 cards ---------- */
+const T2=[
+{q:'Was machst du in deiner Freizeit?',k:['Sport','Freunde','Musik','Internet'],a:'In meiner Freizeit mache ich gern Sport. Zweimal pro Woche spiele ich Badminton. Am Wochenende treffe ich oft meine Freunde, wir gehen ins Café oder ins Kino. Abends höre ich gern Musik. Manchmal surfe ich auch im Internet, aber nicht so lange.'},
+{q:'Wie feierst du deinen Geburtstag?',k:['Wo?','Mit wem?','Essen','Geschenke'],a:'Meinen Geburtstag feiere ich meistens zu Hause. Ich feiere mit meiner Familie und mit zwei, drei Freundinnen. Meine Mutter kocht dann mein Lieblingsessen, und es gibt immer einen Kuchen. Geschenke bekomme ich auch, am liebsten Bücher.'},
+{q:'Wie kommst du zur Arbeit oder zur Uni?',k:['Bus / Bahn','Wie lange?','Wann?','Unterwegs'],a:'Ich fahre jeden Tag mit dem Bus zur Uni. Die Fahrt dauert ungefähr vierzig Minuten. Ich fahre um acht Uhr los. Im Bus höre ich Musik oder ich lerne deutsche Wörter mit dem Handy.'},
+{q:'Was isst du gern?',k:['Frühstück','Mittagessen','Kochen','Restaurant'],a:'Zum Frühstück esse ich meistens Toast und trinke Tee. Mittags esse ich gern Reis mit Gemüse. Ich koche nicht so oft, aber am Sonntag koche ich mit meiner Mutter. Manchmal gehen wir ins Restaurant, weil das Essen dort sehr lecker ist.'},
+{q:'Wie war dein letzter Urlaub?',k:['Wohin?','Mit wem?','Wetter','Was gemacht?'],a:'Im letzten Urlaub bin ich nach Goa gefahren. Ich war mit meiner Familie dort. Das Wetter war sehr schön und warm. Wir sind jeden Tag ans Meer gegangen und haben viel Fisch gegessen.'},
+{q:'Wie wohnst du?',k:['Haus / Wohnung','Zimmer','Nachbarn','Lieblingsort'],a:'Ich wohne mit meiner Familie in einer Wohnung. Die Wohnung hat drei Zimmer und einen Balkon. Unsere Nachbarn sind sehr nett. Mein Lieblingsort ist der Balkon, weil ich dort gern lese.'},
+{q:'Was machst du an einem normalen Tag?',k:['Aufstehen','Arbeit / Uni','Mittag','Abend'],a:'Ich stehe um halb sieben auf. Von neun bis vier Uhr bin ich an der Uni. Mittags esse ich mit meinen Freundinnen in der Mensa. Am Abend lerne ich eine halbe Stunde Deutsch und dann sehe ich fern.'}
+];
+let t2i=0,t2timer=null,t2left=60;
+const t2show=()=>{const c=T2[t2i];$('t2q').textContent=c.q;$('t2kw').innerHTML=c.k.map(x=>`<span>${esc(x)}</span>`).join('');$('t2ans').innerHTML=c.a.split(/(?<=[.!?])\s+/).map(sayBtn).join(' ');$('t2ans').classList.remove('on');$('t2model').textContent='Model answer';t2reset()};
+const t2reset=()=>{clearInterval(t2timer);t2timer=null;t2left=60;$('t2time').textContent='1:00';$('t2ring').style.setProperty('--p',0);$('t2go').textContent='▶ 1-min talk'};
+$('t2go').addEventListener('click',()=>{if(t2timer){t2reset();return}chimeInit();$('t2go').textContent='■ Stop';t2timer=setInterval(()=>{t2left--;$('t2time').textContent='0:'+pad2(Math.max(0,t2left));$('t2ring').style.setProperty('--p',(60-t2left)/60*100);if(t2left<=0){t2reset();chime();toast('Eine Minute! Super.')}},1000)});
+$('t2next').addEventListener('click',()=>{let n;do n=Math.floor(Math.random()*T2.length);while(n===t2i);t2i=n;t2show()});
+$('t2model').addEventListener('click',()=>{const on=$('t2ans').classList.toggle('on');$('t2model').textContent=on?'Hide model':'Model answer'});
+t2i=Math.floor(Math.random()*T2.length);t2show();
+
+/* recorder (kept for this session only) */
+let rec=null,chunks=[];
+const canRec=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
+if(!canRec){$('recBtn').disabled=true;$('recMsg').textContent='Recording needs Chrome on the tablet.'}
+$('recBtn').addEventListener('click',async()=>{if(rec&&rec.state==='recording'){rec.stop();return}
+  try{const st=await navigator.mediaDevices.getUserMedia({audio:true});rec=new MediaRecorder(st);chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+    rec.onstop=()=>{st.getTracks().forEach(t=>t.stop());$('recBox').classList.remove('recording');$('recLab').textContent='● Record me';const url=URL.createObjectURL(new Blob(chunks,{type:rec.mimeType||'audio/webm'}));
+      const d=document.createElement('div');d.innerHTML=`<span class="tiny">${esc(T2[t2i].q)}</span><audio controls src="${url}"></audio>`;$('clips').prepend(d)};
+    rec.start();$('recBox').classList.add('recording');$('recLab').textContent='■ Stop';$('recMsg').textContent='Recording… talk through all four keywords.'}
+  catch(e){$('recMsg').textContent='Microphone blocked. Allow it in Chrome (icon left of the address bar → Permissions).'}});
+
+/* Teil 3 phrases */
+const T3P=[['Wann hast du am Samstag Zeit?','When are you free on Saturday?'],['Hast du um zehn Uhr Zeit?','Are you free at ten?'],['Um zehn kann ich leider nicht.',"Unfortunately I can't at ten."],['Da muss ich arbeiten.','I have to work then.'],['Und wie ist es um zwei Uhr?','And what about two?'],['Ja, das passt mir gut.','Yes, that suits me.'],['Gut, dann treffen wir uns um zwei.',"Good, then we'll meet at two."],['Wo treffen wir uns?','Where shall we meet?'],['Was kaufen wir für Anna?','What shall we buy for Anna?']];
+$('t3phr').innerHTML=T3P.map(([d,e])=>`<div>${sayBtn(d)}<span class="en">${esc(e)}</span></div>`).join('');
+
+/* ---------- Teil 3 planner game ---------- */
+const EV=[['Deutschkurs','Da habe ich Deutschkurs.'],['Arzttermin','Da habe ich einen Arzttermin.'],['Fußball','Da spiele ich Fußball.'],['Einkaufen','Da gehe ich einkaufen.'],['Kino mit Tim','Da gehe ich mit Tim ins Kino.',[14,15,16,17,18,19]],['Wohnung putzen','Da putze ich die Wohnung.'],['Yoga','Da mache ich Yoga.'],['Schwimmen','Da gehe ich schwimmen.'],['Friseur','Da gehe ich zum Friseur.'],['Mama anrufen','Da rufe ich meine Mutter an.'],['Frühstück mit Oma','Da frühstücke ich mit meiner Oma.',[8,9,10]],['Hausaufgaben','Da mache ich Hausaufgaben.'],['Mittagessen mit Lisa','Da esse ich mit Lisa zu Mittag.',[12,13]],['Arbeiten','Da muss ich arbeiten.']];
+const HOURS=[8,9,10,11,12,13,14,15,16,17,18,19];
+let A={},B={},common=[],showB=false,picked=null;
+const newPlan=()=>{let ok=false;while(!ok){
+  const mk=()=>{const used=new Set(),o={};for(const h of shuffle(HOURS).slice(0,7)){const e=shuffle(EV).find(x=>!used.has(x[0])&&(!x[2]||x[2].includes(h)));if(!e)return null;used.add(e[0]);o[h]=e}return o};A=mk();B=mk();if(!A||!B)continue;
+  common=HOURS.filter(h=>!A[h]&&!B[h]);ok=common.length===1}
+  showB=false;picked=null;$('plShow').textContent="Show partner's calendar";$('plDialog').innerHTML='';$('plMsg').textContent='Tap the hour that works for both of you.';renderPlan()};
+const renderPlan=()=>{$('calA').innerHTML=HOURS.map(h=>`<div class="slot ${A[h]?'busy':'free'}"><span class="h">${h}:00</span><span class="ev" lang="de">${A[h]?esc(A[h][0]):'frei'}</span></div>`).join('');
+  $('calB').innerHTML=HOURS.map(h=>{let cls='slot '+(B[h]?'busy':'free')+(showB?'':' hidden-ev');if(picked===h)cls+=common.includes(h)?' pick-ok':' pick-no';
+    return `<button type="button" class="${cls}" data-h="${h}" ${A[h]?'disabled style="opacity:.55;cursor:default"':''} aria-label="${h} Uhr"><span class="h">${h}:00</span><span class="ev" lang="de">${showB?(B[h]?esc(B[h][0]):'frei'):'?'}</span></button>`}).join('')};
+$('calB').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b||b.disabled)return;const h=+b.dataset.h;picked=h;
+  if(common.includes(h)){showB=true;$('plMsg').textContent='✓ Richtig! Um '+h+' Uhr habt ihr beide Zeit.';chime()}else{$('plMsg').textContent='✗ Your partner is busy at '+h+':00 ('+B[h][0]+'). In the exam they\'d say: „'+B[h][1]+'" Try another hour.'}
+  renderPlan()});
+$('plShow').addEventListener('click',()=>{showB=!showB;$('plShow').textContent=showB?"Hide partner's calendar":"Show partner's calendar";renderPlan()});
+const dialog=()=>{const L=[['a','Hallo! Wann hast du am Samstag Zeit? Wir wollen doch ein Geschenk für Anna kaufen.']];
+  const tryH=HOURS.filter(h=>!A[h]);let first=true;
+  for(const h of tryH){L.push(['a',first?'Hast du um '+h+' Uhr Zeit?':'Und um '+h+' Uhr?']);first=false;
+    if(B[h]){L.push(['b','Nein, tut mir leid. '+B[h][1]])}
+    else{L.push(['b','Ja, um '+h+' Uhr habe ich Zeit.']);L.push(['a','Super, dann treffen wir uns um '+h+' Uhr. Wo treffen wir uns?']);L.push(['b','Vor dem Kaufhaus. Bis Samstag!']);break}}
+  return L};
+$('plDlg').addEventListener('click',()=>{$('plDialog').innerHTML=dialog().map(([w,t])=>`<p class="${w}">${sayBtn(t)}</p>`).join('');showB=true;renderPlan()});
+$('plPlay').addEventListener('click',()=>{const d=dialog();if(!$('plDialog').innerHTML)$('plDlg').click();speakQueue(d.map(x=>x[1]))});
+$('plNew').addEventListener('click',newPlan);
+newPlan();
+
+/* ---------- chime ---------- */
+let actx;
+const chimeInit=()=>{try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}};
+const chime=()=>{try{chimeInit();[0,.18,.36].forEach((t,k)=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=[660,880,1100][k];o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.0001,actx.currentTime+t);g.gain.exponentialRampToValueAtTime(.25,actx.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+t+.3);o.start(actx.currentTime+t);o.stop(actx.currentTime+t+.32)})}catch(e){}if(navigator.vibrate)navigator.vibrate([200,100,200])};
+
+/* ---------- simulator ---------- */
+const SIMS={full:[['📖 Lesen',30],['🎧 Hören',30],['✍️ Schreiben',30]],lesen:[['📖 Lesen',30]],hoeren:[['🎧 Hören',30]],schreiben:[['✍️ Schreiben',30]]};
+let mode='full',sim={idx:0,left:0,id:null,endAt:0};
+const simTotal=()=>SIMS[mode].reduce((a,b)=>a+b[1]*60,0);
+const simReset=()=>{clearInterval(sim.id);sim={idx:0,left:SIMS[mode][0][1]*60,id:null,endAt:0};$('simGo').textContent='▶ Start';$('clockSub').textContent='Ready when you are.';simRender()};
+const simRender=()=>{const ph=SIMS[mode];$('phaseBar').style.gridTemplateColumns=`repeat(${ph.length},minmax(0,1fr))`;
+  $('phaseBar').innerHTML=ph.map((p,i)=>{const tot=p[1]*60,pct=i<sim.idx?100:i>sim.idx?0:(1-sim.left/tot)*100;return `<div class="${i===sim.idx?'on':''}">${p[0]}<i style="width:${pct}%"></i></div>`}).join('');
+  let rest=sim.left;for(let i=sim.idx+1;i<ph.length;i++)rest+=ph[i][1]*60;$('clock').textContent=Math.floor(rest/60)+':'+pad2(rest%60)};
+const simTick=()=>{sim.left=Math.max(0,Math.round((sim.endAt-Date.now())/1000));
+  if(sim.left===180&&mode!=='schreiben'&&SIMS[mode][sim.idx][0].includes('S')===false)$('clockSub').textContent='3 minutes left: transfer your answers to the answer sheet!';
+  if(sim.left<=0){chime();if(sim.idx<SIMS[mode].length-1){sim.idx++;sim.left=SIMS[mode][sim.idx][1]*60;sim.endAt=Date.now()+sim.left*1000;$('clockSub').textContent='Next: '+SIMS[mode][sim.idx][0]+'. Keep going, no break!';toast('Weiter: '+SIMS[mode][sim.idx][0])}
+   else{clearInterval(sim.id);sim.id=null;$('simGo').textContent='▶ Start';$('clockSub').textContent='Zeit ist um! Pens down. Now mark it.';toast('Fertig!')}}
+  simRender()};
+$('simGo').addEventListener('click',()=>{chimeInit();if(sim.id){clearInterval(sim.id);sim.id=null;$('simGo').textContent='▶ Resume';$('clockSub').textContent='Paused. (No pausing on the real day!)';return}
+  sim.endAt=Date.now()+sim.left*1000;sim.id=setInterval(simTick,500);$('simGo').textContent='⏸ Pause';$('clockSub').textContent='Now: '+SIMS[mode][sim.idx][0]});
+$('simReset').addEventListener('click',simReset);
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',x===b));simReset()}));
+simReset();
+
+/* ---------- calculator ---------- */
+const CIN=[['cL','📖 Lesen',20,1.25],['cH','🎧 Hören',20,1.25],['cS','✍️ Schreiben',20,1.25],['cP','🗣️ Sprechen',25,1]];
+const calc=()=>{const v=CIN.map(([id,,max,f])=>{const raw=$(id).value===''?null:Math.max(0,Math.min(max,+$(id).value));return raw==null?null:raw*f});
+  $('cRes').innerHTML=CIN.map(([,n],i)=>`<div class="rrow"><span>${n}</span><div class="rtrack"><i style="width:${(v[i]||0)/25*100}%"></i></div><b class="mono">${v[i]==null?'—':(Math.round(v[i]*100)/100)}</b></div>`).join('');
+  if(v.some(x=>x==null)){$('cVerdict').className='verdict';$('cVerdict').innerHTML='Fill in all four scores to see the result.';return}
+  const written=v[0]+v[1]+v[2],oral=v[3],total=Math.round(written+oral);
+  const okT=total>=60,okW=written>=45,okO=oral>=15,pass=okT&&okW&&okO;
+  const grade=total>=90?'sehr gut':total>=80?'gut':total>=70?'befriedigend':total>=60?'ausreichend':'nicht bestanden';
+  $('cVerdict').className='verdict '+(pass?'pass':'fail');
+  $('cVerdict').innerHTML=`<b class="big">${total} / 100 · ${pass?'bestanden ✓':'nicht bestanden'}</b>
+   <div>${okT?'✓':'✗'} 60+ overall (${total})<br>${okW?'✓':'✗'} 45+ written (${Math.round(written*10)/10} / 75)<br>${okO?'✓':'✗'} 15+ oral (${oral} / 25)</div>
+   <p class="tiny" style="margin-top:6px">${pass?'Grade: '+grade+'.':!okT?'You need '+(60-total)+' more points overall.':'The total is enough, but one part is below its minimum. Both parts must pass.'}</p>`};
+CIN.forEach(([id])=>$(id).addEventListener('input',calc));calc();
+
+/* ---------- quiz ---------- */
+const QZ=[
+['How long is the Lesen module?',['20 minutes','30 minutes','45 minutes'],1,'Lesen takes 30 minutes, just like Hören and Schreiben.'],
+['How often do you hear the conversation in Hören Teil 2?',['Once','Twice','Three times'],0,'Only once! The same goes for Teil 3. Teil 1 and Teil 4 are played twice.'],
+['How many words should the SMS in Schreiben Teil 1 have?',['10–20','20–30','50–60'],1,'20–30 words. The e-mail in Teil 2 needs 30–40.'],
+['Your total is 64, written 48, oral 13. Did you pass?',['Yes, 64 is over 60','No, the oral part is under 15','No, the written part is under 50'],1,'You need 60+ overall AND 45+ written AND 15+ oral. 13 oral fails the whole exam.'],
+['How much preparation time do you get before Sprechen?',['None','5 minutes','15 minutes'],0,'None: the speaking test starts straight away. That\'s why the phrases need to be automatic.'],
+['In Lesen Teil 4 (ads), one person has no matching ad. What do you write?',['0','X','Nothing'],1,'You write X for the person with no matching ad.'],
+['How many points is the written part (Lesen + Hören + Schreiben) worth?',['50','60','75'],2,'75 points written + 25 points oral = 100.'],
+['Which ID does Goethe-Institut India accept on exam day?',['Aadhaar card','Any photo ID','A valid passport, in the original'],2,'Since 1 Sept 2025 only a valid national passport in the original is accepted.'],
+['How long is the e-mail in Schreiben Teil 2?',['20–30 words','30–40 words','80–100 words'],1,'30–40 words, covering three points.'],
+['In Sprechen Teil 3, what do you and your partner do?',['Describe a picture','Plan something together using calendars','Give a 3-minute presentation'],1,'You each get a calendar for the same day and find a time to do something together.']
+];
+let qi=0,qs=0,qOrder=[];
+const qStart=()=>{qi=0;qs=0;qOrder=shuffle(QZ.map((_,i)=>i));qShow()};
+const qShow=()=>{$('qNext').disabled=true;$('qNum').textContent=(qi+1)+' / '+QZ.length;$('qScore').textContent='Score '+qs;$('qBar').style.width=qi/QZ.length*100+'%';
+  const [q,o,a,ex]=QZ[qOrder[qi]];const order=shuffle(o.map((t,i)=>[t,i]));
+  $('qBody').innerHTML=`<div class="qq">${esc(q)}</div><div class="qopts">${order.map(([t,i])=>`<button class="qopt" type="button" data-i="${i}">${esc(t)}</button>`).join('')}</div><div class="qexp" id="qExp">${esc(ex)}</div>`};
+$('qBody').addEventListener('click',e=>{const b=e.target.closest('.qopt');if(!b||b.disabled)return;const a=QZ[qOrder[qi]][2];
+  document.querySelectorAll('.qopt').forEach(x=>{x.disabled=true;if(+x.dataset.i===a)x.classList.add('ok')});
+  if(+b.dataset.i===a){qs++;}else b.classList.add('no');$('qExp').classList.add('on');$('qScore').textContent='Score '+qs;$('qNext').disabled=false;$('qNext').focus()});
+$('qNext').addEventListener('click',()=>{qi++;if(qi<QZ.length)return qShow();
+  $('qBar').style.width='100%';if(qs>S.best){S.best=qs;save()}$('qBody').innerHTML=`<div class="qq">${qs===QZ.length?'🏆 Perfekt! ':''}${qs} / ${QZ.length}</div><p class="muted">${qs>=8?'You know the exam inside out.':'Open the module sections above and try again.'}</p>`;$('qNext').disabled=true;renderBest()});
+$('qRestart').addEventListener('click',qStart);
+const renderBest=()=>{$('qBest').textContent=S.best?'Best score: '+S.best+' / '+QZ.length:''};
+qStart();renderBest();
+
+/* ---------- checklists ---------- */
+const BOOK=['Find the nearest Goethe-Institut / Max Mueller Bhavan or Goethe-Zentrum','Early March: check the June–July A2 dates and note the registration day and time','Have the passport details ready before registration opens','Register only on the official Goethe website (beware of fake offers)','Book the exam the moment registration opens, as seats go fast','Save the confirmation e-mail and receipt'];
+const DAY=['Original passport (valid!) in the bag','Exam confirmation / receipt','Two pens that work','Water and a small snack','Check the route and leave early','Phone off: follow the centre\'s rules for phones and bags','Sleep early. Nothing new the night before','Sprechen: smile, speak in full sentences, keep going if you blank'];
+const renderCL=()=>{[['clBook',BOOK,'b'],['clDay',DAY,'d']].forEach(([id,list,p])=>{$(id).innerHTML=list.map((t,i)=>`<label><input type="checkbox" class="chk" data-cl="${p+i}" ${S.cl[p+i]?'checked':''}><span>${esc(t)}</span></label>`).join('')})};
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.cl;if(!k)return;S.cl[k]=e.target.checked;save()});
+renderCL();
+
+/* ---------- backup ---------- */
+$('exportBtn').addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'deutschplan-guide',v:1,state:S})],{type:'application/json'}));a.download='deutschplan-guide-backup.json';document.body.appendChild(a);a.click();a.remove();$('bkMsg').textContent='Backup downloaded ✓'});
+$('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(d.app!=='deutschplan-guide')throw 0;S=Object.assign({theme:null,done:{},cl:{},best:0},d.state);save();applyTheme();renderTeile();renderModCards();renderCL();renderBest();$('bkMsg').textContent='Restored ✓'}catch(err){$('bkMsg').textContent='That is not a guide backup file.'}e.target.value=''});
+
+/* ---------- nav highlight ---------- */
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const id=en.target.id==='sprechen-ueben'?'sprechen':en.target.id;document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id))}}),{rootMargin:'-40% 0px -55% 0px'});
+['overview','lesen','hoeren','schreiben','sprechen','sprechen-ueben','sim','calc','quiz','tag','res'].forEach(id=>io.observe($(id)));
+
+renderModCards();renderTeile();
+}
+</script>
+</body>
+</html>
